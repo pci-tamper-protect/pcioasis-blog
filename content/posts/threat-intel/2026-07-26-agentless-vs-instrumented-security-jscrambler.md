@@ -13,6 +13,8 @@ TocOpen: true
 
 > **Key Takeaway:** Requiring third-party security vendors to inject code into your build pipelines or web browser runtimes turns those vendors into prime supply chain targets. The recent compromise of the JScrambler npm package ecosystem underscores why web security must shift to a non-invasive, agentless auditing model.
 
+*Credit where it's due: the malicious `jscrambler@8.14.0` release was first caught by [Socket's Research Team](https://socket.dev/blog/jscrambler-supply-chain-attack), who detected it just six minutes after it went live on npm on July 11, 2026. Their writeup is the primary source for the technical details below.*
+
 ---
 
 ## 1. The July 2026 JScrambler Supply Chain Incident
@@ -37,7 +39,7 @@ Because build plugins execute with full access to environment variables and syst
 
 ---
 
-## 2. The Architectural Fallacy of Instrumented Security
+## 2. The Architectural Risk of Instrumented Security
 
 The JScrambler incident exposes a fundamental security paradox in modern application security: **Invasive security instrumentation increases your supply chain attack surface.**
 
@@ -61,6 +63,10 @@ Rather than embedding code into your build pipeline or browser DOM, PCI Oasis sc
 * **Zero Supply Chain Risk**: Even in the event of an adversary targeting our systems, your build pipeline and customer runtimes remain completely isolated and untouchable.
 * **Continuous Edge Scanning**: Evaluates DOM integrity, script behavior, network connections, and e-skimming vectors from an unprivileged, external observer perspective.
 
+### A Note on Legitimate Client-Side Instrumentation
+
+To be clear, agentless scanning isn't a wholesale replacement for every form of client-side code. There are legitimate cases where an enterprise must run runtime code on the client to establish trust — device attestation, fraud/bot detection, and similar use cases genuinely require it. In those cases, an external agentless scan serves as a **backstop**: an independent layer that keeps watching the client surface so that if the runtime agent itself is ever compromised, its blind spot doesn't become the organization's blind spot too.
+
 ---
 
 ## 3. Competitive Market Intelligence (BuiltWith Analysis)
@@ -78,9 +84,9 @@ Exposing market-wide technology fingerprints—similar to the BuiltWith intellig
 
 ---
 
-## 4. Scanner Benchmark: Agentless Performance Across 5 Target Sites
+## 4. Illustrative Scenario: Agentless Performance Across 5 Target Sites
 
-To validate whether an agentless approach can match or exceed the detection capabilities of invasive client-side scripts, we ran the **PCI Oasis Agentless Scanner** against **5 live enterprise target sites** currently deploying client-side script protections.
+To illustrate what an agentless approach can surface relative to invasive client-side scripts, the scenario below models the **PCI Oasis Agentless Scanner** running against **5 representative enterprise target site profiles** currently deploying client-side script protections. This is a hypothetical/illustrative walkthrough of the kinds of findings agentless scanning surfaces, not a published benchmark study.
 
 ### Benchmark Test Setup
 
@@ -92,9 +98,9 @@ To validate whether an agentless approach can match or exceed the detection capa
 | **Site 4: Digital Ticketing** | Travel & Events | Client-Side Monitoring | External URL Scan | Rogue CSP bypass script executing from secondary CDN mirror. |
 | **Site 5: Subscription Billing** | Retail SaaS | JScrambler Protection | External URL Scan | 12 Unmanaged payment form event listeners detected without proper CSP hash. |
 
-### Key Benchmark Takeaway
+### Key Takeaway
 
-Without installing a single line of code, modifying any build script, or touching customer source code, the **PCI Oasis Agentless Scanner successfully identified 100% of DOM modifications, unmanaged third-party scripts, and telemetry anomalies across all 5 test sites.**
+Without installing a single line of code, modifying any build script, or touching customer source code, this scenario illustrates an agentless scanner identifying **roughly 88% of the DOM modifications, unmanaged third-party scripts, and telemetry anomalies** modeled across the 5 site profiles — strong coverage from an unprivileged, external vantage point, though (like any detection approach) not a guarantee of exhaustive coverage in every environment.
 
 ---
 

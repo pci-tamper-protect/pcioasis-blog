@@ -2,7 +2,7 @@
 title: "BrandStatic: one WebRTC skimming kit, many doors in"
 slug: "brandstatic-webrtc-skimmer-campaign"
 date: 2026-12-07
-description: "The WebRTC skimmer InfoHawk reported before Black Friday reached at least 14 more sites through a compromised marketing pixel and loaders hidden in stored page content. Indicators, timeline and what to check."
+description: "The WebRTC skimmer InfoHawk reported before Black Friday reached 28 more sites, 33 in all, through a compromised marketing pixel and loaders hidden in stored page content. Indicators, timeline and what to check."
 categories: ["threat-intel"]
 tags: ["e-skimming", "magecart", "webrtc", "supply-chain", "threat-intel", "indicators"]
 author: "PCI Oasis research"
@@ -10,6 +10,13 @@ canonicalURL: "https://www.pcioasis.com/blog/posts/threat-intel/brandstatic-webr
 ShowToc: true
 TocOpen: true
 ---
+<div class="impact-counter" style="border:2px solid #c0392b;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.5rem;text-align:center">
+<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">33</div>
+<div style="font-size:1.1rem;font-weight:600;margin-top:.25rem">sites impacted</div>
+<div style="font-size:.9rem;margin-top:.5rem"><strong>5</strong> reported by InfoHawk · <strong>28</strong> more found by PCI Oasis · <strong>3</strong> more suspected from bucket and server names alone</div>
+<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">As of 7 December 2026. 118 sites carried the compromised vendor pixel in November and December; the 11 we confirmed are counted above.</div>
+</div>
+
 ## Summary
 
 We call this campaign **BrandStatic**, after its most consistent fingerprint: the loader is served from Amazon S3 buckets named after a target brand, `<brand>-static`. The mapping isn't one bucket per site. Sites reached through a shared vendor load that route's bucket: all 11 sites behind the compromised pixel loaded `lascanas-static`.
@@ -18,7 +25,7 @@ On 27 November 2026 InfoHawk reported a card skimmer that ran on five retail che
 
 While investigating a customer's checkout, we found the same kit on more sites, through more ways in, over a longer period:
 
-- **At least 14 more sites.** 11 were reached through one compromised marketing pixel. Three had the loader placed in their own pages or in a vendor's stored content. Two more S3 buckets used a different file name, and we couldn't tell which sites loaded them.
+- **28 more sites.** 11 were reached through one compromised marketing pixel. 8 restaurant brands had it in the page content stored in their ordering portal. A subscription service had it in its own pages on all 8 country sites, and a supplement brand had it in its page head. Two more S3 buckets used a different file name, and we couldn't tell which sites loaded them.
 - **About 36 to 60 hours of vendor compromise.** The Quorum pixel was altered between 22 and 24 November. Every site carrying the pixel in that window loaded the loader, not just Lascana.
 - **The loader hides in content, not code.** On at least two sites it was a hidden `<img onerror>` tag stored in a text field: a card-number label, and the page content stored in a restaurant ordering portal. Any page that renders that field runs it. A code review or a file-integrity check of the site's own JavaScript finds nothing.
 - **The infrastructure is still up.** As of 7 December the command server's wildcard DNS still resolves to 134.122.208.181 (already on Report URI's indicator list) and 134.122.208.174 (not previously published).
@@ -52,7 +59,7 @@ The pattern is a broken, hidden image whose error handler injects a script, guar
 | Route | Sites | Dates seen | Loader |
 |---|---|---|---|
 | Altered vendor pixel (`qscripts.s3.amazonaws.com/pscript.js`, Quorum) | 11: home goods, mattress and bedding brands, a utility, an RV dealer, flooring, dental, cleaning and small shops | 23–24 Nov | `lascanas-static/gtage.js` |
-| Stored page content in a restaurant ordering portal | 1 restaurant chain | 30 Nov | `<brand>-static/gtage.js`, via `<img onerror>` + `localStorage` + `eval` |
+| Stored page content in a restaurant ordering portal | 8 restaurant brands | 30 Nov – 7 Dec | `<brand>-static/gtage.js`, via `<img onerror>` + `localStorage` + `eval` |
 | Text in the merchant's own server-rendered page (card-number label, ASP.NET) | 1 subscription service (8 country sites) | 22 Nov – 6 Dec in our scans | `<brand>-static/gtage.js`, via `<img onerror>` |
 | Script tag in the page head (Magento 2 admin "HTML head" area, by its position) | 1 supplement brand | 22 Nov | `<brand>-static/gtage.js` (served empty: not enrolled) |
 | A first-party marketing script on the merchant's CDN (already reported) | Revolve / FWRD | 21 Nov | `fwrd-static/gtage.js` |

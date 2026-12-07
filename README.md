@@ -9,9 +9,12 @@ Published at: https://www.pcioasis.com/blog/
 Hugo builds with `baseURL = "https://www.pcioasis.com/blog/"` into `dist/blog/`, and
 [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) deploys it as the
 `pcioasis-blog` Cloudflare Worker ([`wrangler.toml`](./wrangler.toml), [`worker/index.js`](./worker/index.js))
-on the routes `www.pcioasis.com/blog*`. The rest of www.pcioasis.com still goes to Cloud Run.
+on the routes `www.pcioasis.com/blog*` and `labs.pcioasis.com/blog*`. Everything else on those hosts still goes to Cloud Run.
 
-The same Worker 301-redirects the old host `blog.pcioasis.com/*` to `www.pcioasis.com/blog/*`.
+The same Worker:
+- mirrors the blog at `labs.pcioasis.com/blog/`. Every page's `<link rel=canonical>` (from `baseURL`) and a `Link: rel="canonical"` response header name the www URL, so search engines credit www;
+- 301-redirects the old host `blog.pcioasis.com/*` to `www.pcioasis.com/blog/*`;
+- 301s legacy labs post paths (e.g. `/blog/understanding-magecart`) to their Hugo URLs.
 
 Local preview:
 

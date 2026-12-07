@@ -22,14 +22,25 @@ export default {
       return Response.redirect(CANONICAL_ORIGIN + path + url.search, 301);
     }
 
-    const legacy = LEGACY_PATHS[url.pathname.replace(/\/$/, "")];
-    if (legacy) {
-      return Response.redirect(new URL(legacy, url).toString(), 301);
+    // workers.dev preview: send the bare root to the blog index.
+    if (url.pathname === "/" && url.hostname.endsWith(".workers.dev")) {
+      return Response.redirect(new URL(BLOG_PREFIX + "/" + url.search, url).toString(), 302);
     }
 
-    // workers.dev preview: send the bare root to the blog index.
-    if (url.pathname === "/") {
-      return Response.redirect(new URL(BLOG_PREFIX + "/", url).toString(), 302);
+    // Routes are `<host>/blog*`, which also matches e.g. /blogroll or /blog-x: those aren't ours,
+    // so hand them to the origin (Cloud Run) untouched.
+    if (url.pathname !== BLOG_PREFIX && !url.pathname.startsWith(BLOG_PREFIX + "/")) {
+      return fetch(request);
+    }
+
+    // /blog and /blog?utm_source=... -> /blog/ (keep the query for campaign attribution).
+    if (url.pathname === BLOG_PREFIX) {
+      return Response.redirect(new URL(BLOG_PREFIX + "/" + url.search, url).toString(), 301);
+    }
+
+    const legacy = LEGACY_PATHS[url.pathname.replace(/\/$/, "")];
+    if (legacy) {
+      return Response.redirect(new URL(legacy + url.search, url).toString(), 301);
     }
 
     const response = await env.ASSETS.fetch(request);

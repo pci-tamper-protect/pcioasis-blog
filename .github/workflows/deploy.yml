@@ -39,11 +39,7 @@ jobs:
         run: hugo --minify --destination dist/blog
 
       - name: Check no links escape /blog/
-        run: |
-          if grep -rhoE '(href|src)="?/[^/"][^" >]*' --include='*.html' dist | grep -vE '="?/blog/'; then
-            echo "::error::Root-relative links outside /blog/ found (they 404 on www.pcioasis.com). Prefix them with /blog/."
-            exit 1
-          fi
+        run: python3 scripts/check_blog_links.py dist/blog --prefix /blog/
 
       - name: Deploy Worker
         if: github.event_name != 'pull_request'

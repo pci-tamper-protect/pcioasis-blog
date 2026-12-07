@@ -6,7 +6,7 @@ description: "A deep-dive into Lab 1 — how basic Magecart attacks compromise e
 categories: ["threat-intel"]
 tags: ["magecart", "e-skimming", "javascript", "payment-security", "lab-writeup", "pci-dss"]
 author: "PCI Oasis"
-canonicalURL: "https://blog.pcioasis.com/posts/threat-intel/understanding-magecart/"
+canonicalURL: "https://www.pcioasis.com/blog/posts/threat-intel/understanding-magecart/"
 ShowToc: true
 TocOpen: true
 ---

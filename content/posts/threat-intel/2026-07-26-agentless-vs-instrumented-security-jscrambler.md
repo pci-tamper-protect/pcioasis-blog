@@ -6,7 +6,7 @@ description: "A deep-dive into why instrumented client-side security tools creat
 categories: ["threat-intel"]
 tags: ["supply-chain", "jscrambler", "agentless-security", "npm-security", "pci-dss", "web-security", "threat-intel"]
 author: "Sri Chinmai"
-canonicalURL: "https://blog.pcioasis.com/posts/threat-intel/agentless-vs-instrumented-security-jscrambler-compromise/"
+canonicalURL: "https://www.pcioasis.com/blog/posts/threat-intel/agentless-vs-instrumented-security-jscrambler-compromise/"
 ShowToc: true
 TocOpen: true
 ---
@@ -43,7 +43,7 @@ Because build plugins execute with full access to environment variables and syst
 
 The JScrambler incident exposes a fundamental security paradox in modern application security: **Invasive security instrumentation increases your supply chain attack surface.**
 
-![JScrambler vs Agentless Security Architecture](/images/jscrambler-vs-agentless-architecture.png)
+![JScrambler vs Agentless Security Architecture](/blog/images/jscrambler-vs-agentless-architecture.png)
 
 ### The Instrumented Model (High Risk, Invasive)
 
@@ -73,7 +73,7 @@ To be clear, agentless scanning isn't a wholesale replacement for every form of 
 
 Using BuiltWith market data and competitive web-crawling telemetry, our team analyzed the global deployment footprint of JScrambler across enterprise web applications.
 
-![Scanner Benchmark & BuiltWith Market Intelligence](/images/scanner-benchmark-builtwith-intelligence.png)
+![Scanner Benchmark & BuiltWith Market Intelligence](/blog/images/scanner-benchmark-builtwith-intelligence.png)
 
 ### Key Market Findings (~560 Monitored Enterprise Deployments):
 * **560+ High-Traffic Enterprise Sites** currently bundle JScrambler scripts or build plugins into their web applications.

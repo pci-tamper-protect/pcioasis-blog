@@ -1,0 +1,17 @@
+{{- /* Site-wide call to action, shown above the theme footer on every page. */ -}}
+<aside class="pco-cta" aria-label="Contact PCI Oasis">
+  <p class="pco-cta-title">Want affordable checkout security?</p>
+  <p>PCI Oasis watches your payment pages for skimmers like the ones we write about here, from desktop and mobile, and helps you meet PCI DSS 6.4.3 and 11.6.1.</p>
+  <a class="pco-cta-button" href="https://www.pcioasis.com/contact-us">Contact Us</a>
+</aside>
+<script>
+  (function () {
+    var cta = document.querySelector('.pco-cta'), footer = document.querySelector('footer.footer');
+    if (cta && footer) footer.parentNode.insertBefore(cta, footer);
+    if (footer) {
+      var s = document.createElement('span');
+      s.innerHTML = '<a href="https://www.pcioasis.com/contact-us">Contact Us</a> · ';
+      footer.insertBefore(s, footer.firstChild);
+    }
+  })();
+</script>

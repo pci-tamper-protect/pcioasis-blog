@@ -6,7 +6,7 @@ description: "A deep-dive into Lab 4 — how attackers embed fully functional Ja
 categories: ["threat-intel"]
 tags: ["steganography", "favicon", "canvas-api", "e-skimming", "javascript", "lab-writeup", "evasion", "data-exfiltration"]
 author: "Sri Chinmai"
-canonicalURL: "https://blog.pcioasis.com/posts/threat-intel/steganography-favicon-skimming/"
+canonicalURL: "https://www.pcioasis.com/blog/posts/threat-intel/steganography-favicon-skimming/"
 ShowToc: true
 TocOpen: true
 ---

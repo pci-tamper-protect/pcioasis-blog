@@ -1,0 +1,25 @@
+# Cloudflare Worker that serves the Hugo blog at https://www.pcioasis.com/blog/ (canonical)
+# and mirrors it at https://labs.pcioasis.com/blog/
+# Build first: hugo --minify --destination dist/blog
+name = "pcioasis-blog"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+routes = [
+  # `/blog*` (not `/blog` + `/blog/*`) so `/blog?utm_...` also reaches the Worker. The Worker
+  # passes non-blog paths that share the prefix (e.g. /blogroll) through to the origin.
+  { pattern = "www.pcioasis.com/blog*", zone_name = "pcioasis.com" },
+  # Mirror on labs (same content, canonical -> www). Takes precedence over the labs Cloud Run origin for /blog*.
+  { pattern = "labs.pcioasis.com/blog*", zone_name = "pcioasis.com" },
+  # Legacy host: requires blog.pcioasis.com to be a proxied (orange-cloud) DNS record.
+  { pattern = "blog.pcioasis.com/*", zone_name = "pcioasis.com" },
+]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+# Run the Worker on every request so the blog.pcioasis.com redirect can't be bypassed by an asset match.
+run_worker_first = true

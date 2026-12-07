@@ -2,7 +2,27 @@
 
 Engineering content for teams building and operating PCI-compliant systems.
 
-Published at: https://www.pcioasis.com/blog
+Published at: https://www.pcioasis.com/blog/
+
+## Hosting
+
+Hugo builds with `baseURL = "https://www.pcioasis.com/blog/"` into `dist/blog/`, and
+[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) deploys it as the
+`pcioasis-blog` Cloudflare Worker ([`wrangler.toml`](./wrangler.toml), [`worker/index.js`](./worker/index.js))
+on the routes `www.pcioasis.com/blog*` and `labs.pcioasis.com/blog*`. Everything else on those hosts still goes to Cloud Run.
+
+The same Worker:
+- mirrors the blog at `labs.pcioasis.com/blog/`. Every page's `<link rel=canonical>` (from `baseURL`) and a `Link: rel="canonical"` response header name the www URL, so search engines credit www;
+- 301-redirects the old host `blog.pcioasis.com/*` to `www.pcioasis.com/blog/*`;
+- 301s legacy labs post paths (e.g. `/blog/understanding-magecart`) to their Hugo URLs.
+
+Local preview:
+
+```bash
+hugo --minify --destination dist/blog && wrangler dev   # http://localhost:8787/blog/
+```
+
+Links inside posts must be relative or start with `/blog/`; CI fails on root-relative links like `/posts/...`.
 
 ## Structure
 
@@ -29,7 +49,7 @@ Posts are automatically synced to [www.planetkesten.com/blog](https://www.planet
 3. The script converts each Hugo post to plain markdown (strips frontmatter, converts `{{< figure >}}` shortcodes, prefixes image paths)
 4. Converted content and images are written into [planet-kesten-site](https://github.com/kbroughton/planet-kesten-site) and a PR is opened for review
 
-The Cloudflare Worker serving planetkesten.com injects `<link rel="canonical" href="https://blog.pcioasis.com/posts/...">` into the raw HTML at the edge, so blog.pcioasis.com remains the authoritative SEO source.
+The Cloudflare Worker serving planetkesten.com injects `<link rel="canonical" href="https://www.pcioasis.com/blog/posts/...">` into the raw HTML at the edge, so www.pcioasis.com/blog remains the authoritative SEO source.
 
 ### Adding a new post
 
@@ -54,4 +74,4 @@ Frontmatter fields:
 - `category` — one of the categories above
 - `tags` — array of relevant tags
 - `author`
-- `canonical_url` — the pcioasis.com URL (set this before cross-posting to Medium)
+- `canonical_url` — the www.pcioasis.com/blog/ URL (set this before cross-posting to Medium)

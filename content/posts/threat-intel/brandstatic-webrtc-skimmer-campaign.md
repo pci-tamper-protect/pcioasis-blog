@@ -102,7 +102,7 @@ We recovered two builds of the payload, about 41 KB each. They are per-victim bu
 - `northbridgeads.com`: DNS at dnsowl.com (NameSilo). `*.northbridgeads.com` is a wildcard CNAME to `qj9whquw.mkgji2sf.kunlun999.cc`.
 - That host resolves to **134.122.208.181** and **134.122.208.174**, still live on 7 December.
 - Command-server subdomains seen in public scans: `fwrd` and three more, each named after its target.
-- S3 buckets: `lascanas-static` and `fwrd-static` (both already public), plus five more per-victim buckets, named in the indicator feed we've shared with the affected parties. All except one are now disabled by AWS.
+- S3 buckets: `lascanas-static` and `fwrd-static` (both already public), plus about a dozen more per-victim buckets, named in the indicator feed we've shared with the affected parties. As of 7 December AWS has disabled most of them.
 
 ## Indicators
 

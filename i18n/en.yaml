@@ -1,0 +1,8 @@
+# Strings for layouts/partials/extend_footer.html. Add i18n/<lang>.yaml to translate;
+# Hugo falls back to English for any missing key.
+- id: cta_title
+  translation: "Want affordable checkout security?"
+- id: cta_body
+  translation: "PCI Oasis watches your payment pages for skimmers like the ones we write about here, from desktop and mobile, and helps you meet PCI DSS 6.4.3 and 11.6.1."
+- id: contact_us
+  translation: "Contact Us"

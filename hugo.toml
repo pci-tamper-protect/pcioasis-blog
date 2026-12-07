@@ -23,6 +23,11 @@ buildDrafts = false
   TocOpen = false
   comments = false
 
+[params.banner]
+  image = "images/pcioasis-banner.png"
+  link = "https://www.pcioasis.com/"
+  alt = "PCI Oasis: e-skimming protection for checkout pages (PCI DSS 6.4.3 and 11.6.1)"
+
 [params.homeInfoParams]
   Title = "PCI Oasis Security Blog"
   Content = "Engineering insights on e-skimming defenses, PCI compliance, and payment security — for teams building systems that handle cardholder data."

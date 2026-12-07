@@ -41,6 +41,12 @@ jobs:
       - name: Install script dependencies
         run: pip install pyyaml
 
+      - name: Configure git identity
+        # sync_blog_posts.py commits in planet-kesten-site; runners have no default identity.
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: Run sync script
         run: |
           python3 pcioasis-ops/agents/sync_blog_posts.py \

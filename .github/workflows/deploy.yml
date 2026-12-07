@@ -47,4 +47,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # wrangler-action@v3 defaults to Wrangler 3.x, which ignores assets.run_worker_first
+          # (the Worker must run first for the labs canonical header and blog.pcioasis.com redirect).
+          wranglerVersion: "4.171.1"
           command: deploy

@@ -1,8 +1,8 @@
 ---
-title: "BrandStatic: un kit de skimming por WebRTC, muchas vías de entrada"
+title: "BrandStatic / TURNcoat: un kit de skimming por WebRTC, muchas vías de entrada"
 slug: "brandstatic-webrtc-skimmer-campaign"
 date: 2026-12-07
-description: "El skimmer por WebRTC que InfoHawk notificó antes del Black Friday llegó a 28 sitios más, 33 en total, a través de un píxel de marketing comprometido y de cargadores ocultos en el contenido almacenado de las páginas. Indicadores, cronología y qué revisar."
+description: "Encontramos de forma independiente, en la página de pago de un cliente, el kit de skimming por WebRTC que InfoHawk notificó antes del Black Friday, y lo rastreamos hasta 28 sitios más, 33 en total. Cómo WebRTC oculta el robo de tarjetas a las herramientas de seguridad, además de indicadores, cronología y qué revisar."
 categories: ["threat-intel"]
 tags: ["e-skimming", "magecart", "webrtc", "supply-chain", "threat-intel", "indicators"]
 author: "PCI Oasis research"
@@ -18,11 +18,11 @@ TocOpen: true
 
 ## Resumen
 
-Llamamos a esta campaña **BrandStatic** por su huella más constante: el cargador se sirve desde buckets de Amazon S3 con el nombre de una marca objetivo, `<brand>-static`. La correspondencia no es de un bucket por sitio. Los sitios alcanzados a través de un proveedor compartido cargan el bucket de esa vía: los 11 sitios afectados por el píxel comprometido cargaban `lascanas-static`.
+Llamamos a esta campaña **BrandStatic** por su huella más constante: el cargador se sirve desde buckets de Amazon S3 con el nombre de una marca objetivo, `<brand>-static`. La correspondencia no es de un bucket por sitio. Los sitios alcanzados a través de un proveedor compartido cargan el bucket de esa vía: los 11 sitios afectados por el píxel comprometido cargaban `lascanas-static`. Al kit en sí lo llamamos **TURNcoat**, por los servidores de retransmisión TURN tras los que oculta su tráfico; desde entonces ha dejado S3, así que nos referimos al conjunto como **BrandStatic / TURNcoat**.
 
 El 27 de noviembre de 2026, InfoHawk informó de un skimmer de tarjetas que se ejecutó en las páginas de pago de cinco comercios minoristas la semana anterior al Black Friday: Lascana, Samsonite, American Tourister, Revolve y FWRD. Envía los datos robados a través de un canal de datos WebRTC en lugar de una solicitud web convencional. Los sitios afectados lo eliminaron el 24 y el 25 de noviembre.
 
-Mientras investigábamos la página de pago de un cliente, encontramos el mismo kit en más sitios, por más vías de entrada y durante un periodo más largo:
+**Encontramos este kit de forma independiente.** Nuestro propio rastreador registró el cargador en la página de pago de un cliente el 11 de noviembre de 2026, más de dos semanas antes de la publicación de InfoHawk, y nuestra investigación partió del caso de ese cliente, no de los indicadores de InfoHawk. A partir de él encontramos el mismo kit en más sitios, por más vías de entrada y durante un periodo más largo:
 
 - **28 sitios más.** 11 se alcanzaron a través de un único píxel de marketing comprometido. 8 marcas de restaurantes lo tenían en el contenido de página almacenado en su portal de pedidos. Un servicio de suscripción lo tenía en sus propias páginas en sus 8 sitios por país, y una marca de suplementos lo tenía en el head de su página. Otros dos buckets de S3 usaban un nombre de archivo distinto y no pudimos determinar qué sitios los cargaban.
 - **Entre 36 y 60 horas, aproximadamente, de compromiso del proveedor.** El píxel de Quorum se modificó entre el 22 y el 24 de noviembre. Todos los sitios que incluían el píxel en ese intervalo cargaron el cargador, no solo Lascana.
@@ -40,6 +40,23 @@ El informe de InfoHawk (reproducido por varios medios) describía:
 - tres vías de inyección: un píxel de Quorum modificado (Lascana), un ajuste editado del consentimiento de cookies de Seers (Samsonite y American Tourister) y un archivo en la propia CDN de Revolve (Revolve y FWRD).
 
 Todo lo que sigue es nuevo o confirma esa información con pruebas de primera mano.
+
+## Por qué WebRTC: la técnica de evasión
+
+WebRTC (Web Real-Time Communication) es la tecnología del navegador detrás de las videollamadas, el uso compartido de pantalla y el chat en el navegador. Además de audio y video ofrece **canales de datos**: un conducto directo y cifrado entre el navegador y otro punto que puede transportar cualquier dato. Todos los navegadores modernos lo incluyen y muchos sitios legítimos lo usan.
+
+BrandStatic / TURNcoat usa un canal de datos en lugar de una petición web normal, y eso es lo que lo hace difícil de ver:
+
+- **No es una petición web.** La mayoría de las herramientas de detección de skimmers vigilan el tráfico HTTP: el registro de red del navegador, los registros del proxy y del WAF, los inventarios de scripts y peticiones. Los datos de tarjeta enviados por un canal de datos nunca aparecen como una petición HTTP al servidor de nadie.
+- **Va cifrado de extremo a extremo** (DTLS) y normalmente viaja por UDP. Ni siquiera las herramientas de red que inspeccionan HTTPS pueden leerlo.
+- **Pasa por retransmisores en infraestructura de confianza.** El kit obliga a que el tráfico pase por servidores de retransmisión TURN, incluidos los de Cloudflare, de modo que el destino parece un proveedor grande y legítimo.
+- **No hay aviso.** Los navegadores piden permiso antes de usar la cámara, el micrófono o la pantalla, pero no antes de abrir un canal de datos. El comprador no ve nada.
+- **La Content Security Policy no lo cubre de forma fiable.** `connect-src` regula fetch y XHR, no la conexión WebRTC en sí, y el soporte de los navegadores para una política WebRTC separada es limitado.
+- **El código que roba llega por la misma vía.** El cargador de la página no contiene código de skimming. El operador lo envía por el canal de datos y el cargador lo ejecuta con `eval`, así que nunca existe como un archivo que se pueda analizar o del que se pueda calcular un hash.
+
+El punto débil es la preparación. Antes de abrir el canal de datos, el kit hace dos peticiones HTTPS normales para obtener las credenciales del retransmisor e intercambiar los datos de conexión (`/_cf/ice` y `/_cf/rel`). Esas peticiones son visibles para la monitorización del navegador. También aparecen en los informes de infracciones de CSP, pero solo si su política las bloquea y tiene los informes configurados, así que la ausencia de informes no las descarta. Una lista de permitidos en `connect-src` aplicada en las páginas de pago que no incluya el host del atacante las bloquea, de modo que WebRTC nunca arranca.
+
+**Actualización, 8 de diciembre de 2026: tenemos el código que roba.** Capturamos el código que el operador envía por el canal de datos a los visitantes de un sitio activo. Espera a que el comprador pulse el botón para continuar del formulario de pago y entonces lee el nombre del titular, el número de tarjeta, la fecha de vencimiento, el CVV, el teléfono, el correo y la dirección de facturación. Descarta los números de tarjeta enmascarados o no válidos, cifra lo recopilado con la clave pública del operador y lo envía por el mismo canal de datos. Ninguna petición web transporta los datos de la tarjeta.
 
 ## Cómo lo encontramos
 
@@ -59,7 +76,7 @@ El patrón es una imagen rota y oculta cuyo manejador de errores inyecta un scri
 |---|---|---|---|
 | Píxel de proveedor modificado (`qscripts.s3.amazonaws.com/pscript.js`, Quorum) | 11: marcas de artículos para el hogar, colchones y ropa de cama, una empresa de servicios públicos, un concesionario de autocaravanas, suelos, odontología, limpieza y pequeñas tiendas | 23–24 nov | `lascanas-static/gtage.js` |
 | Contenido de página almacenado en un portal de pedidos de restaurantes | 8 marcas de restaurantes | 30 nov – 7 dic | `<brand>-static/gtage.js`, mediante `<img onerror>` + `localStorage` + `eval` |
-| Texto en la propia página del comercio generada en el servidor (etiqueta del número de tarjeta, ASP.NET) | 1 servicio de suscripción (8 sitios por país) | 22 nov – 6 dic en nuestros escaneos | `<brand>-static/gtage.js`, mediante `<img onerror>` |
+| Texto en la propia página del comercio generada en el servidor (etiqueta del número de tarjeta, ASP.NET) | 1 servicio de suscripción (8 sitios por país) | 11 nov – 6 dic en nuestros escaneos | `<brand>-static/gtage.js`, mediante `<img onerror>` |
 | Etiqueta script en el head de la página (área "HTML head" del panel de administración de Magento 2, por su posición) | 1 marca de suplementos | 22 nov | `<brand>-static/gtage.js` (servido vacío: no inscrito) |
 | Un script de marketing propio en la CDN del comercio (ya notificado) | Revolve / FWRD | 21 nov | `fwrd-static/gtage.js` |
 
@@ -99,7 +116,7 @@ La aplicación de una sola página mostraba ese campo como HTML. En el servicio 
 
 Recuperamos dos compilaciones de la carga útil (payload), de unos 41 KB cada una. Son compilaciones específicas por víctima de un mismo kit que se denomina a sí mismo `quickfetch` y expone la variable global `KghRtc`.
 
-- **Por etapas y cifrada.** El cargador no contiene código de skimming. Obtiene un "catálogo" de `<label>.northbridgeads.com/api/v1/connect`, cifrado con AES-GCM con una clave derivada mediante PBKDF2, y lo coteja con un digest fijado en la compilación antes de ejecutarlo en la página.
+- **Por etapas y cifrada.** El cargador no contiene código de skimming. Su primera petición va a `<label>.northbridgeads.com` (`/_cf/ice`, bajo la base `/api/v1/connect`) y devuelve un "catálogo" cifrado con AES-GCM con una clave derivada mediante PBKDF2 y cotejado con un digest fijado en la compilación. El catálogo contiene credenciales del retransmisor (TURN) y un token de sesión, no código. El código de skimming es la segunda etapa: el operador lo envía por el canal de datos cuando se abre y el cargador lo ejecuta con `eval` (véase *Por qué WebRTC* más arriba). Una captura HTTP recupera el cargador y el tráfico cifrado de preparación, pero nunca el código de skimming.
 - **Objetivos por víctima.** Cada compilación incluye una lista de hosts y rutas de página. Una compilación para comercio minorista solo se ejecuta en `/fw/PaymentOptions.jsp` y su equivalente móvil, y solo en pantallas estrechas o táctiles. La compilación para restaurantes se ejecuta en todos los dispositivos. Los sitios no inscritos reciben `{available:false}`, que es lo que contenía el `gtage.js` vacío de una de las víctimas.
 - **Exfiltración por WebRTC.** `/_cf/ice` devuelve credenciales de relay (TURN) y `/_cf/rel` intercambia la oferta. Después, los datos salen por un canal de datos. La directiva CSP `connect-src` sí controla las dos solicitudes de arranque, por lo que una lista de permitidos estricta en las páginas de pago detiene el kit antes de que se abra WebRTC. Nada en la CSP controla de forma fiable el propio canal de datos.
 
@@ -136,4 +153,4 @@ SHA-256   ac234b0b1b6ceb6da6270b228685af4ec16a98d118a972b15402ca9e6fb99213  (mod
 
 ## Créditos y divulgación
 
-Las cinco primeras víctimas, el host de retransmisión y la técnica WebRTC fueron notificados por InfoHawk el 27 de noviembre de 2026. El 7 de diciembre de 2026 notificamos a todas las demás partes que descubrimos y compartimos los indicadores con ellas.
+Encontramos BrandStatic / TURNcoat de forma independiente, mediante nuestra propia monitorización de la página de pago de un cliente; nuestro primer registro del cargador es del 11 de noviembre de 2026. InfoHawk fue el primero en informar públicamente de la campaña, el 27 de noviembre de 2026, con las cinco primeras víctimas, el host de retransmisión y la técnica WebRTC, y se lo reconocemos. El 7 de diciembre de 2026 notificamos a todas las demás partes que descubrimos y compartimos los indicadores con ellas.

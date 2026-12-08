@@ -14,7 +14,7 @@ TocOpen: true
 
 ## Au-delà du bouton Envoyer
 
-Les attaques Magecart classiques ([présentées dans le Lab 1](/blog/posts/threat-intel/understanding-magecart/)) attendent que l'utilisateur clique sur « Envoyer » pour voler les données de paiement. Le skimming basé sur le DOM est plus agressif : il capture les données **frappe par frappe**, en temps réel, avant la soumission du moindre formulaire.
+Les attaques Magecart classiques ([présentées dans le Lab 1]({{< relref "understanding-magecart.md" >}})) attendent que l'utilisateur clique sur « Envoyer » pour voler les données de paiement. Le skimming basé sur le DOM est plus agressif : il capture les données **frappe par frappe**, en temps réel, avant la soumission du moindre formulaire.
 
 L'attaquant n'a pas besoin d'intercepter un événement de soumission de formulaire. Au moment où la victime clique sur « Payer », son numéro de carte, son CVV et ses informations de facturation se trouvent déjà sur un serveur C2 distant.
 
@@ -508,8 +508,8 @@ Le [Lab 2](https://labs.pcioasis.com/lab2) vous permet de :
 - Vous exercer à la détection avec les DevTools et les motifs d'analyse statique présentés ci-dessus
 
 **Poursuivez votre apprentissage :**
-- [Lab 1 : Magecart de base](/blog/posts/threat-intel/understanding-magecart/) : skimming classique à la soumission du formulaire
-- [Lab 3 : détournement d'extensions de navigateur](/blog/posts/threat-intel/supply-chain-attacks-extension-hijacking/) : attaques sur la chaîne d'approvisionnement via la compromission d'extensions
+- [Lab 1 : Magecart de base]({{< relref "understanding-magecart.md" >}}) : skimming classique à la soumission du formulaire
+- [Lab 3 : détournement d'extensions de navigateur]({{< relref "supply-chain-attacks-extension-hijacking.md" >}}) : attaques sur la chaîne d'approvisionnement via la compromission d'extensions
 - [Matrice MITRE ATT&CK](https://labs.pcioasis.com/mitre-attack) : T1185 Browser Session Hijacking, T1056.004 Credential API Hooking
 - [Modèle de menace interactif](https://labs.pcioasis.com/threat-model) : visualiser l'ensemble de la surface d'attaque
 

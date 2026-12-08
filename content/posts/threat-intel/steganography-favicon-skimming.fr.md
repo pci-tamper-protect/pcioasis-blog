@@ -126,7 +126,7 @@ Ce qui rend ce chargeur particulièrement difficile à signaler :
 1. **Il n'utilise que des API standard du navigateur** : `Image`, `Canvas`, `getImageData`, toutes légitimes et largement utilisées dans les scripts d'analytique et de traitement d'images.
 2. **La chaîne de la charge utile ne figure jamais dans le source** : pas de `eval("...")`, pas de littéraux de chaîne encodés, pas d'obfuscation évidente. Le code arrive sous forme d'octets de pixels à l'exécution.
 3. **La requête ressemble au chargement d'une image** : l'onglet Network affiche une requête GET vers un fichier `.ico` avec une réponse 200. Rien de suspect.
-4. **La directive CSP `script-src` n'est pas déclenchée** : la charge utile s'exécute dans `new Function()` appelé depuis un contexte de script déjà approuvé, le chargeur lui-même. Si l'origine du chargeur est approuvée, la charge utile s'exécute sans déclencher de violation CSP.
+4. **La directive CSP `script-src` ne l'arrête que sans `'unsafe-eval'`** : `new Function()` est une évaluation dynamique, donc une politique dont le `script-src` n'autorise pas `'unsafe-eval'` bloque la charge utile, même si l'origine du chargeur est autorisée. Beaucoup de pages de paiement autorisent `'unsafe-eval'` pour des gestionnaires de balises ou d'anciennes bibliothèques ; la charge utile s'y exécute alors depuis le chargeur approuvé sans aucune violation CSP.
 
 ## La charge utile cachée
 
@@ -209,7 +209,7 @@ Celui-ci renvoie un GIF transparent de 1×1 : la requête d'exfiltration appara�
 
 | Défense | Pourquoi elle échoue ici |
 |---|---|
-| CSP `script-src` | La charge utile s'exécute depuis un script en ligne approuvé, et non depuis l'URL d'un script externe |
+| CSP `script-src` | Les origines autorisées n'aident pas : la charge utile n'est pas l'URL d'un script. Seule l'absence de `'unsafe-eval'` bloque `new Function()`, et beaucoup de pages de paiement l'autorisent |
 | Subresource Integrity (SRI) | SRI s'applique à `<script src>` et `<link rel="stylesheet">`, pas aux fichiers image |
 | Règles de signatures JavaScript du WAF | Le favicon est un fichier image binaire ; les règles WAF visant les charges utiles `.js` ne l'inspectent jamais |
 | Analyse statique du code / SAST | Les scanners analysent les fichiers `.js` du dépôt ; la charge utile n'existe pas sous forme de fichier `.js` |

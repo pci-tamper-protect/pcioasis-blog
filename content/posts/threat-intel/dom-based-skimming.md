@@ -15,7 +15,7 @@ TocOpen: true
 
 ## Beyond the Submit Button
 
-Classic Magecart attacks ([covered in Lab 1](/blog/posts/threat-intel/understanding-magecart/)) wait for a user to hit "Submit" before stealing payment data. DOM-based skimming is more aggressive: it captures data **keystroke by keystroke**, in real time, before any form is submitted.
+Classic Magecart attacks ([covered in Lab 1]({{< relref "understanding-magecart.md" >}})) wait for a user to hit "Submit" before stealing payment data. DOM-based skimming is more aggressive: it captures data **keystroke by keystroke**, in real time, before any form is submitted.
 
 The attacker does not need to intercept a form submission event. By the time the victim clicks "Pay," their card number, CVV, and billing details are already sitting on a remote C2 server.
 
@@ -509,8 +509,8 @@ Isolating payment forms inside cross-origin iframes means injected JavaScript on
 - Practice detection using DevTools and the static analysis patterns above
 
 **Continue learning:**
-- [Lab 1: Basic Magecart](/blog/posts/threat-intel/understanding-magecart/) — classic form-submit skimming
-- [Lab 3: Browser Extension Hijacking](/blog/posts/threat-intel/supply-chain-attacks-extension-hijacking/) — supply chain attacks via extension compromise
+- [Lab 1: Basic Magecart]({{< relref "understanding-magecart.md" >}}) — classic form-submit skimming
+- [Lab 3: Browser Extension Hijacking]({{< relref "supply-chain-attacks-extension-hijacking.md" >}}) — supply chain attacks via extension compromise
 - [MITRE ATT&CK Matrix](https://labs.pcioasis.com/mitre-attack) — T1185 Browser Session Hijacking, T1056.004 Credential API Hooking
 - [Interactive Threat Model](https://labs.pcioasis.com/threat-model) — visualize the full attack surface
 

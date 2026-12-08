@@ -2,7 +2,7 @@
 title: "BrandStatic / TURNcoat: one WebRTC skimming kit, many doors in"
 slug: "brandstatic-webrtc-skimmer-campaign"
 date: 2026-12-07
-description: "We found the WebRTC skimming kit InfoHawk reported before Black Friday independently, in a customer's checkout, and traced it to 28 more sites, 33 in all. How WebRTC hides card theft from security tools, plus indicators, timeline and what to check."
+description: "We found the WebRTC skimming kit InfoHawk reported before Black Friday independently, in a customer's checkout, and traced it to 39 more sites, 44 in all, with 7 more suspected. How WebRTC hides card theft from security tools, plus indicators, timeline and what to check."
 categories: ["threat-intel"]
 tags: ["e-skimming", "magecart", "webrtc", "supply-chain", "threat-intel", "indicators"]
 author: "PCI Oasis research"
@@ -11,10 +11,10 @@ ShowToc: true
 TocOpen: true
 ---
 <div class="impact-counter" style="border:2px solid #c0392b;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.5rem;text-align:center">
-<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">33</div>
+<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">44</div>
 <div style="font-size:1.1rem;font-weight:600;margin-top:.25rem">sites impacted</div>
-<div style="font-size:.9rem;margin-top:.5rem"><strong>5</strong> reported by InfoHawk · <strong>28</strong> more found by PCI Oasis · <strong>3</strong> more suspected from bucket and server names alone</div>
-<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">As of 7 December 2026. 118 sites carried the compromised vendor pixel in November and December; the 11 we confirmed are counted above.</div>
+<div style="font-size:.9rem;margin-top:.5rem"><strong>5</strong> reported by InfoHawk · <strong>39</strong> more found by PCI Oasis · <strong>7</strong> more suspected from bucket names, server names or target lists</div>
+<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">As of 8 December 2026. 118 sites carried the compromised vendor pixel in November and December; the 11 we confirmed are counted above. Sites that loaded a compromised vendor script without being targeted aren't counted.</div>
 </div>
 
 ## Summary
@@ -25,7 +25,7 @@ On 27 November 2026 InfoHawk reported a card skimmer that ran on five retail che
 
 **We found this kit independently.** Our own crawler recorded the loader on a customer's checkout page on 11 November 2026, more than two weeks before InfoHawk published, and our investigation started from that customer's case, not from InfoHawk's indicators. Working from it, we found the same kit on more sites, through more ways in, over a longer period:
 
-- **28 more sites.** 11 were reached through one compromised marketing pixel. 8 restaurant brands had it in the page content stored in their ordering portal. A subscription service had it in its own pages on all 8 country sites, and a supplement brand had it in its page head. Two more S3 buckets used a different file name, and we couldn't tell which sites loaded them.
+- **39 more sites.** 11 were reached through one compromised marketing pixel. 8 restaurant brands had it in the page content stored in their ordering portal. A subscription service had it in its own pages on all 8 country sites, and a supplement brand had it in its page head. Two more S3 buckets used a different file name, and we couldn't tell which sites loaded them. Since 7 December we've found 11 more: through merchants' own script files, donation-form and payment-page settings, a referral pixel, a chat-widget vendor's hosted script, and a ticketing site's homepage that was still serving the loader on 8 December.
 - **About 36 to 60 hours of vendor compromise.** The Quorum pixel was altered between 22 and 24 November. Every site carrying the pixel in that window loaded the loader, not just Lascana.
 - **The loader hides in content, not code.** On at least two sites it was a hidden `<img onerror>` tag stored in a text field: a card-number label, and the page content stored in a restaurant ordering portal. Any page that renders that field runs it. A code review or a file-integrity check of the site's own JavaScript finds nothing.
 - **The infrastructure is still up.** As of 7 December the command server's wildcard DNS still resolves to 134.122.208.181 (already on Report URI's indicator list) and 134.122.208.174 (not previously published).
@@ -71,7 +71,7 @@ A customer's checkout page, served by their own ASP.NET application, carried thi
 
 The pattern is a broken, hidden image whose error handler injects a script, guarded to run once, with a file name that imitates Google's `gtag.js`. By the time we looked, AWS had disabled the bucket (`AllAccessDisabled`). We then searched public urlscan.io scans for the file name, the bucket pattern, the command-server domain and its IP addresses, and the payload hashes.
 
-## Four ways in
+## Ways in
 
 | Route | Sites | Dates seen | Loader |
 |---|---|---|---|
@@ -80,6 +80,8 @@ The pattern is a broken, hidden image whose error handler injects a script, guar
 | Text in the merchant's own server-rendered page (card-number label, ASP.NET) | 1 subscription service (8 country sites) | 11 Nov – 6 Dec in our scans | `<brand>-static/gtage.js`, via `<img onerror>` |
 | Script tag in the page head (Magento 2 admin "HTML head" area, by its position) | 1 supplement brand | 22 Nov | `<brand>-static/gtage.js` (served empty: not enrolled) |
 | A first-party marketing script on the merchant's CDN (already reported) | Revolve / FWRD | 21 Nov | `fwrd-static/gtage.js` |
+
+**Since 7 December** the routes have widened: code appended to merchants' own script files (a travel agency, a clinic's bill-pay site, a donation platform), loader tags in donation-form and government payment-page settings, two vendor scripts modified on the vendor's own storage (a referral pixel and a chat widget, which targeted three retail checkouts), and a script tag in a large ticketing site's homepage template.
 
 In two more buckets an earlier file name, `infoca.js`, was scanned on 20 and 21 November. Both were already blocked, and no scan shows which pages loaded them. Their names, like two of the command-server subdomains, suggest further targets, but that rests on the names alone.
 

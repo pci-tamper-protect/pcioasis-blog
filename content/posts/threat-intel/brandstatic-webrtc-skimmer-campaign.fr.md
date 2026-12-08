@@ -2,7 +2,7 @@
 title: "BrandStatic / TURNcoat : un seul kit de skimming WebRTC, de nombreuses portes d'entrée"
 slug: "brandstatic-webrtc-skimmer-campaign"
 date: 2026-12-07
-description: "Nous avons découvert de manière indépendante, sur la page de paiement d'un client, le kit de skimming WebRTC signalé par InfoHawk avant le Black Friday, et l'avons retrouvé sur 28 sites supplémentaires, 33 au total. Comment WebRTC cache le vol de cartes aux outils de sécurité, avec indicateurs, chronologie et points à vérifier."
+description: "Nous avons découvert de manière indépendante, sur la page de paiement d'un client, le kit de skimming WebRTC signalé par InfoHawk avant le Black Friday, et l'avons retrouvé sur 39 sites supplémentaires, 44 au total, et 7 autres sont soupçonnés. Comment WebRTC cache le vol de cartes aux outils de sécurité, avec indicateurs, chronologie et points à vérifier."
 categories: ["threat-intel"]
 tags: ["e-skimming", "magecart", "webrtc", "supply-chain", "threat-intel", "indicators"]
 author: "PCI Oasis research"
@@ -10,10 +10,10 @@ ShowToc: true
 TocOpen: true
 ---
 <div class="impact-counter" style="border:2px solid #c0392b;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.5rem;text-align:center">
-<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">33</div>
+<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">44</div>
 <div style="font-size:1.1rem;font-weight:600;margin-top:.25rem">sites touchés</div>
-<div style="font-size:.9rem;margin-top:.5rem"><strong>5</strong> signalés par InfoHawk · <strong>28</strong> de plus découverts par PCI Oasis · <strong>3</strong> de plus soupçonnés sur la seule base des noms de buckets et de serveurs</div>
-<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">Au 7 décembre 2026. 118 sites intégraient le pixel compromis du fournisseur en novembre et décembre ; les 11 que nous avons confirmés sont comptabilisés ci-dessus.</div>
+<div style="font-size:.9rem;margin-top:.5rem"><strong>5</strong> signalés par InfoHawk · <strong>39</strong> de plus découverts par PCI Oasis · <strong>7</strong> de plus soupçonnés d'après des noms de buckets, de serveurs ou des listes de cibles</div>
+<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">Au 8 décembre 2026. 118 sites intégraient le pixel compromis du fournisseur en novembre et décembre ; les 11 que nous avons confirmés sont comptabilisés ci-dessus. Les sites qui ont chargé un script de fournisseur compromis sans être ciblés ne sont pas comptés.</div>
 </div>
 
 ## Résumé
@@ -24,7 +24,7 @@ Le 27 novembre 2026, InfoHawk a signalé un skimmer de cartes bancaires actif su
 
 **Nous avons découvert ce kit de manière indépendante.** Notre propre robot d'analyse a enregistré le chargeur sur la page de paiement d'un client le 11 novembre 2026, plus de deux semaines avant la publication d'InfoHawk, et notre enquête est partie du cas de ce client, pas des indicateurs d'InfoHawk. À partir de là, nous avons retrouvé le même kit sur davantage de sites, par davantage de voies d'entrée, et sur une plus longue période :
 
-- **28 sites supplémentaires.** 11 ont été atteints via un même pixel marketing compromis. 8 enseignes de restauration l'avaient dans le contenu de page stocké dans leur portail de commande. Un service d'abonnement l'avait dans ses propres pages sur ses 8 sites nationaux, et une marque de compléments alimentaires dans l'en-tête de sa page. Deux autres buckets S3 utilisaient un nom de fichier différent, et nous n'avons pas pu déterminer quels sites les chargeaient.
+- **39 sites supplémentaires.** 11 ont été atteints via un même pixel marketing compromis. 8 enseignes de restauration l'avaient dans le contenu de page stocké dans leur portail de commande. Un service d'abonnement l'avait dans ses propres pages sur ses 8 sites nationaux, et une marque de compléments alimentaires dans l'en-tête de sa page. Deux autres buckets S3 utilisaient un nom de fichier différent, et nous n'avons pas pu déterminer quels sites les chargeaient. Depuis le 7 décembre, nous en avons trouvé 11 autres : via des fichiers de script propres aux commerçants, la configuration de formulaires de don et de pages de paiement, un pixel de parrainage, le script hébergé d'un fournisseur de chat, et la page d'accueil d'un site de billetterie qui servait encore le chargeur le 8 décembre.
 - **Environ 36 à 60 heures de compromission du fournisseur.** Le pixel Quorum a été modifié entre le 22 et le 24 novembre. Tous les sites qui intégraient le pixel pendant cette période ont chargé le chargeur, et pas seulement Lascana.
 - **Le chargeur se cache dans le contenu, pas dans le code.** Sur au moins deux sites, il s'agissait d'une balise `<img onerror>` masquée stockée dans un champ texte : un libellé de numéro de carte, et le contenu de page stocké dans un portail de commande de restaurants. Toute page qui affiche ce champ l'exécute. Une revue de code ou un contrôle d'intégrité des fichiers JavaScript du site ne détecte rien.
 - **L'infrastructure est toujours active.** Au 7 décembre, le DNS wildcard du serveur de commande résout toujours vers 134.122.208.181 (déjà présente dans la liste d'indicateurs de Report URI) et 134.122.208.174 (jamais publiée auparavant).
@@ -70,7 +70,7 @@ La page de paiement d'un client, servie par sa propre application ASP.NET, conte
 
 Le principe : une image cassée et masquée dont le gestionnaire d'erreur injecte un script, protégé pour ne s'exécuter qu'une fois, avec un nom de fichier qui imite le `gtag.js` de Google. Au moment de notre examen, AWS avait déjà désactivé le bucket (`AllAccessDisabled`). Nous avons ensuite recherché dans les analyses publiques de urlscan.io le nom de fichier, le motif de bucket, le domaine du serveur de commande et ses adresses IP, ainsi que les empreintes des charges utiles.
 
-## Quatre voies d'entrée
+## Voies d'entrée
 
 | Voie | Sites | Dates observées | Chargeur |
 |---|---|---|---|
@@ -79,6 +79,8 @@ Le principe : une image cassée et masquée dont le gestionnaire d'erreur inject
 | Texte dans la page rendue côté serveur du commerçant (libellé du numéro de carte, ASP.NET) | 1 service d'abonnement (8 sites nationaux) | 11 nov. – 6 déc. dans nos analyses | `<brand>-static/gtage.js`, via `<img onerror>` |
 | Balise script dans l'en-tête de page (zone « HTML head » de l'administration Magento 2, d'après sa position) | 1 marque de compléments alimentaires | 22 nov. | `<brand>-static/gtage.js` (servi vide : site non inscrit) |
 | Un script marketing propriétaire sur le CDN du commerçant (déjà signalé) | Revolve / FWRD | 21 nov. | `fwrd-static/gtage.js` |
+
+**Depuis le 7 décembre**, les voies d'entrée se sont élargies : du code ajouté aux fichiers de script propres des commerçants (une agence de voyages, le site de paiement des factures d'une clinique, une plateforme de dons), des balises du chargeur dans la configuration de formulaires de don et d'une page de paiement publique, deux scripts de fournisseurs modifiés sur le stockage même du fournisseur (un pixel de parrainage et un widget de chat, qui visait trois pages de paiement de commerçants), et une balise script dans le modèle de page d'accueil d'un grand site de billetterie.
 
 Dans deux autres buckets, un nom de fichier plus ancien, `infoca.js`, a été analysé les 20 et 21 novembre. Les deux étaient déjà bloqués, et aucune analyse n'indique quelles pages les chargeaient. Leurs noms, comme deux des sous-domaines du serveur de commande, laissent supposer d'autres cibles, mais cette hypothèse repose uniquement sur les noms.
 

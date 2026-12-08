@@ -2,7 +2,7 @@
 title: "BrandStatic: one WebRTC skimming kit, many doors in"
 slug: "brandstatic-webrtc-skimmer-campaign"
 date: 2026-12-07
-description: "The WebRTC skimmer InfoHawk reported before Black Friday reached 28 more sites, 33 in all, through a compromised marketing pixel and loaders hidden in stored page content. Indicators, timeline and what to check."
+description: "We found the WebRTC skimming kit InfoHawk reported before Black Friday independently, in a customer's checkout, and traced it to 28 more sites, 33 in all. How WebRTC hides card theft from security tools, plus indicators, timeline and what to check."
 categories: ["threat-intel"]
 tags: ["e-skimming", "magecart", "webrtc", "supply-chain", "threat-intel", "indicators"]
 author: "PCI Oasis research"
@@ -23,7 +23,7 @@ We call this campaign **BrandStatic**, after its most consistent fingerprint: th
 
 On 27 November 2026 InfoHawk reported a card skimmer that ran on five retail checkouts the week before Black Friday: Lascana, Samsonite, American Tourister, Revolve and FWRD. It sends stolen data over a WebRTC data channel rather than an ordinary web request. The affected sites removed it on 24 and 25 November.
 
-While investigating a customer's checkout, we found the same kit on more sites, through more ways in, over a longer period:
+**We found this kit independently.** Our own crawler recorded the loader on a customer's checkout page on 11 November 2026, more than two weeks before InfoHawk published, and our investigation started from that customer's case, not from InfoHawk's indicators. Working from it, we found the same kit on more sites, through more ways in, over a longer period:
 
 - **28 more sites.** 11 were reached through one compromised marketing pixel. 8 restaurant brands had it in the page content stored in their ordering portal. A subscription service had it in its own pages on all 8 country sites, and a supplement brand had it in its page head. Two more S3 buckets used a different file name, and we couldn't tell which sites loaded them.
 - **About 36 to 60 hours of vendor compromise.** The Quorum pixel was altered between 22 and 24 November. Every site carrying the pixel in that window loaded the loader, not just Lascana.
@@ -41,6 +41,21 @@ InfoHawk's report (republished by several outlets) described:
 - three injection routes: an altered Quorum pixel (Lascana), an edited Seers cookie-consent setting (Samsonite and American Tourister), and a file on Revolve's own CDN (Revolve and FWRD).
 
 Everything below is new, or confirms that reporting with primary evidence.
+
+## Why WebRTC: the evasion technique
+
+WebRTC (Web Real-Time Communication) is the browser technology behind video calls, screen sharing and in-browser chat. Besides audio and video it offers **data channels**: a direct, encrypted pipe between the browser and another endpoint that can carry any data. Every modern browser has it built in, and many legitimate sites use it.
+
+BrandStatic uses a data channel instead of an ordinary web request, and that is what makes it hard to see:
+
+- **It isn't a web request.** Most skimmer detection watches HTTP traffic: requests in the browser's network log, proxy and WAF logs, script and request inventories. Card data sent over a data channel never shows up as an HTTP request to anyone's server.
+- **It's encrypted end to end** (DTLS), and it usually runs over UDP. Network tools that inspect HTTPS still can't read it.
+- **It goes through relays on trusted infrastructure.** The kit forces traffic through TURN relay servers, including Cloudflare's, so the destination looks like a large, legitimate provider.
+- **There is no prompt.** Browsers ask before a site uses the camera, microphone or screen, but not before it opens a data channel. The shopper sees nothing.
+- **Content Security Policy doesn't reliably cover it.** `connect-src` governs fetch and XHR, not the WebRTC connection itself, and browser support for a separate WebRTC policy is limited.
+- **The stealing code arrives the same way.** The loader on the page contains no skimming code. The operator pushes it down the data channel and the loader runs it with `eval`, so it never exists as a file to scan or hash.
+
+The weak point is setup. Before the data channel opens, the kit makes two ordinary HTTPS requests to fetch relay credentials and exchange connection details (`/_cf/ice` and `/_cf/rel`). Those requests are visible to browser monitoring and CSP reports, and a strict `connect-src` allowlist on payment pages blocks them, so WebRTC never starts.
 
 ## How we found it
 
@@ -60,7 +75,7 @@ The pattern is a broken, hidden image whose error handler injects a script, guar
 |---|---|---|---|
 | Altered vendor pixel (`qscripts.s3.amazonaws.com/pscript.js`, Quorum) | 11: home goods, mattress and bedding brands, a utility, an RV dealer, flooring, dental, cleaning and small shops | 23–24 Nov | `lascanas-static/gtage.js` |
 | Stored page content in a restaurant ordering portal | 8 restaurant brands | 30 Nov – 7 Dec | `<brand>-static/gtage.js`, via `<img onerror>` + `localStorage` + `eval` |
-| Text in the merchant's own server-rendered page (card-number label, ASP.NET) | 1 subscription service (8 country sites) | 22 Nov – 6 Dec in our scans | `<brand>-static/gtage.js`, via `<img onerror>` |
+| Text in the merchant's own server-rendered page (card-number label, ASP.NET) | 1 subscription service (8 country sites) | 11 Nov – 6 Dec in our scans | `<brand>-static/gtage.js`, via `<img onerror>` |
 | Script tag in the page head (Magento 2 admin "HTML head" area, by its position) | 1 supplement brand | 22 Nov | `<brand>-static/gtage.js` (served empty: not enrolled) |
 | A first-party marketing script on the merchant's CDN (already reported) | Revolve / FWRD | 21 Nov | `fwrd-static/gtage.js` |
 
@@ -137,4 +152,4 @@ SHA-256   ac234b0b1b6ceb6da6270b228685af4ec16a98d118a972b15402ca9e6fb99213  (mod
 
 ## Credit and disclosure
 
-The first five victims, the relay host and the WebRTC technique were reported by InfoHawk on 27 November 2026. On 7 December 2026 we notified all remaining parties we discovered and shared the indicators with them.
+We found BrandStatic independently, through our own monitoring of a customer's checkout; our earliest recording of the loader is from 11 November 2026. InfoHawk was first to report the campaign publicly, on 27 November 2026, naming the first five victims, the relay host and the WebRTC technique, and we credit them for that. On 7 December 2026 we notified all remaining parties we discovered and shared the indicators with them.

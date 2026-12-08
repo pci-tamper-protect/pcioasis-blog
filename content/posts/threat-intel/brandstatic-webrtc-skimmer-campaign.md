@@ -1,5 +1,5 @@
 ---
-title: "BrandStatic / Turncoat: one WebRTC skimming kit, many doors in"
+title: "BrandStatic / TURNcoat: one WebRTC skimming kit, many doors in"
 slug: "brandstatic-webrtc-skimmer-campaign"
 date: 2026-12-07
 description: "We found the WebRTC skimming kit InfoHawk reported before Black Friday independently, in a customer's checkout, and traced it to 28 more sites, 33 in all. How WebRTC hides card theft from security tools, plus indicators, timeline and what to check."
@@ -19,7 +19,7 @@ TocOpen: true
 
 ## Summary
 
-We call this campaign **BrandStatic**, after its most consistent fingerprint: the loader is served from Amazon S3 buckets named after a target brand, `<brand>-static`. The mapping isn't one bucket per site. Sites reached through a shared vendor load that route's bucket: all 11 sites behind the compromised pixel loaded `lascanas-static`. We call the kit itself **Turncoat**, after the TURN relay servers it hides its traffic behind; it has since moved off S3, so we refer to the whole as **BrandStatic / Turncoat**.
+We call this campaign **BrandStatic**, after its most consistent fingerprint: the loader is served from Amazon S3 buckets named after a target brand, `<brand>-static`. The mapping isn't one bucket per site. Sites reached through a shared vendor load that route's bucket: all 11 sites behind the compromised pixel loaded `lascanas-static`. We call the kit itself **TURNcoat**, after the TURN relay servers it hides its traffic behind; it has since moved off S3, so we refer to the whole as **BrandStatic / TURNcoat**.
 
 On 27 November 2026 InfoHawk reported a card skimmer that ran on five retail checkouts the week before Black Friday: Lascana, Samsonite, American Tourister, Revolve and FWRD. It sends stolen data over a WebRTC data channel rather than an ordinary web request. The affected sites removed it on 24 and 25 November.
 
@@ -46,7 +46,7 @@ Everything below is new, or confirms that reporting with primary evidence.
 
 WebRTC (Web Real-Time Communication) is the browser technology behind video calls, screen sharing and in-browser chat. Besides audio and video it offers **data channels**: a direct, encrypted pipe between the browser and another endpoint that can carry any data. Every modern browser has it built in, and many legitimate sites use it.
 
-BrandStatic / Turncoat uses a data channel instead of an ordinary web request, and that is what makes it hard to see:
+BrandStatic / TURNcoat uses a data channel instead of an ordinary web request, and that is what makes it hard to see:
 
 - **It isn't a web request.** Most skimmer detection watches HTTP traffic: requests in the browser's network log, proxy and WAF logs, script and request inventories. Card data sent over a data channel never shows up as an HTTP request to anyone's server.
 - **It's encrypted end to end** (DTLS), and it usually runs over UDP. Network tools that inspect HTTPS still can't read it.
@@ -154,4 +154,4 @@ SHA-256   ac234b0b1b6ceb6da6270b228685af4ec16a98d118a972b15402ca9e6fb99213  (mod
 
 ## Credit and disclosure
 
-We found BrandStatic / Turncoat independently, through our own monitoring of a customer's checkout; our earliest recording of the loader is from 11 November 2026. InfoHawk was first to report the campaign publicly, on 27 November 2026, naming the first five victims, the relay host and the WebRTC technique, and we credit them for that. On 7 December 2026 we notified all remaining parties we discovered and shared the indicators with them.
+We found BrandStatic / TURNcoat independently, through our own monitoring of a customer's checkout; our earliest recording of the loader is from 11 November 2026. InfoHawk was first to report the campaign publicly, on 27 November 2026, naming the first five victims, the relay host and the WebRTC technique, and we credit them for that. On 7 December 2026 we notified all remaining parties we discovered and shared the indicators with them.

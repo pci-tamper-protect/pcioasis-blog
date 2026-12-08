@@ -1,5 +1,5 @@
 ---
-title: "BrandStatic: un kit de skimming por WebRTC, muchas vías de entrada"
+title: "BrandStatic / Turncoat: un kit de skimming por WebRTC, muchas vías de entrada"
 slug: "brandstatic-webrtc-skimmer-campaign"
 date: 2026-12-07
 description: "Encontramos de forma independiente, en la página de pago de un cliente, el kit de skimming por WebRTC que InfoHawk notificó antes del Black Friday, y lo rastreamos hasta 28 sitios más, 33 en total. Cómo WebRTC oculta el robo de tarjetas a las herramientas de seguridad, además de indicadores, cronología y qué revisar."
@@ -18,7 +18,7 @@ TocOpen: true
 
 ## Resumen
 
-Llamamos a esta campaña **BrandStatic** por su huella más constante: el cargador se sirve desde buckets de Amazon S3 con el nombre de una marca objetivo, `<brand>-static`. La correspondencia no es de un bucket por sitio. Los sitios alcanzados a través de un proveedor compartido cargan el bucket de esa vía: los 11 sitios afectados por el píxel comprometido cargaban `lascanas-static`.
+Llamamos a esta campaña **BrandStatic** por su huella más constante: el cargador se sirve desde buckets de Amazon S3 con el nombre de una marca objetivo, `<brand>-static`. La correspondencia no es de un bucket por sitio. Los sitios alcanzados a través de un proveedor compartido cargan el bucket de esa vía: los 11 sitios afectados por el píxel comprometido cargaban `lascanas-static`. Al kit en sí lo llamamos **Turncoat**, por los servidores de retransmisión TURN tras los que oculta su tráfico; desde entonces ha dejado S3, así que nos referimos al conjunto como **BrandStatic / Turncoat**.
 
 El 27 de noviembre de 2026, InfoHawk informó de un skimmer de tarjetas que se ejecutó en las páginas de pago de cinco comercios minoristas la semana anterior al Black Friday: Lascana, Samsonite, American Tourister, Revolve y FWRD. Envía los datos robados a través de un canal de datos WebRTC en lugar de una solicitud web convencional. Los sitios afectados lo eliminaron el 24 y el 25 de noviembre.
 
@@ -45,7 +45,7 @@ Todo lo que sigue es nuevo o confirma esa información con pruebas de primera ma
 
 WebRTC (Web Real-Time Communication) es la tecnología del navegador detrás de las videollamadas, el uso compartido de pantalla y el chat en el navegador. Además de audio y video ofrece **canales de datos**: un conducto directo y cifrado entre el navegador y otro punto que puede transportar cualquier dato. Todos los navegadores modernos lo incluyen y muchos sitios legítimos lo usan.
 
-BrandStatic usa un canal de datos en lugar de una petición web normal, y eso es lo que lo hace difícil de ver:
+BrandStatic / Turncoat usa un canal de datos en lugar de una petición web normal, y eso es lo que lo hace difícil de ver:
 
 - **No es una petición web.** La mayoría de las herramientas de detección de skimmers vigilan el tráfico HTTP: el registro de red del navegador, los registros del proxy y del WAF, los inventarios de scripts y peticiones. Los datos de tarjeta enviados por un canal de datos nunca aparecen como una petición HTTP al servidor de nadie.
 - **Va cifrado de extremo a extremo** (DTLS) y normalmente viaja por UDP. Ni siquiera las herramientas de red que inspeccionan HTTPS pueden leerlo.
@@ -153,4 +153,4 @@ SHA-256   ac234b0b1b6ceb6da6270b228685af4ec16a98d118a972b15402ca9e6fb99213  (mod
 
 ## Créditos y divulgación
 
-Encontramos BrandStatic de forma independiente, mediante nuestra propia monitorización de la página de pago de un cliente; nuestro primer registro del cargador es del 11 de noviembre de 2026. InfoHawk fue el primero en informar públicamente de la campaña, el 27 de noviembre de 2026, con las cinco primeras víctimas, el host de retransmisión y la técnica WebRTC, y se lo reconocemos. El 7 de diciembre de 2026 notificamos a todas las demás partes que descubrimos y compartimos los indicadores con ellas.
+Encontramos BrandStatic / Turncoat de forma independiente, mediante nuestra propia monitorización de la página de pago de un cliente; nuestro primer registro del cargador es del 11 de noviembre de 2026. InfoHawk fue el primero en informar públicamente de la campaña, el 27 de noviembre de 2026, con las cinco primeras víctimas, el host de retransmisión y la técnica WebRTC, y se lo reconocemos. El 7 de diciembre de 2026 notificamos a todas las demás partes que descubrimos y compartimos los indicadores con ellas.

@@ -1,5 +1,5 @@
 ---
-title: "BrandStatic : un seul kit de skimming WebRTC, de nombreuses portes d'entrée"
+title: "BrandStatic / Turncoat : un seul kit de skimming WebRTC, de nombreuses portes d'entrée"
 slug: "brandstatic-webrtc-skimmer-campaign"
 date: 2026-12-07
 description: "Nous avons découvert de manière indépendante, sur la page de paiement d'un client, le kit de skimming WebRTC signalé par InfoHawk avant le Black Friday, et l'avons retrouvé sur 28 sites supplémentaires, 33 au total. Comment WebRTC cache le vol de cartes aux outils de sécurité, avec indicateurs, chronologie et points à vérifier."
@@ -18,7 +18,7 @@ TocOpen: true
 
 ## Résumé
 
-Nous appelons cette campagne **BrandStatic**, d'après son empreinte la plus constante : le chargeur est servi depuis des buckets Amazon S3 nommés d'après une marque ciblée, `<brand>-static`. La correspondance n'est pas d'un bucket par site. Les sites atteints via un fournisseur commun chargent le bucket propre à cette voie : les 11 sites exposés via le pixel compromis chargeaient tous `lascanas-static`.
+Nous appelons cette campagne **BrandStatic**, d'après son empreinte la plus constante : le chargeur est servi depuis des buckets Amazon S3 nommés d'après une marque ciblée, `<brand>-static`. La correspondance n'est pas d'un bucket par site. Les sites atteints via un fournisseur commun chargent le bucket propre à cette voie : les 11 sites exposés via le pixel compromis chargeaient tous `lascanas-static`. Nous appelons le kit lui-même **Turncoat**, d'après les serveurs relais TURN derrière lesquels il cache son trafic ; il a depuis quitté S3, et nous désignons donc l'ensemble sous le nom **BrandStatic / Turncoat**.
 
 Le 27 novembre 2026, InfoHawk a signalé un skimmer de cartes bancaires actif sur cinq pages de paiement de commerçants la semaine précédant le Black Friday : Lascana, Samsonite, American Tourister, Revolve et FWRD. Il envoie les données volées via un canal de données WebRTC plutôt que par une requête web ordinaire. Les sites concernés l'ont supprimé les 24 et 25 novembre.
 
@@ -45,7 +45,7 @@ Tout ce qui suit est nouveau, ou confirme ces informations par des preuves de pr
 
 WebRTC (Web Real-Time Communication) est la technologie du navigateur derrière les appels vidéo, le partage d'écran et le chat dans le navigateur. En plus de l'audio et de la vidéo, elle offre des **canaux de données** : un tuyau direct et chiffré entre le navigateur et un autre point, capable de transporter n'importe quelle donnée. Tous les navigateurs modernes l'intègrent, et de nombreux sites légitimes l'utilisent.
 
-BrandStatic utilise un canal de données au lieu d'une requête web ordinaire, et c'est ce qui le rend difficile à voir :
+BrandStatic / Turncoat utilise un canal de données au lieu d'une requête web ordinaire, et c'est ce qui le rend difficile à voir :
 
 - **Ce n'est pas une requête web.** La plupart des outils de détection de skimmers surveillent le trafic HTTP : le journal réseau du navigateur, les journaux du proxy et du WAF, les inventaires de scripts et de requêtes. Les données de carte envoyées par un canal de données n'apparaissent jamais comme une requête HTTP vers le serveur de qui que ce soit.
 - **Il est chiffré de bout en bout** (DTLS) et passe généralement par UDP. Même les outils réseau qui inspectent le HTTPS ne peuvent pas le lire.
@@ -153,4 +153,4 @@ SHA-256   ac234b0b1b6ceb6da6270b228685af4ec16a98d118a972b15402ca9e6fb99213  (mod
 
 ## Crédits et divulgation
 
-Nous avons découvert BrandStatic de manière indépendante, grâce à notre propre surveillance de la page de paiement d'un client ; notre premier enregistrement du chargeur date du 11 novembre 2026. InfoHawk a été le premier à rendre la campagne publique, le 27 novembre 2026, en nommant les cinq premières victimes, l'hôte relais et la technique WebRTC, et nous le reconnaissons. Le 7 décembre 2026, nous avons informé toutes les autres parties que nous avons découvertes et leur avons communiqué les indicateurs.
+Nous avons découvert BrandStatic / Turncoat de manière indépendante, grâce à notre propre surveillance de la page de paiement d'un client ; notre premier enregistrement du chargeur date du 11 novembre 2026. InfoHawk a été le premier à rendre la campagne publique, le 27 novembre 2026, en nommant les cinq premières victimes, l'hôte relais et la technique WebRTC, et nous le reconnaissons. Le 7 décembre 2026, nous avons informé toutes les autres parties que nous avons découvertes et leur avons communiqué les indicateurs.

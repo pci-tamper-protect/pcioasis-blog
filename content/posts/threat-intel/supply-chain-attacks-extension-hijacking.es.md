@@ -458,8 +458,8 @@ El [Laboratorio 3](https://labs.pcioasis.com/lab3) le permite:
 - Practicar la detección con el panel Sources de DevTools y los patrones de `chrome.cookies` anteriores
 
 **Siga aprendiendo:**
-- [Laboratorio 1: Magecart básico](/blog/posts/threat-intel/understanding-magecart/): skimming mediante inyección directa de JavaScript
-- [Laboratorio 2: Skimming basado en DOM](/blog/posts/threat-intel/dom-based-skimming/): captura de pulsaciones en tiempo real y evasión con Shadow DOM
+- [Laboratorio 1: Magecart básico]({{< relref "understanding-magecart.md" >}}): skimming mediante inyección directa de JavaScript
+- [Laboratorio 2: Skimming basado en DOM]({{< relref "dom-based-skimming.md" >}}): captura de pulsaciones en tiempo real y evasión con Shadow DOM
 - [Matriz MITRE ATT&CK](https://labs.pcioasis.com/mitre-attack): T1176 Browser Extensions, T1539 Steal Web Session Cookie
 - [Modelo de amenazas interactivo](https://labs.pcioasis.com/threat-model): trace toda la superficie de ataque de la cadena de suministro
 

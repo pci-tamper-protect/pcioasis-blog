@@ -459,8 +459,8 @@ If you publish a browser extension:
 - Practice detection using the DevTools Sources panel and `chrome.cookies` patterns above
 
 **Continue learning:**
-- [Lab 1: Basic Magecart](/blog/posts/threat-intel/understanding-magecart/) — direct JavaScript injection skimming
-- [Lab 2: DOM-Based Skimming](/blog/posts/threat-intel/dom-based-skimming/) — real-time keystroke capture and Shadow DOM evasion
+- [Lab 1: Basic Magecart]({{< relref "understanding-magecart.md" >}}) — direct JavaScript injection skimming
+- [Lab 2: DOM-Based Skimming]({{< relref "dom-based-skimming.md" >}}) — real-time keystroke capture and Shadow DOM evasion
 - [MITRE ATT&CK Matrix](https://labs.pcioasis.com/mitre-attack) — T1176 Browser Extensions, T1539 Steal Web Session Cookie
 - [Interactive Threat Model](https://labs.pcioasis.com/threat-model) — map the full supply chain attack surface
 

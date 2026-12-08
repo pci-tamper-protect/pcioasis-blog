@@ -126,7 +126,7 @@ Lo que hace que este cargador sea especialmente difícil de detectar:
 1. **Solo utiliza API estándar del navegador**: `Image`, `Canvas`, `getImageData`; todas legítimas y muy utilizadas en scripts de analítica y de procesamiento de imágenes.
 2. **La cadena de la carga útil nunca aparece en el código fuente**: no hay `eval("...")`, ni literales de cadena codificados, ni ofuscación evidente. El código llega como bytes de píxeles en tiempo de ejecución.
 3. **La solicitud parece la carga de una imagen**: la pestaña de red muestra una solicitud GET de un archivo `.ico` con una respuesta 200. Nada sospechoso.
-4. **No se activa el `script-src` de la CSP**: la carga útil se ejecuta dentro de `new Function()`, invocada desde un contexto de script que ya es de confianza: el propio cargador. Si el origen del cargador es de confianza, la carga útil se ejecuta sin provocar ninguna infracción de la CSP.
+4. **El `script-src` de la CSP solo lo detiene sin `'unsafe-eval'`**: `new Function()` es evaluación dinámica, así que una política cuyo `script-src` no permite `'unsafe-eval'` bloquea la carga útil aunque el origen del cargador esté permitido. Muchas páginas de pago permiten `'unsafe-eval'` por los gestores de etiquetas o bibliotecas antiguas; en ellas, la carga útil se ejecuta desde el cargador de confianza sin ninguna infracción de la CSP.
 
 ## La carga útil oculta
 
@@ -209,7 +209,7 @@ Esta devuelve un GIF transparente de 1×1, de modo que la solicitud de exfiltrac
 
 | Defensa | Por qué falla en este caso |
 |---|---|
-| CSP `script-src` | La carga útil se ejecuta desde un script en línea de confianza, no desde la URL de un script externo |
+| CSP `script-src` | Los orígenes permitidos no ayudan: la carga útil no es la URL de un script. Solo la ausencia de `'unsafe-eval'` bloquea `new Function()`, y muchas páginas de pago la permiten |
 | Subresource Integrity (SRI) | SRI se aplica a `<script src>` y a `<link rel="stylesheet">`, no a archivos de imagen |
 | Reglas de firmas de JavaScript del WAF | El favicon es un archivo de imagen binario; las reglas del WAF para cargas útiles `.js` nunca lo inspeccionan |
 | Análisis estático de código / SAST | Los analizadores se ejecutan sobre los archivos `.js` del repositorio; la carga útil no existe como archivo `.js` |

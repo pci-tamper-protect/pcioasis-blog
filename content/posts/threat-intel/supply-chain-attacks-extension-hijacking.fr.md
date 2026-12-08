@@ -458,8 +458,8 @@ Le [Lab 3](https://labs.pcioasis.com/lab3) vous permet de :
 - Vous exercer à la détection avec le panneau Sources des DevTools et les motifs `chrome.cookies` présentés ci-dessus
 
 **Poursuivez votre apprentissage :**
-- [Lab 1 : Magecart de base](/blog/posts/threat-intel/understanding-magecart/) : skimming par injection directe de JavaScript
-- [Lab 2 : skimming basé sur le DOM](/blog/posts/threat-intel/dom-based-skimming/) : capture des frappes en temps réel et évasion via le Shadow DOM
+- [Lab 1 : Magecart de base]({{< relref "understanding-magecart.md" >}}) : skimming par injection directe de JavaScript
+- [Lab 2 : skimming basé sur le DOM]({{< relref "dom-based-skimming.md" >}}) : capture des frappes en temps réel et évasion via le Shadow DOM
 - [Matrice MITRE ATT&CK](https://labs.pcioasis.com/mitre-attack) : T1176 Browser Extensions, T1539 Steal Web Session Cookie
 - [Modèle de menace interactif](https://labs.pcioasis.com/threat-model) : cartographier l'ensemble de la surface d'attaque de la chaîne d'approvisionnement
 

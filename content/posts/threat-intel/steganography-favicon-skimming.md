@@ -127,7 +127,7 @@ What makes this loader particularly difficult to flag:
 1. **It uses only standard browser APIs**: `Image`, `Canvas`, `getImageData` — all legitimate, all widely used in analytics and image processing scripts.
 2. **The payload string is never in the source**: No `eval("...")`, no encoded string literals, no obvious obfuscation. The code arrives as pixel bytes at runtime.
 3. **The request looks like an image load**: The network tab shows a GET request for a `.ico` file with a 200 response. Nothing suspicious.
-4. **CSP `script-src` is not triggered**: The payload executes inside `new Function()` called from an already-trusted script context — the loader itself. If the loader's origin is trusted, the payload runs without triggering any CSP violations.
+4. **CSP `script-src` only stops it without `'unsafe-eval'`**: `new Function()` is dynamic evaluation, so a policy whose `script-src` omits `'unsafe-eval'` blocks the payload even though the loader's origin is allowed. Many checkout pages allow `'unsafe-eval'` for tag managers or legacy libraries; there, the payload runs from the trusted loader without any CSP violation.
 
 ## The Hidden Payload
 
@@ -210,7 +210,7 @@ This returns a 1×1 transparent GIF — so the exfiltration request appears in t
 
 | Defense | Why it fails here |
 |---|---|
-| `script-src` CSP | Payload executes from within a trusted inline script, not from an external script URL |
+| `script-src` CSP | Allowed origins don't help: the payload isn't a script URL. Only omitting `'unsafe-eval'` stops `new Function()`, and many checkout pages allow it |
 | Subresource Integrity (SRI) | SRI applies to `<script src>` and `<link rel="stylesheet">` — not to image files |
 | WAF JavaScript signature rules | The favicon is a binary image file; WAF rules for `.js` payloads never inspect it |
 | Static code analysis / SAST | Scanners run against `.js` files in the repository — the payload does not exist as a `.js` file |

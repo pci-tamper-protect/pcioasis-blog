@@ -14,7 +14,7 @@ TocOpen: true
 
 ## Más allá del botón de envío
 
-Los ataques Magecart clásicos ([tratados en el Laboratorio 1](/blog/posts/threat-intel/understanding-magecart/)) esperan a que el usuario pulse "Enviar" para robar los datos de pago. El skimming basado en DOM es más agresivo: captura los datos **pulsación por pulsación**, en tiempo real, antes de que se envíe ningún formulario.
+Los ataques Magecart clásicos ([tratados en el Laboratorio 1]({{< relref "understanding-magecart.md" >}})) esperan a que el usuario pulse "Enviar" para robar los datos de pago. El skimming basado en DOM es más agresivo: captura los datos **pulsación por pulsación**, en tiempo real, antes de que se envíe ningún formulario.
 
 El atacante no necesita interceptar el evento de envío del formulario. Cuando la víctima hace clic en "Pagar", su número de tarjeta, su CVV y sus datos de facturación ya están en un servidor C2 remoto.
 
@@ -508,8 +508,8 @@ El [Laboratorio 2](https://labs.pcioasis.com/lab2) le permite:
 - Practicar la detección con DevTools y los patrones de análisis estático anteriores
 
 **Siga aprendiendo:**
-- [Laboratorio 1: Magecart básico](/blog/posts/threat-intel/understanding-magecart/): skimming clásico en el envío del formulario
-- [Laboratorio 3: Secuestro de extensiones del navegador](/blog/posts/threat-intel/supply-chain-attacks-extension-hijacking/): ataques a la cadena de suministro mediante el compromiso de extensiones
+- [Laboratorio 1: Magecart básico]({{< relref "understanding-magecart.md" >}}): skimming clásico en el envío del formulario
+- [Laboratorio 3: Secuestro de extensiones del navegador]({{< relref "supply-chain-attacks-extension-hijacking.md" >}}): ataques a la cadena de suministro mediante el compromiso de extensiones
 - [Matriz MITRE ATT&CK](https://labs.pcioasis.com/mitre-attack): T1185 Browser Session Hijacking, T1056.004 Credential API Hooking
 - [Modelo de amenazas interactivo](https://labs.pcioasis.com/threat-model): visualice toda la superficie de ataque
 

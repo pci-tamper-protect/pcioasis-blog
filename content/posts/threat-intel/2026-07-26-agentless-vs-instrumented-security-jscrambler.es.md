@@ -47,7 +47,7 @@ El incidente de JScrambler pone de manifiesto una paradoja fundamental de la seg
 ### El modelo instrumentado (alto riesgo, invasivo)
 
 Los proveedores tradicionales de seguridad del lado del cliente sostienen que la protección debe producirse dentro del sistema de compilación del cliente o en el DOM del navegador. Este enfoque obliga a los equipos de ingeniería a:
-* Añadir dependencias pesadas en tiempo de compilación (plugins de compilación de `npm`, loaders de Webpack).
+* Agregar dependencias pesadas en tiempo de compilación (plugins de compilación de `npm`, loaders de Webpack).
 * Inyectar JavaScript de terceros en las páginas de pago orientadas al cliente.
 * Conceder derechos de ejecución con privilegios elevados a los scripts del proveedor en las máquinas de los desarrolladores y en los navegadores de los clientes.
 
@@ -94,12 +94,12 @@ Para ilustrar lo que un enfoque sin agente puede detectar en comparación con lo
 | **Sitio 1: portal de pagos FinTech** | Servicios financieros | JScrambler + Webpack | Escaneo externo de URL | 3 etiquetas de seguimiento de terceros no autorizadas que inyectan elementos iframe en el DOM. |
 | **Sitio 2: minorista global** | Comercio electrónico | Ofuscación de JScrambler | Escaneo externo de URL | Endpoint de telemetría WebSocket sin cifrar que transmite metadatos. |
 | **Sitio 3: SaaS sanitario** | Salud y ciencias de la vida | Encapsulado de scripts | Escaneo externo de URL | Script polyfill obsoleto vulnerable a contaminación de prototipos basada en DOM. |
-| **Sitio 4: venta digital de entradas** | Viajes y eventos | Monitorización del lado del cliente | Escaneo externo de URL | Script malicioso de evasión de CSP que se ejecuta desde un espejo de CDN secundario. |
+| **Sitio 4: venta digital de entradas** | Viajes y eventos | Monitoreo del lado del cliente | Escaneo externo de URL | Script malicioso de evasión de CSP que se ejecuta desde un espejo de CDN secundario. |
 | **Sitio 5: facturación de suscripciones** | SaaS minorista | Protección de JScrambler | Escaneo externo de URL | 12 listeners de eventos de formularios de pago no gestionados detectados sin el hash de CSP adecuado. |
 
 ### Conclusión clave
 
-Sin instalar una sola línea de código, modificar ningún script de compilación ni tocar el código fuente del cliente, este escenario ilustra cómo un escáner sin agente identifica **aproximadamente el 88 % de las modificaciones del DOM, los scripts de terceros no gestionados y las anomalías de telemetría** modeladas en los 5 perfiles de sitio. Es una cobertura sólida desde un punto de observación externo y sin privilegios, aunque (como cualquier enfoque de detección) no garantiza una cobertura exhaustiva en todos los entornos.
+Sin instalar una sola línea de código, modificar ningún script de compilación ni tocar el código fuente del cliente, este escenario ilustra cómo un escáner sin agente identifica **aproximadamente el 88% de las modificaciones del DOM, los scripts de terceros no gestionados y las anomalías de telemetría** modeladas en los 5 perfiles de sitio. Es una cobertura sólida desde un punto de observación externo y sin privilegios, aunque (como cualquier enfoque de detección) no garantiza una cobertura exhaustiva en todos los entornos.
 
 ---
 

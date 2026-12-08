@@ -209,8 +209,8 @@ Tras esta etapa, verifíquelo en la interfaz de GitHub: `https://github.com/pci-
 > Actualiza `.github/workflows/deploy-functions-stg.yml` para que use WIF en lugar de `FIREBASE_TOKEN`.
 >
 > Los cambios necesarios:
-> - Añadir `id-token: write` al bloque `permissions` del job (necesario para WIF)
-> - Añadir `environment: stg` al job
+> - Agregar `id-token: write` al bloque `permissions` del job (necesario para WIF)
+> - Agregar `environment: stg` al job
 > - Sustituir el paso de despliegue por dos pasos: un paso `google-github-actions/auth@v2` que use el proveedor de WIF y la cuenta de servicio de stg, y después el paso de despliegue de firebase (sin `FIREBASE_TOKEN` en env)
 >
 > Muéstrame el diff antes de escribir el archivo. Usa estos valores:

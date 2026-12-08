@@ -29,13 +29,13 @@ Los ataques de Magecart han causado enormes daños financieros y de reputación 
 
 | Incidente | Impacto |
 |---|---|
-| British Airways (2018) | 380 000 clientes afectados; multa de 20 M£ por el RGPD |
-| Ticketmaster (2018) | 40 000 víctimas |
+| British Airways (2018) | 380,000 clientes afectados; multa de £20 millones por el RGPD |
+| Ticketmaster (2018) | 40,000 víctimas |
 | Newegg (2018) | Ataque persistente durante un mes contra un gran minorista de electrónica |
 | Macy's (2019) | Robo de datos de pago de clientes |
 | Forbes Magazine (2019) | Página de suscripción comprometida |
 
-Más de **70 000 sitios web** han sido comprometidos por grupos de Magecart desde 2015.
+Más de **70,000 sitios web** han sido comprometidos por grupos de Magecart desde 2015.
 
 ## Anatomía del ataque
 
@@ -52,7 +52,7 @@ Los atacantes obtienen acceso para inyectar JavaScript malicioso mediante:
 
 ### Paso 2: inyección de código
 
-El ataque consiste en **añadir código malicioso** al final de archivos JavaScript legítimos. En el Laboratorio 1 esto se muestra en `checkout-compromised.js`:
+El ataque consiste en **agregar código malicioso** al final de archivos JavaScript legítimos. En el Laboratorio 1 esto se muestra en `checkout-compromised.js`:
 
 ```javascript
 // ============================================================
@@ -282,10 +282,10 @@ Asegúrese de que los scripts cargados no hayan sido manipulados:
 
 ### Defensas adicionales
 
-- **Monitorización de integridad de archivos (FIM)**: detecte cambios no autorizados en archivos JavaScript
+- **Monitoreo de integridad de archivos (FIM)**: detecte cambios no autorizados en archivos JavaScript
 - **Auditorías de seguridad periódicas**: revise los scripts y las dependencias de terceros
 - **Autenticación multifactor**: proteja las cuentas de administrador frente a compromisos
-- **Monitorización de red**: genere alertas ante conexiones salientes inesperadas durante el proceso de pago
+- **Monitoreo de red**: genere alertas ante conexiones salientes inesperadas durante el proceso de pago
 - **Iframes de pago**: aísle los formularios de pago del contexto JavaScript de su dominio
 
 ## Conclusiones clave
@@ -307,7 +307,7 @@ Asegúrese de que los scripts cargados no hayan sido manipulados:
 - Ejecutar pruebas automatizadas de Playwright para verificar el comportamiento del skimmer
 
 **Siga aprendiendo:**
-- [Laboratorio 2: skimming basado en DOM](https://labs.pcioasis.com/lab2): manipulación avanzada del DOM y monitorización de campos en tiempo real
+- [Laboratorio 2: skimming basado en DOM](https://labs.pcioasis.com/lab2): manipulación avanzada del DOM y monitoreo de campos en tiempo real
 - [Laboratorio 3: secuestro de extensiones del navegador](https://labs.pcioasis.com/lab3): abuso de API privilegiadas y ataques basados en extensiones
 - [Matriz MITRE ATT&CK](https://labs.pcioasis.com/mitre-attack): asigne las técnicas de e-skimming al marco de referencia
 - [Modelo de amenazas interactivo](https://labs.pcioasis.com/threat-model): visualice los vectores de ataque

@@ -362,7 +362,7 @@ El comando `demo` inicia el sitio SecureBank (nginx, puerto 8080), el servidor C
 
 **Pestaña Sources**: localice `dom-monitor.js` y busque `exfilUrl`. Busque `attachShadow` para encontrar la inicialización de shadow-skimmer.
 
-**Pestaña Elements**: en la variante Shadow DOM, busque elementos `<div>` de tamaño cero añadidos a `<body>`. Muestran `#shadow-root (closed)`, pero no se pueden expandir.
+**Pestaña Elements**: en la variante Shadow DOM, busque elementos `<div>` de tamaño cero agregados a `<body>`. Muestran `#shadow-root (closed)`, pero no se pueden expandir.
 
 **Pestaña Console**: los mensajes con los prefijos `[DOM-Monitor]`, `[Shadow-Skimmer]` y `[FormOverlay]` revelan el estado del ataque. Los ataques reales desactivan este registro.
 

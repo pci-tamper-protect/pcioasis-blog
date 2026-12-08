@@ -42,7 +42,7 @@ El sector ha convergido en tres enfoques distintos, cada uno con diferentes cont
 
 ### Basado en proxy (Reclaim Protocol)
 
-La arquitectura más sencilla. El usuario enruta su solicitud HTTPS a través de un attestor, un tercero de confianza parcial que actúa como proxy transparente. El attestor ve el tráfico TLS cifrado y firma conjuntamente un compromiso sobre la respuesta, y el usuario genera una prueba de conocimiento cero de que una subcadena concreta de la respuesta cumple cierto predicado (por ejemplo, "saldo ≥ 10 000 $") sin revelar la respuesta completa ni la clave de sesión.
+La arquitectura más sencilla. El usuario enruta su solicitud HTTPS a través de un attestor, un tercero de confianza parcial que actúa como proxy transparente. El attestor ve el tráfico TLS cifrado y firma conjuntamente un compromiso sobre la respuesta, y el usuario genera una prueba de conocimiento cero de que una subcadena concreta de la respuesta cumple cierto predicado (por ejemplo, "saldo ≥ US$10,000") sin revelar la respuesta completa ni la clave de sesión.
 
 Reclaim Protocol implementa este enfoque. La seguridad económica proviene de un mercado descentralizado de attestors: los attestors depositan una garantía (stake) y un mecanismo honeypot crea incentivos adversariales para detectar atestaciones falsas. El usuario selecciona un attestor de este grupo mediante una subasta. Un attestor y un usuario confabulados pueden fabricar una prueba, pero el honeypot los atrapa si lo intentan.
 
@@ -64,7 +64,7 @@ El enfoque académicamente riguroso. En lugar de enrutar el tráfico a través d
 
 **TLSNotary** es la implementación en producción del enfoque MPC-TLS. El artículo de revisión de 2024 del equipo de vlayer (arXiv:2409.17670) es el tratamiento más completo, en cuanto a diagramas, de cómo funciona realmente el protocolo: los circuitos garbled se encargan del cálculo del MAC por 2PC, las extensiones OT lo mantienen eficiente y el protocolo DEAP (Dual Execution with Asymmetric Privacy) se ocupa de la fase de divulgación selectiva.
 
-**Contrapartidas**: confianza minimizada; el verificador nunca tiene la clave de sesión, por lo que los ataques por confabulación son más difíciles. Pero la MPC es computacionalmente costosa. Las pruebas de rendimiento de DECO muestran un handshake de tres partes de 2,85 s sobre WAN más 3–13 s para la generación de la prueba ZK, antes de cualquier lógica de aplicación. El enfoque de proxy de Reclaim se completa en menos de un segundo.
+**Contrapartidas**: confianza minimizada; el verificador nunca tiene la clave de sesión, por lo que los ataques por confabulación son más difíciles. Pero la MPC es computacionalmente costosa. Las pruebas de rendimiento de DECO muestran un handshake de tres partes de 2.85 s sobre WAN más 3–13 s para la generación de la prueba ZK, antes de cualquier lógica de aplicación. El enfoque de proxy de Reclaim se completa en menos de un segundo.
 
 ### Basado en TEE
 

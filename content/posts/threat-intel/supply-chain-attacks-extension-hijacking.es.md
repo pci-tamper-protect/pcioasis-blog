@@ -44,7 +44,7 @@ Un validador de formularios legítimo solo necesita `activeTab` y `storage`. Cua
 
 Las extensiones de Chrome y Firefox se actualizan automáticamente sin intervención del usuario. Un atacante que compromete la cuenta de Chrome Web Store de un desarrollador puede:
 
-1. Añadir código malicioso a la extensión existente
+1. Agregar código malicioso a la extensión existente
 2. Publicar una actualización
 3. Conseguir que se despliegue en silencio a todos los usuarios en cuestión de horas
 
@@ -64,8 +64,8 @@ Este es el patrón de diseño que el Laboratorio 3 le enseña a reconocer.
 | The Great Suspender | 2021 | 2 M de usuarios | Transferencia de la propiedad de la extensión; malware inyectado en una actualización |
 | Shitcoin Wallet | 2019 | Dirigido | Código inyectado para robar claves privadas de criptomonedas |
 | Red de extensiones Particle | 2023 | Más de 1 M de usuarios | Extensiones adquiridas y convertidas en adware o intermediarios de datos |
-| British Airways (2018) | 2018 | 380 000 víctimas | Compromiso de Modernizr.js en una CDN: script de terceros clásico |
-| Ticketmaster (2018) | 2018 | 40 000 víctimas | SDK del chatbot de Inbenta comprometido: proveedor de confianza |
+| British Airways (2018) | 2018 | 380,000 víctimas | Compromiso de Modernizr.js en una CDN: script de terceros clásico |
+| Ticketmaster (2018) | 2018 | 40,000 víctimas | SDK del chatbot de Inbenta comprometido: proveedor de confianza |
 | Forbes (2019) | 2019 | Desconocido | Fontsawesome.gq haciéndose pasar por la CDN de Font Awesome |
 
 Las brechas de British Airways y Ticketmaster muestran que el vector de ataque a la cadena de suministro no se limita a las extensiones: cualquier JavaScript de terceros de confianza (bibliotecas alojadas en una CDN, SDK de analítica, widgets de chat) es un posible punto de entrada. El Laboratorio 3 se centra en las extensiones porque muestran con mayor claridad toda la superficie de ataque, pero los principios de defensa se aplican a todas las dependencias de terceros.
@@ -117,9 +117,9 @@ El manifiesto es el primer lugar que conviene revisar y el más accesible. Compa
 
 **Los cambios clave:**
 
-1. Se añade `"webRequest"`: la extensión ahora puede interceptar cualquier solicitud de red
-2. Se añade `"tabs"`: la extensión ahora puede leer las URL de todas las pestañas abiertas
-3. Se añade `"http://*/*"` a los permisos de host: antes solo HTTPS; ahora la extensión también se ejecuta en sitios HTTP
+1. Se agrega `"webRequest"`: la extensión ahora puede interceptar cualquier solicitud de red
+2. Se agrega `"tabs"`: la extensión ahora puede leer las URL de todas las pestañas abiertas
+3. Se agrega `"http://*/*"` a los permisos de host: antes solo HTTPS; ahora la extensión también se ejecuta en sitios HTTP
 
 En Chrome Web Store, un cambio de permisos como este *debería* provocar una nueva solicitud de consentimiento. En la práctica, muchos usuarios la aceptan sin leerla.
 

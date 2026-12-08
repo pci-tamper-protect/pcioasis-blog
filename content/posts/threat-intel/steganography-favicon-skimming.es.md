@@ -195,7 +195,7 @@ Content-Type: application/json
 }
 ```
 
-El servidor valida y sanea todos los campos (expresiones regulares específicas por campo, eliminación de caracteres de control), escribe cada registro como un archivo JSON con fecha en un directorio `stolen-data/` y lo añade a un registro maestro rotativo. Un panel de control independiente para el atacante, en `/stolen`, muestra las tarjetas capturadas en tiempo real y se actualiza automáticamente cada cinco segundos.
+El servidor valida y sanea todos los campos (expresiones regulares específicas por campo, eliminación de caracteres de control), escribe cada registro como un archivo JSON con fecha en un directorio `stolen-data/` y lo agrega a un registro maestro rotativo. Un panel de control independiente para el atacante, en `/stolen`, muestra las tarjetas capturadas en tiempo real y se actualiza automáticamente cada cinco segundos.
 
 El C2 también admite una alternativa mediante baliza de imagen:
 
@@ -238,7 +238,7 @@ El HTML del sitio vulnerable lo conecta todo con dos líneas:
 <script src="js/loader.js"></script>
 ```
 
-No se necesita ningún otro cambio en el sitio. Un atacante que pueda reemplazar el archivo del favicon y añadir una etiqueta script tiene todo lo necesario para recolectar las tarjetas de cada pago enviado mientras el favicon malicioso permanezca en su lugar.
+No se necesita ningún otro cambio en el sitio. Un atacante que pueda reemplazar el archivo del favicon y agregar una etiqueta script tiene todo lo necesario para recolectar las tarjetas de cada pago enviado mientras el favicon malicioso permanezca en su lugar.
 
 ## Por qué los favicons son un punto ciego
 
@@ -276,7 +276,7 @@ La Canvas API solo puede leer datos de píxeles de imágenes cargadas con `cross
 Los hooks de RASP en el navegador pueden interceptar las llamadas a `getImageData` en tiempo de ejecución y supervisar qué hace el código con el resultado. Es la superficie de detección más capaz frente a este ataque, pero requiere instrumentación en el lado del cliente.
 
 **6. Requisito 6.4.3 de PCI DSS**
-El requisito 6.4.3 de PCI DSS v4.0 exige que todos los scripts de las páginas de pago estén inventariados, autorizados y sujetos a comprobación de integridad. Su cumplimiento previene directamente esta categoría de ataque: un `loader.js` no registrado añadido a la página de pago aparecería como script no autorizado en una auditoría de inventario conforme.
+El requisito 6.4.3 de PCI DSS v4.0 exige que todos los scripts de las páginas de pago estén inventariados, autorizados y sujetos a comprobación de integridad. Su cumplimiento previene directamente esta categoría de ataque: un `loader.js` no registrado agregado a la página de pago aparecería como script no autorizado en una auditoría de inventario conforme.
 
 ## Resumen
 

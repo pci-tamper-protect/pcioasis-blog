@@ -168,7 +168,7 @@ alto impacto. Cada una debería exigir una acción de confirmación por parte de
 un SMS al teléfono registrado o un TOTP de una aplicación de autenticación. La
 IA presenta la solicitud de confirmación. No la elude.
 
-### Añada enrutamiento basado en señales de riesgo
+### Agregue enrutamiento basado en señales de riesgo
 
 Las cuentas con muchos seguidores, los nombres de usuario cortos y cotizados o
 una ubicación de recuperación inusual son objetivos conocidos. Una señal de

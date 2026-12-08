@@ -104,7 +104,7 @@ buildDrafts = false
       weight = 30
 
   [languages.es]
-    languageCode = "es"
+    languageCode = "es-419"
     languageName = "Español"
     weight = 3
     title = "Blog de PCI Oasis"

@@ -132,7 +132,7 @@ gh variable set WIF_PROVIDER \
   --repo "pci-tamper-protect/pcioasis-payments"
 ```
 
-`WIF_PROVIDER` es una *variable* de GitHub, no un secreto. El nombre del recurso del proveedor no es sensible: es un identificador público, y tratarlo como secreto añade fricción sin aportar seguridad. Tanto `deploy-stg.yml` como `deploy-prd.yml` lo leen de `vars.WIF_PROVIDER`, de modo que una sola variable sirve para ambos entornos.
+`WIF_PROVIDER` es una *variable* de GitHub, no un secreto. El nombre del recurso del proveedor no es sensible: es un identificador público, y tratarlo como secreto agrega fricción sin aportar seguridad. Tanto `deploy-stg.yml` como `deploy-prd.yml` lo leen de `vars.WIF_PROVIDER`, de modo que una sola variable sirve para ambos entornos.
 
 ### `05-switch-runtime-sa.sh`
 

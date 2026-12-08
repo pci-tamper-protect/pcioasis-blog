@@ -1,0 +1,6 @@
+- id: cta_title
+  translation: "¿Busca seguridad asequible para su checkout?"
+- id: cta_body
+  translation: "PCI Oasis vigila sus páginas de pago para detectar skimmers como los que analizamos aquí, en escritorio y en móvil, y le ayuda a cumplir los requisitos 6.4.3 y 11.6.1 de PCI DSS."
+- id: contact_us
+  translation: "Contáctenos"

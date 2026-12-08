@@ -1,0 +1,20 @@
+{{- /* Site-wide call to action and footer Contact Us link. Strings live in i18n/<lang>.yaml.
+       The main site picks its language from ?lang=, so pass ours through when it isn't English. */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $contact := "https://www.pcioasis.com/contact-us" -}}
+{{- if ne $lang "en" }}{{ $contact = printf "%s?lang=%s" $contact $lang }}{{ end -}}
+<aside class="pco-cta" aria-label="{{ i18n "contact_us" }}" lang="{{ $lang }}">
+  <p class="pco-cta-title">{{ i18n "cta_title" }}</p>
+  <p>{{ i18n "cta_body" }}</p>
+  <a class="pco-cta-button" href="{{ $contact }}">{{ i18n "contact_us" }}</a>
+</aside>
+<span class="pco-footer-contact" hidden><a href="{{ $contact }}">{{ i18n "contact_us" }}</a> · </span>
+<script>
+  (function () {
+    var cta = document.querySelector('.pco-cta'), link = document.querySelector('.pco-footer-contact'),
+        footer = document.querySelector('footer.footer');
+    if (!footer) return;
+    if (cta) footer.parentNode.insertBefore(cta, footer);
+    if (link) { footer.insertBefore(link, footer.firstChild); link.hidden = false; }
+  })();
+</script>

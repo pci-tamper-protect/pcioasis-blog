@@ -199,7 +199,7 @@ The control is technical and demonstrable, not procedural.
 
 ## Part 2
 
-[Part 2 →](./2026-04-15-replacing-gcp-credentials-cicd-wif-setup.md) covers the agent-assisted rollout: examining what GCP credentials exist across your repos, mapping each workflow to its required permissions, and executing the setup one repo at a time with human review at every IAM binding.
+[Part 2 →]({{< relref "2026-04-15-credential-free-firebase-deployments-setup.md" >}}) covers the agent-assisted rollout: examining what GCP credentials exist across your repos, mapping each workflow to its required permissions, and executing the setup one repo at a time with human review at every IAM binding.
 
 ---
 

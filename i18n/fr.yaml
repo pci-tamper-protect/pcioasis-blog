@@ -1,0 +1,6 @@
+- id: cta_title
+  translation: "Envie d'une sécurité de paiement abordable ?"
+- id: cta_body
+  translation: "PCI Oasis surveille vos pages de paiement pour détecter les skimmers comme ceux que nous décrivons ici, sur ordinateur et sur mobile, et vous aide à respecter les exigences PCI DSS 6.4.3 et 11.6.1."
+- id: contact_us
+  translation: "Nous contacter"

@@ -1,5 +1,7 @@
 baseURL = "https://www.pcioasis.com/blog/"
-languageCode = "en-us"
+defaultContentLanguage = "en"
+# English stays at /blog/; translations live at /blog/fr/ and /blog/es/.
+defaultContentLanguageInSubdir = false
 title = "PCI Oasis Blog"
 theme = "PaperMod"
 paginate = 10
@@ -22,6 +24,7 @@ buildDrafts = false
   ShowToc = true
   TocOpen = false
   comments = false
+  displayFullLangName = true
 
 [params.homeInfoParams]
   Title = "PCI Oasis Security Blog"
@@ -35,23 +38,6 @@ buildDrafts = false
   name = "rss"
   url = "index.xml"
 
-[menu]
-  [[menu.main]]
-    identifier = "labs"
-    name = "Labs"
-    url = "https://labs.pcioasis.com"
-    weight = 10
-  [[menu.main]]
-    identifier = "tags"
-    name = "Tags"
-    url = "tags/"
-    weight = 20
-  [[menu.main]]
-    identifier = "categories"
-    name = "Categories"
-    url = "categories/"
-    weight = 30
-
 [taxonomies]
   tag = "tags"
   category = "categories"
@@ -64,3 +50,82 @@ buildDrafts = false
 
 [markup.goldmark.renderer]
   unsafe = true
+
+# Languages. Posts are translated by filename: <post>.fr.md / <post>.es.md (or index.fr.md).
+# SEO: each language page canonicalises to itself (translations must not copy the English
+# canonicalURL), PaperMod emits hreflang alternates for every translation, and
+# layouts/partials/extend_head.html adds hreflang="x-default" pointing at English.
+[languages]
+  [languages.en]
+    languageCode = "en-us"
+    languageName = "English"
+    weight = 1
+    [[languages.en.menus.main]]
+      identifier = "labs"
+      name = "Labs"
+      url = "https://labs.pcioasis.com"
+      weight = 10
+    [[languages.en.menus.main]]
+      identifier = "tags"
+      name = "Tags"
+      url = "tags/"
+      weight = 20
+    [[languages.en.menus.main]]
+      identifier = "categories"
+      name = "Categories"
+      url = "categories/"
+      weight = 30
+
+  [languages.fr]
+    languageCode = "fr-fr"
+    languageName = "Français"
+    weight = 2
+    title = "Blog PCI Oasis"
+    [languages.fr.params]
+      title = "Blog PCI Oasis"
+      description = "Recherches en sécurité, comptes rendus de labs et analyses d'attaques par l'équipe PCI Oasis."
+      [languages.fr.params.homeInfoParams]
+        Title = "Blog sécurité PCI Oasis"
+        Content = "Analyses techniques sur la défense contre l'e-skimming, la conformité PCI et la sécurité des paiements, pour les équipes qui conçoivent des systèmes traitant des données de titulaires de carte."
+    [[languages.fr.menus.main]]
+      identifier = "labs"
+      name = "Labs"
+      url = "https://labs.pcioasis.com"
+      weight = 10
+    [[languages.fr.menus.main]]
+      identifier = "tags"
+      name = "Étiquettes"
+      url = "tags/"
+      weight = 20
+    [[languages.fr.menus.main]]
+      identifier = "categories"
+      name = "Catégories"
+      url = "categories/"
+      weight = 30
+
+  [languages.es]
+    languageCode = "es-419"
+    languageName = "Español"
+    weight = 3
+    title = "Blog de PCI Oasis"
+    [languages.es.params]
+      title = "Blog de PCI Oasis"
+      description = "Investigación de seguridad, crónicas de laboratorios y análisis de ataques del equipo de PCI Oasis."
+      [languages.es.params.homeInfoParams]
+        Title = "Blog de seguridad de PCI Oasis"
+        Content = "Análisis técnicos sobre defensas contra el e-skimming, cumplimiento PCI y seguridad de pagos, para equipos que construyen sistemas que manejan datos de titulares de tarjetas."
+    [[languages.es.menus.main]]
+      identifier = "labs"
+      name = "Labs"
+      url = "https://labs.pcioasis.com"
+      weight = 10
+    [[languages.es.menus.main]]
+      identifier = "tags"
+      name = "Etiquetas"
+      url = "tags/"
+      weight = 20
+    [[languages.es.menus.main]]
+      identifier = "categories"
+      name = "Categorías"
+      url = "categories/"
+      weight = 30

@@ -56,6 +56,8 @@ BrandStatic utilise un canal de données au lieu d'une requête web ordinaire, e
 
 Le point faible, c'est l'établissement de la connexion. Avant d'ouvrir le canal de données, le kit envoie deux requêtes HTTPS ordinaires pour obtenir les identifiants du relais et échanger les paramètres de connexion (`/_cf/ice` et `/_cf/rel`). Ces requêtes sont visibles par la surveillance côté navigateur et dans les rapports CSP, et une liste d'autorisation stricte dans `connect-src` sur les pages de paiement les bloque : WebRTC ne démarre jamais.
 
+**Mise à jour du 8 décembre 2026 : nous avons le code voleur.** Nous avons capturé le code que l'opérateur envoie par le canal de données aux visiteurs d'un site actif. Il attend que l'acheteur clique sur le bouton pour continuer du formulaire de paiement, puis lit le nom du titulaire, le numéro de carte, la date d'expiration, le CVV, le téléphone, l'e-mail et l'adresse de facturation. Il ignore les numéros masqués ou invalides, chiffre les données collectées avec la clé publique de l'opérateur et les renvoie par le même canal de données. Aucune requête web ne transporte les données de carte.
+
 ## Comment nous l'avons découvert
 
 La page de paiement d'un client, servie par sa propre application ASP.NET, contenait cette balise dans le libellé « Card Number », sur ses huit sites linguistiques :

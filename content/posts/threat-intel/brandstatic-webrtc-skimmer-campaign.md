@@ -57,6 +57,8 @@ BrandStatic uses a data channel instead of an ordinary web request, and that is 
 
 The weak point is setup. Before the data channel opens, the kit makes two ordinary HTTPS requests to fetch relay credentials and exchange connection details (`/_cf/ice` and `/_cf/rel`). Those requests are visible to browser monitoring and CSP reports, and a strict `connect-src` allowlist on payment pages blocks them, so WebRTC never starts.
 
+**Update, 8 December 2026: we have the stealing code.** We captured the code the operator pushes down the data channel to a live site's visitors. It waits for the shopper to press the payment form's continue button, then reads the cardholder name, card number, expiry date, CVV, phone, email and billing address. It skips masked or invalid card numbers, encrypts what it collected with the operator's public key, and sends it back over the same data channel. No web request ever carries the card data.
+
 ## How we found it
 
 A customer's checkout page, served by their own ASP.NET application, carried this tag inside the "Card Number" label, in all eight of their language sites:

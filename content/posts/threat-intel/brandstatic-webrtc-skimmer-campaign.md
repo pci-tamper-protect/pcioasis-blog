@@ -17,13 +17,6 @@ TocOpen: true
 <div style="font-size:.8rem;opacity:.75;margin-top:.35rem">As of 8 December 2026. 118 sites carried the compromised vendor pixel in November and December; the 11 we confirmed are counted above. Sites that loaded a compromised vendor script without being targeted aren't counted.</div>
 </div>
 
-<!-- STAGING NOTES (remove before publishing)
-- Publish no earlier than 12:00 PM CST / 18:00 UTC, Saturday 12 December 2026 (press embargo): the new loader domains below can be used to find named victims in public scans.
-- TODO: update the impact counter and the "Update, 11 December" figures once brandstatic PR #39 (HTTP Archive candidates) is verified. Use only sites confirmed by our own capture or plain-HTTP check.
-- No merchant is named beyond the five InfoHawk published. Keep it that way.
-- es/fr: update the translations once the English is final.
--->
-
 <div class="update-box" style="border-left:4px solid #c0392b;padding:.75rem 1rem;margin:0 0 1.5rem;background:rgba(192,57,43,.06)">
 
 **Update, 11 December 2026: a larger, quieter family, and a correction.**

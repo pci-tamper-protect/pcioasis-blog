@@ -71,7 +71,7 @@ The larger stub tries seven public testnet nodes: `bsc-testnet-rpc.publicnode.co
 |---|---|
 | 1 shop (Magento 1) | WebSocket loader for `wss://backupper.pro/stats`. It checks for phones and open developer tools before connecting. |
 | 2 shops | Relay-only WebRTC skimmer via TURN server `relay.backupper.pro:443` |
-| 5 shops, one shared contract | WebRTC skimmer with no relay at all: a forged connection straight to `103.141.13.26` on UDP port 3479 |
+| 6 shops: 5 through one shared contract, 1 through its own encrypted contract | WebRTC skimmer with no relay at all: a forged connection straight to `103.141.13.26` on UDP port 3479 |
 | 1 shop | Obfuscated WebRTC skimmer via `api.cloudservicecon.com`, a domain its registrar has since suspended |
 | 2 shops, one shared encrypted contract | Obfuscated WebRTC skimmer |
 

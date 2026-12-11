@@ -12,14 +12,6 @@ ShowToc: true
 TocOpen: true
 ---
 
-<!-- STAGING NOTES (remove before publishing)
-- Publish no earlier than 12:00 PM CST / 18:00 UTC, Saturday 12 December 2026 (press embargo), and only after the affected merchants have been notified.
-- Source: e-skimming-campaigns-brandstatic, EtherHiding analysis (PR to be linked). Every contract was read on 11 Dec 2026; re-read them before publishing, because the operator can change any payload with one transaction.
-- No merchant is named, by design. Keep it that way.
-- es/fr translations follow once the English is final.
-- Verify before publishing: the Guardio Labs 2023 EtherHiding attribution (add a link) and the Confiant URL.
--->
-
 ## Summary
 
 While tracing the [BrandStatic / TURNcoat WebRTC skimmer](/blog/posts/threat-intel/brandstatic-webrtc-skimmer-campaign/), we found a second way its operator gets code onto shops: **the skimmer is stored in smart contracts on BNB Smart Chain's test network and read into the page at run time.** This technique, called **EtherHiding**, was first described by Guardio Labs in 2023 for the ClearFake fake-browser-update campaign. Confiant has since reported [Magecart skimmers using it](https://blog.confiant.com/p/skimming-on-the-blockchain-a-magecart).

@@ -85,6 +85,8 @@ The pattern is a broken, hidden image whose error handler injects a script, guar
 
 **Since 7 December** the routes have widened: code appended to merchants' own script files (a travel agency, a clinic's bill-pay site, a donation platform), loader tags in donation-form and government payment-page settings, two vendor scripts modified on the vendor's own storage (a referral pixel and a chat widget, which targeted three retail checkouts), and a script tag in a large ticketing site's homepage template.
 
+**Update, 15 December 2026: delivery from the blockchain.** The operator also stores the skimmer in smart contracts on BNB Smart Chain's test network and reads it into shop pages at run time, a technique known as EtherHiding. The shop's page then names no attacker domain at all. See [Skimmers on the blockchain](/blog/posts/threat-intel/etherhiding-webrtc-skimmer/).
+
 In two more buckets an earlier file name, `infoca.js`, was scanned on 20 and 21 November. Both were already blocked, and no scan shows which pages loaded them. Their names, like two of the command-server subdomains, suggest further targets, but that rests on the names alone.
 
 ### The vendor window

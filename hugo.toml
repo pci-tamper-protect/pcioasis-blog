@@ -12,6 +12,8 @@ buildDrafts = false
   env = "production"
   title = "PCI Oasis Blog"
   description = "Security research, lab writeups, and attack analysis from the PCI Oasis team."
+  # Fallback link-preview image (og:image / twitter:image) for pages without cover.image. 1200x627.
+  images = ["images/social/default.png"]
   author = "PCI Oasis"
   defaultTheme = "dark"
   disableThemeToggle = false

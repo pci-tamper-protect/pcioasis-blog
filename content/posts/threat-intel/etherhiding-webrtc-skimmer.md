@@ -10,6 +10,10 @@ author: "PCI Oasis research"
 canonicalURL: "https://www.pcioasis.com/blog/posts/threat-intel/etherhiding-webrtc-skimmer/"
 ShowToc: true
 TocOpen: true
+cover:
+  image: "images/social/etherhiding.png"
+  alt: "WebRTC card skimmer delivered from BNB Smart Chain contracts: PCI Oasis threat intel"
+  hidden: true
 ---
 
 ## Summary

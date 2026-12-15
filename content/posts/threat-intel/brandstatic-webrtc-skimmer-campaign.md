@@ -9,6 +9,10 @@ author: "PCI Oasis research"
 canonicalURL: "https://www.pcioasis.com/blog/posts/threat-intel/brandstatic-webrtc-skimmer-campaign/"
 ShowToc: true
 TocOpen: true
+cover:
+  image: "images/social/brandstatic-en.png"
+  alt: "BrandStatic / TURNcoat WebRTC skimming campaign: PCI Oasis threat intel"
+  hidden: true
 ---
 <div class="impact-counter" style="border:2px solid #c0392b;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.5rem;text-align:center">
 <div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">290</div>

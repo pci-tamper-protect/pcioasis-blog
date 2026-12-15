@@ -2,7 +2,7 @@
 title: "BrandStatic / TURNcoat: un kit de skimming por WebRTC, muchas vías de entrada"
 slug: "brandstatic-webrtc-skimmer-campaign"
 date: 2026-12-07
-description: "Encontramos de forma independiente, en la página de pago de un cliente, el kit de skimming por WebRTC que InfoHawk notificó antes del Black Friday, y lo rastreamos hasta 39 sitios más, 44 en total, con 7 más sospechosos. Cómo WebRTC oculta el robo de tarjetas a las herramientas de seguridad, además de indicadores, cronología y qué revisar."
+description: "Encontramos de forma independiente, en la página de pago de un cliente, el kit de skimming por WebRTC que InfoHawk notificó antes del Black Friday, y ya lo hemos rastreado hasta 290 sitios. Cómo WebRTC oculta el robo de tarjetas a las herramientas de seguridad, además de indicadores, cronología y qué revisar."
 categories: ["threat-intel"]
 tags: ["e-skimming", "magecart", "webrtc", "supply-chain", "threat-intel", "indicators"]
 author: "PCI Oasis research"
@@ -10,11 +10,13 @@ ShowToc: true
 TocOpen: true
 ---
 <div class="impact-counter" style="border:2px solid #c0392b;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.5rem;text-align:center">
-<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">44</div>
+<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">290</div>
 <div style="font-size:1.1rem;font-weight:600;margin-top:.25rem">sitios afectados</div>
-<div style="font-size:.9rem;margin-top:.5rem"><strong>5</strong> notificados por InfoHawk · <strong>39</strong> más encontrados por PCI Oasis · <strong>7</strong> más sospechosos por nombres de buckets, de servidores o listas de objetivos</div>
-<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">A 8 de diciembre de 2026. 118 sitios incluían el píxel del proveedor comprometido en noviembre y diciembre; los 11 que confirmamos están incluidos en la cifra anterior. No se cuentan los sitios que cargaron un script de proveedor comprometido sin ser objetivo.</div>
+<div style="font-size:.9rem;margin-top:.5rem"><strong>179</strong> seguían cargando el skimmer en nuestro análisis del 14 de diciembre · <strong>9</strong> latentes · <strong>45</strong> ya limpios · <strong>50</strong> vistos solo en grabaciones de navegador de principios de noviembre · <strong>7</strong> inaccesibles o en revisión</div>
+<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">A 14 de diciembre de 2026 (8 de diciembre: 44 confirmados, 7 sospechosos). 118 sitios incluían el píxel del proveedor comprometido en noviembre y diciembre; los 11 que confirmamos están incluidos en la cifra anterior. No se cuentan los sitios que cargaron un script de proveedor comprometido sin ser objetivo.</div>
 </div>
+
+**Actualización, 14 de diciembre de 2026: la campaña es mucho mayor de lo que informamos al principio.** Al ampliar la búsqueda a otros proveedores de alojamiento y servidores de distribución, hemos encontrado el kit o su cargador en 290 sitios, frente a 44. En nuestro análisis del 14 de diciembre, 179 seguían cargándolo y otros 9 aún contenían el código, aunque su servidor ya no respondía. 45 ya están limpios. 50 se vieron solo en grabaciones de navegador de principios de noviembre y no se han vuelto a confirmar, y 7 estaban inaccesibles o en revisión. Ya hemos capturado 24 copias del código que roba las tarjetas en 18 sitios. El resto de este artículo describe la campaña a 8 de diciembre.
 
 ## Resumen
 

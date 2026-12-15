@@ -2,7 +2,7 @@
 title: "BrandStatic / TURNcoat: one WebRTC skimming kit, many doors in"
 slug: "brandstatic-webrtc-skimmer-campaign"
 date: 2026-12-07
-description: "We found the WebRTC skimming kit InfoHawk reported before Black Friday independently, in a customer's checkout, and traced it to 39 more sites, 44 in all, with 7 more suspected. How WebRTC hides card theft from security tools, plus indicators, timeline and what to check."
+description: "We found the WebRTC skimming kit InfoHawk reported before Black Friday independently, in a customer's checkout, and have now traced it to 290 sites. How WebRTC hides card theft from security tools, plus indicators, timeline and what to check."
 categories: ["threat-intel"]
 tags: ["e-skimming", "magecart", "webrtc", "supply-chain", "threat-intel", "indicators"]
 author: "PCI Oasis research"
@@ -11,11 +11,13 @@ ShowToc: true
 TocOpen: true
 ---
 <div class="impact-counter" style="border:2px solid #c0392b;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.5rem;text-align:center">
-<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">44</div>
+<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">290</div>
 <div style="font-size:1.1rem;font-weight:600;margin-top:.25rem">sites impacted</div>
-<div style="font-size:.9rem;margin-top:.5rem"><strong>5</strong> reported by InfoHawk · <strong>39</strong> more found by PCI Oasis · <strong>7</strong> more suspected from bucket names, server names or target lists</div>
-<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">As of 8 December 2026. 118 sites carried the compromised vendor pixel in November and December; the 11 we confirmed are counted above. Sites that loaded a compromised vendor script without being targeted aren't counted.</div>
+<div style="font-size:.9rem;margin-top:.5rem"><strong>179</strong> still loading the skimmer on our 14 December scan · <strong>9</strong> dormant · <strong>45</strong> cleaned up · <strong>50</strong> seen only in early-November browser recordings · <strong>7</strong> unreachable or being rechecked</div>
+<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">As of 14 December 2026 (8 December: 44 confirmed, 7 suspected). 118 sites carried the compromised vendor pixel in November and December; the 11 we confirmed are counted above. Sites that loaded a compromised vendor script without being targeted aren't counted.</div>
 </div>
+
+**Update, 14 December 2026: the campaign is much larger than we first reported.** Widening the hunt across hosting providers and delivery servers, we have now found the kit or its loader on 290 sites, up from 44. On our 14 December scan, 179 were still loading it, and 9 more still carried the code but its server no longer answered. 45 have cleaned up. 50 were seen only in browser recordings from early November and haven't been confirmed since, and 7 were unreachable or are being rechecked. We have now captured 24 copies of the card-stealing code from 18 sites. The rest of this post describes the campaign as of 8 December.
 
 ## Summary
 

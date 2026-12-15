@@ -84,6 +84,8 @@ El patrón es una imagen rota y oculta cuyo manejador de errores inyecta un scri
 
 **Desde el 7 de diciembre** las vías se han ampliado: código añadido a archivos de script propios de los comercios (una agencia de viajes, el sitio de pago de facturas de una clínica, una plataforma de donaciones), etiquetas del cargador en la configuración de formularios de donación y de una página de pago gubernamental, dos scripts de proveedores modificados en el propio almacenamiento del proveedor (un píxel de referidos y un widget de chat, que apuntaba a tres páginas de pago de comercios) y una etiqueta script en la plantilla de la página de inicio de un gran sitio de venta de boletos.
 
+**Actualización, 15 de diciembre de 2026: entrega desde la blockchain.** El operador también guarda el skimmer en contratos inteligentes de la red de pruebas de BNB Smart Chain y lo carga en las páginas de las tiendas en tiempo de ejecución, una técnica conocida como EtherHiding. Así, la página de la tienda no menciona ningún dominio del atacante. Más detalles (en inglés): [Skimmers on the blockchain](/blog/posts/threat-intel/etherhiding-webrtc-skimmer/).
+
 En otros dos buckets se escaneó un nombre de archivo anterior, `infoca.js`, el 20 y el 21 de noviembre. Ambos ya estaban bloqueados y ningún escaneo muestra qué páginas los cargaban. Sus nombres, al igual que dos de los subdominios del servidor de comando, sugieren otros objetivos, pero eso se basa únicamente en los nombres.
 
 ### El intervalo del proveedor

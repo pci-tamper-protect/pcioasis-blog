@@ -84,6 +84,8 @@ Le principe : une image cassée et masquée dont le gestionnaire d'erreur inject
 
 **Depuis le 7 décembre**, les voies d'entrée se sont élargies : du code ajouté aux fichiers de script propres des commerçants (une agence de voyages, le site de paiement des factures d'une clinique, une plateforme de dons), des balises du chargeur dans la configuration de formulaires de don et d'une page de paiement publique, deux scripts de fournisseurs modifiés sur le stockage même du fournisseur (un pixel de parrainage et un widget de chat, qui visait trois pages de paiement de commerçants), et une balise script dans le modèle de page d'accueil d'un grand site de billetterie.
 
+**Mise à jour du 15 décembre 2026 : livraison depuis la blockchain.** L'opérateur stocke aussi le skimmer dans des contrats intelligents sur le réseau de test de BNB Smart Chain et le charge dans les pages des boutiques à l'exécution, une technique appelée EtherHiding. La page de la boutique ne mentionne alors aucun domaine de l'attaquant. Détails (en anglais) : [Skimmers on the blockchain](/blog/posts/threat-intel/etherhiding-webrtc-skimmer/).
+
 Dans deux autres buckets, un nom de fichier plus ancien, `infoca.js`, a été analysé les 20 et 21 novembre. Les deux étaient déjà bloqués, et aucune analyse n'indique quelles pages les chargeaient. Leurs noms, comme deux des sous-domaines du serveur de commande, laissent supposer d'autres cibles, mais cette hypothèse repose uniquement sur les noms.
 
 ### La fenêtre de compromission du fournisseur

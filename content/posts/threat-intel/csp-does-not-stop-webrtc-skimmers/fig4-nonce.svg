@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker></defs>
+  <rect width="960" height="430" rx="14" fill="#f8fafc"/>
+  <text x="480" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Borrowing the page's nonce</text>
+  <rect x="24" y="64" width="430" height="300" rx="12" fill="#0f172a"/>
+  <text x="44" y="92" font-size="13" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">&lt;!-- the shop's own page --&gt;</text>
+  <text x="44" y="120" font-size="14" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">&lt;script <tspan fill="#86efac">nonce="r4nd0m"</tspan>&gt;</text>
+  <text x="64" y="142" font-size="14" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">/* legitimate code */</text>
+  <text x="44" y="164" font-size="14" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">&lt;/script&gt;</text>
+  <text x="44" y="206" font-size="13" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">// the loader, once it is running:</text>
+  <text x="44" y="232" font-size="14" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">for (s of document.scripts)</text>
+  <text x="64" y="254" font-size="14" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">if (s.nonce) n.nonce = s.nonce;</text>
+  <text x="44" y="276" font-size="14" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">n.textContent = payload;</text>
+  <text x="44" y="298" font-size="14" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">document.head.appendChild(n);</text>
+  <text x="44" y="340" font-size="12" fill="#94a3b8">Simplified from the loader we captured.</text>
+  <line x1="462" y1="254" x2="528" y2="254" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="536" y="64" width="400" height="300" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="556" y="98" font-size="16" font-weight="700" fill="#0f172a">What the browser checks</text>
+  <text x="556" y="130" font-size="14" fill="#0f172a">CSP: script-src 'nonce-r4nd0m'</text>
+  <rect x="556" y="146" width="360" height="40" rx="20" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="736" y="171" text-anchor="middle" font-size="14" font-weight="600" fill="#7f1d1d">New script has nonce r4nd0m: allowed</text>
+  <text x="556" y="218" font-size="13" fill="#334155">Browsers hide the nonce attribute from CSS and</text>
+  <text x="556" y="238" font-size="13" fill="#334155">getAttribute(), but the .nonce property stays</text>
+  <text x="556" y="258" font-size="13" fill="#334155">readable to any script already on the page.</text>
+  <text x="556" y="290" font-size="13" fill="#334155">A nonce proves "this script came with the page",</text>
+  <text x="556" y="310" font-size="13" fill="#334155">not "this script is ours". Once any attacker code</text>
+  <text x="556" y="330" font-size="13" fill="#334155">runs, it can mint trusted scripts.</text>
+  <text x="480" y="400" text-anchor="middle" font-size="13" fill="#475569">The loader tries Function(payload) first; when 'unsafe-eval' is blocked, it falls back to the borrowed nonce.</text>
+</svg>

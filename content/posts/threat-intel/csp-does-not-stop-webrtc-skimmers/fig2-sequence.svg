@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" width="960" height="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+  </defs>
+  <rect width="960" height="700" rx="14" fill="#f8fafc"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">One shopper visit, step by step</text>
+  <!-- lane heads -->
+  <rect x="40"  y="60" width="190" height="46" rx="8" fill="#e2e8f0"/><text x="135" y="89" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Shop server</text>
+  <rect x="300" y="60" width="190" height="46" rx="8" fill="#dbeafe"/><text x="395" y="89" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Shopper's browser</text>
+  <rect x="540" y="60" width="160" height="46" rx="8" fill="#dcfce7"/><text x="620" y="89" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">CSP check</text>
+  <rect x="750" y="60" width="170" height="46" rx="8" fill="#fee2e2"/><text x="835" y="89" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Attacker relay</text>
+  <g stroke="#94a3b8" stroke-dasharray="5 5" stroke-width="1.5">
+    <line x1="135" y1="106" x2="135" y2="680"/><line x1="395" y1="106" x2="395" y2="680"/><line x1="620" y1="106" x2="620" y2="680"/><line x1="835" y1="106" x2="835" y2="680"/>
+  </g>
+  <!-- 1 -->
+  <line x1="135" y1="140" x2="390" y2="140" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <text x="262" y="132" text-anchor="middle" font-size="13" fill="#0f172a">1. HTML page, with the stored footer block</text>
+  <line x1="400" y1="168" x2="612" y2="168" stroke="#334155" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#a)"/>
+  <text x="506" y="160" text-anchor="middle" font-size="12" fill="#475569">inline script allowed?</text>
+  <text x="628" y="172" font-size="12" fill="#78350f">yes, if 'unsafe-inline'</text>
+  <!-- 2 -->
+  <rect x="306" y="190" width="178" height="74" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="395" y="210" text-anchor="middle" font-size="12" fill="#0f172a">2. Loader builds an offer</text>
+  <text x="395" y="228" text-anchor="middle" font-size="12" fill="#0f172a">and a hard-coded answer:</text>
+  <text x="395" y="246" text-anchor="middle" font-size="11" fill="#475569">relay IP, port, DTLS fingerprint,</text>
+  <text x="395" y="260" text-anchor="middle" font-size="11" fill="#475569">ICE password. No server asked.</text>
+  <!-- 3 -->
+  <line x1="400" y1="300" x2="828" y2="300" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#r)"/>
+  <text x="614" y="290" text-anchor="middle" font-size="13" fill="#7f1d1d" font-weight="600">3. ICE + DTLS over UDP, straight to the relay IP</text>
+  <text x="620" y="322" text-anchor="middle" font-size="12" fill="#b91c1c">no request reaches the CSP check</text>
+  <!-- 4 -->
+  <line x1="400" y1="356" x2="828" y2="356" stroke="#b91c1c" stroke-width="2" marker-end="url(#r)"/>
+  <text x="614" y="348" text-anchor="middle" font-size="13" fill="#0f172a">4. Data channel opens; its label is the page URL</text>
+  <line x1="830" y1="392" x2="402" y2="392" stroke="#b91c1c" stroke-width="2" marker-end="url(#r)"/>
+  <text x="614" y="384" text-anchor="middle" font-size="13" fill="#0f172a">5. Relay sends the skimmer (gzip), then "__EOF__"</text>
+  <!-- 6 -->
+  <rect x="306" y="414" width="178" height="74" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="395" y="434" text-anchor="middle" font-size="12" fill="#0f172a">6. Loader runs it: Function(),</text>
+  <text x="395" y="452" text-anchor="middle" font-size="12" fill="#0f172a">or a new &lt;script&gt; carrying a</text>
+  <text x="395" y="470" text-anchor="middle" font-size="12" fill="#0f172a">nonce copied from the page</text>
+  <line x1="400" y1="510" x2="612" y2="510" stroke="#334155" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#a)"/>
+  <text x="506" y="502" text-anchor="middle" font-size="12" fill="#475569">nonce valid?</text>
+  <text x="628" y="514" font-size="12" fill="#7f1d1d">yes: it is the page's own</text>
+  <!-- 7 -->
+  <rect x="306" y="540" width="178" height="56" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="395" y="562" text-anchor="middle" font-size="12" fill="#0f172a">7. Shopper taps Pay: the skimmer</text>
+  <text x="395" y="580" text-anchor="middle" font-size="12" fill="#0f172a">reads and encrypts the card</text>
+  <line x1="400" y1="630" x2="828" y2="630" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#r)"/>
+  <text x="614" y="620" text-anchor="middle" font-size="13" fill="#7f1d1d" font-weight="600">8. Card data leaves over the same data channel</text>
+  <text x="620" y="662" text-anchor="middle" font-size="12" fill="#b91c1c">CSP reports: none, because nothing was blocked</text>
+</svg>

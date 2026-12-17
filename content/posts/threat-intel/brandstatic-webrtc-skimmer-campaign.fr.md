@@ -2,7 +2,7 @@
 title: "BrandStatic / TURNcoat : un seul kit de skimming WebRTC, de nombreuses portes d'entrée"
 slug: "brandstatic-webrtc-skimmer-campaign"
 date: 2026-12-07
-description: "Nous avons découvert de manière indépendante, sur la page de paiement d'un client, le kit de skimming WebRTC signalé par InfoHawk avant le Black Friday, et l'avons désormais retrouvé sur 290 sites. Comment WebRTC cache le vol de cartes aux outils de sécurité, avec indicateurs, chronologie et points à vérifier."
+description: "Nous avons découvert de manière indépendante, sur la page de paiement d'un client, le kit de skimming WebRTC signalé par InfoHawk avant le Black Friday, et l'avons désormais retrouvé sur 302 sites. Comment WebRTC cache le vol de cartes aux outils de sécurité, avec indicateurs, chronologie et points à vérifier."
 categories: ["threat-intel"]
 tags: ["e-skimming", "magecart", "webrtc", "supply-chain", "threat-intel", "indicators"]
 author: "PCI Oasis research"
@@ -14,13 +14,13 @@ cover:
   hidden: true
 ---
 <div class="impact-counter" style="border:2px solid #c0392b;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.5rem;text-align:center">
-<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">290</div>
+<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">302</div>
 <div style="font-size:1.1rem;font-weight:600;margin-top:.25rem">sites touchés</div>
-<div style="font-size:.9rem;margin-top:.5rem"><strong>179</strong> chargeaient encore le skimmer lors de notre analyse du 14 décembre · <strong>9</strong> dormants · <strong>45</strong> nettoyés · <strong>50</strong> vus uniquement dans des enregistrements de navigateur de début novembre · <strong>7</strong> injoignables ou en cours de revérification</div>
-<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">Au 14 décembre 2026 (8 décembre : 44 confirmés, 7 soupçonnés). 118 sites intégraient le pixel compromis du fournisseur en novembre et décembre ; les 11 que nous avons confirmés sont comptabilisés ci-dessus. Les sites qui ont chargé un script de fournisseur compromis sans être ciblés ne sont pas comptés.</div>
+<div style="font-size:.9rem;margin-top:.5rem"><strong>171</strong> chargeaient encore le skimmer lors de notre analyse du 16 décembre · <strong>9</strong> dormants · <strong>45</strong> nettoyés · <strong>59</strong> vus uniquement dans des enregistrements de navigateur, pas encore dans notre propre analyse · <strong>18</strong> injoignables ou en cours de revérification</div>
+<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">Au 16 décembre 2026 (14 décembre : 290 ; 8 décembre : 44 confirmés, 7 soupçonnés). 118 sites intégraient le pixel compromis du fournisseur en novembre et décembre ; les 11 que nous avons confirmés sont comptabilisés ci-dessus. Les sites qui ont chargé un script de fournisseur compromis sans être ciblés ne sont pas comptés.</div>
 </div>
 
-**Mise à jour du 14 décembre 2026 : la campagne est bien plus vaste que ce que nous avions annoncé.** En élargissant la recherche à d'autres hébergeurs et serveurs de distribution, nous avons désormais trouvé le kit ou son chargeur sur 290 sites, contre 44. Lors de notre analyse du 14 décembre, 179 le chargeaient encore, et 9 autres contenaient toujours le code mais son serveur ne répondait plus. 45 ont été nettoyés. 50 n'ont été vus que dans des enregistrements de navigateur de début novembre sans confirmation depuis, et 7 étaient injoignables ou en cours de revérification. Nous avons désormais capturé 24 copies du code de vol de cartes sur 18 sites. La suite de cet article décrit la campagne au 8 décembre.
+**Mise à jour du 16 décembre 2026 : 302 sites.** Nous avons désormais trouvé le kit ou son chargeur sur 302 sites, contre 290 le 14 décembre et 44 le 8 décembre. Lors de notre analyse du 16 décembre, 171 le chargeaient encore, et 9 autres contenaient toujours le code mais son serveur ne répondait plus. 45 ont été nettoyés. 59 n'ont été vus que dans des enregistrements de navigateur, pas encore dans notre propre analyse, et 18 étaient injoignables ou en cours de revérification. Nous avons désormais capturé 27 copies du code de vol de cartes sur 18 sites. Par ailleurs, nous avons trouvé un chargeur plus récent qui lit son étape suivante sur la blockchain Base dans au moins 15 autres boutiques ; sur téléphone, il a chargé un faux formulaire de carte qui envoie les données à `employeecapture.com`. Nous ne l'avons pas encore rattaché à ce kit, ces boutiques ne sont donc pas comptées ci-dessus. La suite de cet article décrit la campagne au 8 décembre.
 
 ## Résumé
 

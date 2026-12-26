@@ -17,7 +17,7 @@ TocOpen: true
 Most card skimmers give themselves away by talking to a server that has nothing to do with the shop. We found one that doesn't. On eleven WooCommerce shops, the page loads the skimmer **from the shop's own server**, and the skimmer is written to **send the stolen card back to that same server**.
 
 - **The skimmer uses no outside domain in the browser.** A list of allowed domains, a script inventory that looks for third parties, and a Content Security Policy that trusts the shop itself all see normal traffic.
-- **The two addresses look like WooCommerce, but aren't.** They sit under `/wp-json/wc-api/v2/`, and they are missing from the site's public list of API routes.
+- **The two addresses look like WooCommerce, but aren't.** They sit under `/wp-json/wc-api/v2/`, and on the three shops where we checked, they were missing from the site's public list of API routes.
 - **Cleaning the page isn't enough.** Something on the server answers those addresses. Until it's gone, the attacker still has a way in.
 
 We found the first three shops in our own checkout scans, and the other eight by searching December's public HTTP Archive crawl for the same addresses. We visited the shops on the night of 24 December (US time) with invented customer details, and didn't place an order:
@@ -66,7 +66,7 @@ Five servers answered `201 Created` when the skimmer sent our test card. We can'
 | Blocklist of attacker domains | Nothing. Every skimmer request goes to the shop |
 | Content Security Policy | `'self'` is normally allowed, so both requests pass |
 | Inventory of third-party scripts | No third party to list |
-| The site's public API list (`/wp-json/`) | Neither address is listed. WordPress lets code register a route and leave it out |
+| The site's public API list (`/wp-json/`) | Neither address was listed on the three shops we checked. WordPress lets code register a route and leave it out |
 | Searching page source for the script's `id` | A different `id` on every visit |
 
 What does work is comparing **what the payment page runs** with what it's supposed to run, and looking at **what the server answers**.

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+  </defs>
+  <rect width="960" height="560" rx="14" fill="#f8fafc"/>
+  <text x="480" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Two ways to steal a card, and where CSP looks</text>
+  <!-- left panel -->
+  <rect x="24" y="64" width="444" height="472" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="246" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Classic web skimmer (HTTP)</text>
+  <rect x="64" y="118" width="364" height="52" rx="8" fill="#e2e8f0"/>
+  <text x="246" y="142" text-anchor="middle" font-size="14" fill="#0f172a">Shop page loads &lt;script src="evil.example/s.js"&gt;</text>
+  <text x="246" y="160" text-anchor="middle" font-size="12" fill="#475569">an HTTP request for a script</text>
+  <line x1="246" y1="170" x2="246" y2="206" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="96" y="208" width="300" height="44" rx="22" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="246" y="236" text-anchor="middle" font-size="14" font-weight="600" fill="#14532d">script-src checks the origin: blocked</text>
+  <line x1="246" y1="252" x2="246" y2="292" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="64" y="294" width="364" height="52" rx="8" fill="#e2e8f0"/>
+  <text x="246" y="318" text-anchor="middle" font-size="14" fill="#0f172a">Skimmer POSTs card data to a collector</text>
+  <text x="246" y="336" text-anchor="middle" font-size="12" fill="#475569">fetch(), XHR, image beacon or WebSocket</text>
+  <line x1="246" y1="346" x2="246" y2="382" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="96" y="384" width="300" height="44" rx="22" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="246" y="412" text-anchor="middle" font-size="14" font-weight="600" fill="#14532d">connect-src checks the URL: blocked</text>
+  <text x="246" y="470" text-anchor="middle" font-size="14" fill="#0f172a">Both steps are HTTP requests,</text>
+  <text x="246" y="490" text-anchor="middle" font-size="14" fill="#0f172a">so the browser asks the policy first.</text>
+  <text x="246" y="516" text-anchor="middle" font-size="13" fill="#16a34a" font-weight="600">A strict CSP stops this.</text>
+  <!-- right panel -->
+  <rect x="492" y="64" width="444" height="472" rx="12" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="714" y="94" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">WebRTC skimmer (this campaign)</text>
+  <rect x="532" y="118" width="364" height="52" rx="8" fill="#e2e8f0"/>
+  <text x="714" y="142" text-anchor="middle" font-size="14" fill="#0f172a">Loader is inline, saved in a CMS text block</text>
+  <text x="714" y="160" text-anchor="middle" font-size="12" fill="#475569">no external script, nothing new in the shop's files</text>
+  <line x1="714" y1="170" x2="714" y2="206" stroke="#b91c1c" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="544" y="208" width="340" height="44" rx="22" fill="#fef3c7" stroke="#d97706"/>
+  <text x="714" y="236" text-anchor="middle" font-size="14" font-weight="600" fill="#78350f">script-src: runs if 'unsafe-inline' is allowed</text>
+  <line x1="714" y1="252" x2="714" y2="292" stroke="#b91c1c" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="532" y="294" width="364" height="52" rx="8" fill="#fee2e2"/>
+  <text x="714" y="318" text-anchor="middle" font-size="14" fill="#0f172a">RTCPeerConnection straight to a relay IP</text>
+  <text x="714" y="336" text-anchor="middle" font-size="12" fill="#475569">UDP + DTLS + SCTP, no URL, no HTTP request at all</text>
+  <line x1="714" y1="346" x2="714" y2="382" stroke="#b91c1c" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="544" y="384" width="340" height="44" rx="22" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="714" y="412" text-anchor="middle" font-size="14" font-weight="600" fill="#7f1d1d">connect-src is never consulted</text>
+  <text x="714" y="470" text-anchor="middle" font-size="14" fill="#0f172a">The payload arrives and the card data leaves</text>
+  <text x="714" y="490" text-anchor="middle" font-size="14" fill="#0f172a">over one encrypted data channel.</text>
+  <text x="714" y="516" text-anchor="middle" font-size="13" fill="#b91c1c" font-weight="600">CSP has no rule that applies.</text>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<rect width="960" height="600" rx="14" fill="#f8fafc"/>
+<text x="480.0" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">What each CSP control can do against each step</text>
+<text x="391" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">script-src</text>
+<text x="391" y="101" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">strict</text>
+<text x="391" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">(nonce or hash)</text>
+<text x="512" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">script-src</text>
+<text x="512" y="101" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">typical (allowlist</text>
+<text x="512" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">+ 'unsafe-inline')</text>
+<text x="633" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">connect-src</text>
+<text x="754" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">webrtc 'block'</text>
+<text x="754" y="101" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">(no browser</text>
+<text x="754" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">ships it)</text>
+<text x="875" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">CSP violation</text>
+<text x="875" y="101" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">report sent?</text>
+<rect x="24" y="150" width="298" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="36" y="170" font-size="13" fill="#0f172a">Loader is an external script from an</text>
+<text x="36" y="187" font-size="13" fill="#0f172a">attacker domain</text>
+<rect x="336" y="150" width="109" height="48" rx="8" fill="#dcfce7"/>
+<text x="391" y="179" text-anchor="middle" font-size="13" font-weight="600" fill="#14532d">Blocks</text>
+<rect x="457" y="150" width="109" height="48" rx="8" fill="#dcfce7"/>
+<text x="512" y="179" text-anchor="middle" font-size="13" font-weight="600" fill="#14532d">Blocks</text>
+<rect x="578" y="150" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="633" y="179" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="700" y="150" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="754" y="179" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="821" y="150" width="109" height="48" rx="8" fill="#dcfce7"/>
+<text x="875" y="179" text-anchor="middle" font-size="13" font-weight="600" fill="#14532d">Yes</text>
+<rect x="24" y="206" width="298" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="36" y="226" font-size="13" fill="#0f172a">Loader is inline, saved in stored</text>
+<text x="36" y="243" font-size="13" fill="#0f172a">CMS / page content</text>
+<rect x="336" y="206" width="109" height="48" rx="8" fill="#dcfce7"/>
+<text x="391" y="235" text-anchor="middle" font-size="13" font-weight="600" fill="#14532d">Blocks</text>
+<rect x="457" y="206" width="109" height="48" rx="8" fill="#fee2e2"/>
+<text x="512" y="235" text-anchor="middle" font-size="13" font-weight="600" fill="#7f1d1d">No effect</text>
+<rect x="578" y="206" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="633" y="235" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="700" y="206" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="754" y="235" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="821" y="206" width="109" height="48" rx="8" fill="#fef3c7"/>
+<text x="875" y="235" text-anchor="middle" font-size="13" font-weight="600" fill="#78350f">If blocked</text>
+<rect x="24" y="262" width="298" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="36" y="282" font-size="13" fill="#0f172a">Loader appended to an allowlisted</text>
+<text x="36" y="299" font-size="13" fill="#0f172a">vendor's file</text>
+<rect x="336" y="262" width="109" height="48" rx="8" fill="#fef3c7"/>
+<text x="391" y="291" text-anchor="middle" font-size="13" font-weight="600" fill="#78350f">Only with SRI</text>
+<rect x="457" y="262" width="109" height="48" rx="8" fill="#fee2e2"/>
+<text x="512" y="291" text-anchor="middle" font-size="13" font-weight="600" fill="#7f1d1d">No effect</text>
+<rect x="578" y="262" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="633" y="291" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="700" y="262" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="754" y="291" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="821" y="262" width="109" height="48" rx="8" fill="#fee2e2"/>
+<text x="875" y="291" text-anchor="middle" font-size="13" font-weight="600" fill="#7f1d1d">No</text>
+<rect x="24" y="318" width="298" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="36" y="338" font-size="13" fill="#0f172a">Signalling over HTTP to an attacker</text>
+<text x="36" y="355" font-size="13" fill="#0f172a">endpoint (some variants)</text>
+<rect x="336" y="318" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="391" y="347" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="457" y="318" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="512" y="347" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="578" y="318" width="109" height="48" rx="8" fill="#dcfce7"/>
+<text x="633" y="347" text-anchor="middle" font-size="13" font-weight="600" fill="#14532d">Blocks</text>
+<rect x="700" y="318" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="754" y="347" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="821" y="318" width="109" height="48" rx="8" fill="#dcfce7"/>
+<text x="875" y="347" text-anchor="middle" font-size="13" font-weight="600" fill="#14532d">Yes</text>
+<rect x="24" y="374" width="298" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="36" y="394" font-size="13" fill="#0f172a">Direct-IP WebRTC with a hard-coded</text>
+<text x="36" y="411" font-size="13" fill="#0f172a">answer (this family)</text>
+<rect x="336" y="374" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="391" y="403" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="457" y="374" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="512" y="403" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="578" y="374" width="109" height="48" rx="8" fill="#fee2e2"/>
+<text x="633" y="403" text-anchor="middle" font-size="13" font-weight="600" fill="#7f1d1d">No effect</text>
+<rect x="700" y="374" width="109" height="48" rx="8" fill="#e0e7ff"/>
+<text x="754" y="403" text-anchor="middle" font-size="13" font-weight="600" fill="#3730a3">Would block</text>
+<rect x="821" y="374" width="109" height="48" rx="8" fill="#fee2e2"/>
+<text x="875" y="403" text-anchor="middle" font-size="13" font-weight="600" fill="#7f1d1d">No</text>
+<rect x="24" y="430" width="298" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="36" y="450" font-size="13" fill="#0f172a">Skimmer code run via Function() or a</text>
+<text x="36" y="467" font-size="13" fill="#0f172a">borrowed nonce</text>
+<rect x="336" y="430" width="109" height="48" rx="8" fill="#fee2e2"/>
+<text x="391" y="459" text-anchor="middle" font-size="13" font-weight="600" fill="#7f1d1d">No effect</text>
+<rect x="457" y="430" width="109" height="48" rx="8" fill="#fee2e2"/>
+<text x="512" y="459" text-anchor="middle" font-size="13" font-weight="600" fill="#7f1d1d">No effect</text>
+<rect x="578" y="430" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="633" y="459" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="700" y="430" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="754" y="459" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="821" y="430" width="109" height="48" rx="8" fill="#fef3c7"/>
+<text x="875" y="459" text-anchor="middle" font-size="13" font-weight="600" fill="#78350f">If eval blocked</text>
+<rect x="24" y="486" width="298" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="36" y="506" font-size="13" fill="#0f172a">Card data sent back over the data</text>
+<text x="36" y="523" font-size="13" fill="#0f172a">channel</text>
+<rect x="336" y="486" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="391" y="515" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="457" y="486" width="109" height="48" rx="8" fill="#f1f5f9"/>
+<text x="512" y="515" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
+<rect x="578" y="486" width="109" height="48" rx="8" fill="#fee2e2"/>
+<text x="633" y="515" text-anchor="middle" font-size="13" font-weight="600" fill="#7f1d1d">No effect</text>
+<rect x="700" y="486" width="109" height="48" rx="8" fill="#e0e7ff"/>
+<text x="754" y="515" text-anchor="middle" font-size="13" font-weight="600" fill="#3730a3">Would block</text>
+<rect x="821" y="486" width="109" height="48" rx="8" fill="#fee2e2"/>
+<text x="875" y="515" text-anchor="middle" font-size="13" font-weight="600" fill="#7f1d1d">No</text>
+<text x="480.0" y="586" text-anchor="middle" font-size="12" fill="#475569">Strict script-src stops an inline loader only if the shop has no &apos;unsafe-inline&apos;; once a loader runs, nothing in CSP sees the WebRTC traffic.</text>
+</svg>

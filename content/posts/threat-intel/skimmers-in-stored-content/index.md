@@ -64,10 +64,10 @@ In each case the stored snippet is small: a few hundred bytes to about 3 KB. Its
 
 ## How to prevent it
 
-- **Escape labels and translations.** If a field only needs text, render it as text. Where formatting is needed, allow a small set of tags and strip event-handler attributes.
+- **Escape labels and translations.** If a field only needs text, render it as text. Where formatting is needed, use a maintained HTML sanitizer with a short list of allowed tags, attributes and URL schemes. Stripping event handlers alone isn't enough: a link can still carry `javascript:`.
 - **Tighten who can write content.** Use separate roles for translators and content editors, MFA on every admin and platform account, short-lived API keys, and no shared logins. Review integrations and import tools that write to content tables.
 - **Log content changes like deploys.** Record who changed which field, with before-and-after values, and alert on changes to anything rendered on checkout pages.
-- **Use a strict script policy on payment pages.** A Content Security Policy with nonces or hashes and no `'unsafe-inline'` stops an injected inline script or handler from running at all. It's the single most effective CSP setting against this pattern.
+- **Use a strict script policy on payment pages.** A Content Security Policy with nonces or hashes and no `'unsafe-inline'` stops an ordinary injected inline script or handler from running. It's the most effective CSP setting against this pattern, but not a complete one: code that already runs on the page can reuse a valid nonce. Generate a new, unpredictable nonce for every response, and review the scripts you trust.
 - **Watch for WebRTC on payment pages.** Checkouts almost never need `RTCPeerConnection`. A connection created there is a strong signal, whatever loaded it.
 
 ## If you find one

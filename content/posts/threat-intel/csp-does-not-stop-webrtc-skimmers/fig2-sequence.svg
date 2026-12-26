@@ -48,5 +48,5 @@
   <text x="395" y="580" text-anchor="middle" font-size="12" fill="#0f172a">reads and encrypts the card</text>
   <line x1="400" y1="630" x2="828" y2="630" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#r)"/>
   <text x="614" y="620" text-anchor="middle" font-size="13" fill="#7f1d1d" font-weight="600">8. Card data leaves over the same data channel</text>
-  <text x="620" y="662" text-anchor="middle" font-size="12" fill="#b91c1c">CSP reports: none, because nothing was blocked</text>
+  <text x="620" y="662" text-anchor="middle" font-size="12" fill="#b91c1c">CSP never reports the WebRTC traffic; a blocked Function() call can be</text>
 </svg>

@@ -20,13 +20,13 @@ TocOpen: true
   - It makes **no HTTP request at all.** It opens a WebRTC connection straight to a hard-coded IP address, receives the skimmer over that connection, and sends the stolen card data back the same way.
 - **`connect-src` doesn't govern WebRTC,** and the draft CSP directive that would (`webrtc 'block'`) hasn't shipped in any major browser.
 - **The loader borrows the page's own nonce** to run what it receives. So even a nonce-based `script-src` lets the skimmer run once the loader is on the page.
-- **Nothing is blocked, so nothing is reported.** CSP violation reports, often the only signal a shop gets, stay silent.
+- **CSP never reports the WebRTC traffic,** because it doesn't check it. Reports can only come from the script side: if your policy forbids inline scripts or `eval`, the loader's attempts may show up there.
 - **What still helps:**
   - a strict `script-src` with no `'unsafe-inline'`, which keeps this inline loader from starting at all;
   - watching what the browser actually receives, including database content, not just your files;
   - flagging any WebRTC connection on a payment page.
 
-We found this variant on several small online shops still serving it on 17 December 2026. They aren't named here; they and their national CERT have been notified.
+We found this variant on several small online shops still serving it on 17 December 2026. They aren't named here. We have notified many of the owners and are still working through the rest.
 
 ## What CSP was built to stop
 
@@ -47,7 +47,7 @@ That advice still holds for that variant. The one described here removes those t
 
 ## The newer loader, step by step
 
-{{< figure src="fig2-sequence.svg" alt="Sequence diagram: the shop server sends a page with a stored footer block; the browser's loader builds a hard-coded WebRTC answer, connects over UDP directly to the attacker relay, receives the skimmer, runs it with a borrowed nonce, and sends card data back over the same channel; no request reaches the CSP check" caption="Figure 2. One shopper visit. The only CSP checks are whether inline script may run and whether the nonce is valid, and the page answers both for the attacker." >}}
+{{< figure src="fig2-sequence.svg" alt="Sequence diagram: the shop server sends a page with a stored footer block; the browser's loader builds a hard-coded WebRTC answer, connects over UDP directly to the attacker relay, receives the skimmer, runs it with a borrowed nonce, and sends card data back over the same channel; no request reaches the CSP check" caption="Figure 2. One shopper visit. The only CSP checks are on script: whether the inline loader may run, whether `Function()` is allowed, and, if it isn't, whether the borrowed nonce is valid." >}}
 
 1. **It lives in content, not code.** On each shop, the loader sits inside a footer or header block whose HTML the shop's admin panel saves in the database. On PrestaShop these are the "CMS info" and "custom text" blocks. A file-integrity check or code review of the shop's JavaScript finds nothing: the shop's files are unchanged.
 2. **It splits its tell-tale names.** The constructor is built as `'RTC'+'Peer'+'Connec'+'tion'`, so a search for `RTCPeerConnection` misses it.
@@ -73,7 +73,7 @@ Everything after step 1 happens inside the browser's WebRTC stack: UDP, then DTL
 
 `connect-src` covers the browser's HTTP-style connection APIs. It has never covered `RTCPeerConnection`. The question has been open at the W3C since the first CSP drafts, and the eventual answer was a separate directive: `webrtc 'allow' | 'block'`, in CSP Level 3.
 
-That directive isn't usable yet. Firefox's implementation bug and a WebKit request from April 2023 are both still open, and Chrome logs it as an unrecognised directive. A policy that names it is ignored, and without it WebRTC is allowed.
+That directive isn't usable yet. Firefox's implementation bug and a WebKit request from April 2023 are both still open, and Chrome logs it as an unrecognised directive. A browser that doesn't recognise the directive skips it and still enforces the rest of the policy, so WebRTC stays allowed.
 
 So a page with the strictest possible `connect-src` still lets this loader reach the attacker's IP.
 
@@ -103,11 +103,13 @@ So the borrowed nonce is valid, and the skimmer runs. The same holds under `'str
 
 In other branches of the same campaign, the loader was appended to a file from a vendor the shop allowlists: a marketing pixel, or a structured-data script. An allowlist in `script-src` trusts the vendor's origin, not the file's contents, so the changed file runs.
 
-Only Subresource Integrity (an `integrity` hash on the `<script>` tag) or a hash-based policy catches a changed file. Most third-party tags can't use them, because the vendor updates the file.
+Subresource Integrity (an `integrity` hash on the `<script>` tag) catches a changed file. A hash in `script-src` doesn't replace it: for an external file, the tag needs a matching `integrity` hash too. Most third-party tags can't use them, because the vendor updates the file.
 
-### Nothing to report
+### What gets reported, and what doesn't
 
-CSP's reporting (`report-to` / `report-uri`) sends a report when the browser blocks something. Here nothing is blocked, so nothing is sent. A shop that relies on CSP reports to learn about skimmers hears nothing from this one.
+CSP's reporting (`report-to` / `report-uri`) sends a report when something breaks the policy, or would break it in report-only mode. The WebRTC connection and the card data never do, so they're never reported.
+
+The script side can be. A policy without `'unsafe-inline'` reports the inline loader. A policy without `'unsafe-eval'` reports the `Function()` call, even when the borrowed nonce then lets the skimmer run. Treat an unexplained inline or `eval` report on a payment page as a lead. With `'unsafe-inline'` and `'unsafe-eval'` both allowed, there is no report at all.
 
 ## What does work
 

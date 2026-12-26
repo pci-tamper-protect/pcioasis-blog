@@ -37,8 +37,8 @@
 <text x="633" y="235" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
 <rect x="700" y="206" width="109" height="48" rx="8" fill="#f1f5f9"/>
 <text x="754" y="235" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
-<rect x="821" y="206" width="109" height="48" rx="8" fill="#fee2e2"/>
-<text x="875" y="235" text-anchor="middle" font-size="13" font-weight="600" fill="#7f1d1d">No</text>
+<rect x="821" y="206" width="109" height="48" rx="8" fill="#fef3c7"/>
+<text x="875" y="235" text-anchor="middle" font-size="13" font-weight="600" fill="#78350f">If blocked</text>
 <rect x="24" y="262" width="298" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
 <text x="36" y="282" font-size="13" fill="#0f172a">Loader appended to an allowlisted</text>
 <text x="36" y="299" font-size="13" fill="#0f172a">vendor's file</text>
@@ -89,8 +89,8 @@
 <text x="633" y="459" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
 <rect x="700" y="430" width="109" height="48" rx="8" fill="#f1f5f9"/>
 <text x="754" y="459" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b">Not involved</text>
-<rect x="821" y="430" width="109" height="48" rx="8" fill="#fee2e2"/>
-<text x="875" y="459" text-anchor="middle" font-size="13" font-weight="600" fill="#7f1d1d">No</text>
+<rect x="821" y="430" width="109" height="48" rx="8" fill="#fef3c7"/>
+<text x="875" y="459" text-anchor="middle" font-size="13" font-weight="600" fill="#78350f">If eval blocked</text>
 <rect x="24" y="486" width="298" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
 <text x="36" y="506" font-size="13" fill="#0f172a">Card data sent back over the data</text>
 <text x="36" y="523" font-size="13" fill="#0f172a">channel</text>

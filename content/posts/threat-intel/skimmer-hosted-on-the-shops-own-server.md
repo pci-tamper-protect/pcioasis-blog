@@ -1,9 +1,9 @@
 ---
 title: "When the shop's own server takes the cards: a WooCommerce skimmer with no attacker domain"
 slug: "skimmer-hosted-on-the-shops-own-server"
-date: 2026-12-26
-draft: true
-description: "On three WooCommerce shops, the card skimmer was delivered by the shop's own server and, on two of them, we saw the stolen card posted back to it. No outside domain appears in the browser. How it works, what to search for, and why cleaning the page isn't enough."
+date: 2026-12-27
+draft: false
+description: "We found a card skimmer on eleven WooCommerce shops that is loaded from the shop's own server. On five of them, we saw the stolen card posted back to it. No outside domain appears in the browser. How it works, what to search for, and why cleaning the page isn't enough."
 categories: ["threat-intel"]
 tags: ["e-skimming", "magecart", "woocommerce", "wordpress", "backdoor", "threat-intel", "indicators"]
 author: "PCI Oasis research"
@@ -14,21 +14,31 @@ TocOpen: true
 
 ## Summary
 
-Most card skimmers give themselves away by talking to a server that has nothing to do with the shop. We found one that doesn't. On three WooCommerce shops, **the shop's own server delivers the skimmer**, and the skimmer is written to **send the stolen card back to that same server**.
+Most card skimmers give themselves away by talking to a server that has nothing to do with the shop. We found one that doesn't. On eleven WooCommerce shops, the page loads the skimmer **from the shop's own server**, and the skimmer is written to **send the stolen card back to that same server**.
 
 - **The skimmer uses no outside domain in the browser.** A list of allowed domains, a script inventory that looks for third parties, and a Content Security Policy that trusts the shop itself all see normal traffic.
 - **The two addresses look like WooCommerce, but aren't.** They sit under `/wp-json/wc-api/v2/`, and they are missing from the site's public list of API routes.
 - **Cleaning the page isn't enough.** Something on the server answers those addresses. Until it's gone, the attacker still has a way in.
 
-We checked all three shops on the evening of 24 December (US time) with invented customer details, and didn't place an order. All three servers delivered the skimmer. On two, we typed a published test card, and the server accepted the stolen copy. On the third, the shop's card form didn't load for us, so we didn't see that last step.
+We found the first three shops in our own checkout scans, and the other eight by searching December's public HTTP Archive crawl for the same addresses. We visited the shops on the night of 24 December (US time) with invented customer details, and didn't place an order:
 
-We aren't naming the shops.
+| What we saw | Shops |
+|---|---|
+| The script that loads the skimmer is on the shop's pages | 11 of 11 |
+| The shop's server sent us the skimmer | 8 |
+| The shop's server accepted the stolen copy of our published test card | 5 |
+
+The gaps are limits of our test, not signs that a shop is safe. On three of the eight, no card form appeared for us, so there was nowhere to type the card. The last three shops' sites returned errors to our test browser, so we saw only the script in their pages.
+
+There are probably more. A public crawl covers only some shops and some pages, and at least one of the eleven loads the script only at checkout.
+
+We have contacted all eleven shops. We aren't naming them.
 
 ## How it works
 
-### 1. A short inline script on checkout
+### 1. A short inline script in the page
 
-The checkout page contains a short inline script. Its `id` is random, changes on every visit, and ends in `-js-after`, which is the ending WordPress gives to code attached to a script. It asks the shop's own server for more code and runs the answer:
+The page contains a short inline script. On most of the shops it's on the home page as well as at checkout. Its `id` is random, changes on every visit, and ends in `-js-after`, which is the ending WordPress gives to code attached to a script. It asks the shop's own server for more code and runs the answer:
 
 ```text
 GET /wp-json/wc-api/v2/code?token=<64 hex characters>&t=<time>
@@ -36,7 +46,7 @@ GET /wp-json/wc-api/v2/code?token=<64 hex characters>&t=<time>
 
 ### 2. The skimmer
 
-The answer is JavaScript written for that shop's payment plugin. On one shop it reads the Authorize.net card fields as the customer types. On the other two it's built to put its own card form in place of the real Stripe one.
+The answer is JavaScript that differs from shop to shop, to suit the payment form. On the five shops that accepted our test card, we saw two kinds. Two read the shop's own Authorize.net card fields as the customer types. The other three show a fake card form, styled like Stripe's, in place of the real one.
 
 It takes the card number, expiry date and security code, plus the name, email, phone number and billing address.
 
@@ -47,7 +57,7 @@ POST /wp-json/wc-api/v2/write
 201 Created   {"success":true}
 ```
 
-That is what two of the servers answered when the skimmer sent our test card. We can't see what the server does next. It may store the cards for collection or pass them on.
+Five servers answered `201 Created` when the skimmer sent our test card. We can't see what the server does next. It may store the cards for collection or pass them on.
 
 ## Why the usual checks miss it
 
@@ -63,7 +73,7 @@ What does work is comparing **what the payment page runs** with what it's suppos
 
 ## Check your shop
 
-**In the browser, two minutes.** Put an item in the cart and open checkout. Press F12, choose the Network tab, type `wc-api` in the filter box and reload. A request to `/wp-json/wc-api/v2/code` is this skimmer.
+**In the browser, two minutes.** Put an item in the cart and open checkout. Press F12, choose the Network tab, type `wc-api` in the filter box and reload. A request to `/wp-json/wc-api/v2/code` is this skimmer. You can also view the page source and search for `wcq load`. Check the checkout page as well as the home page, because the script isn't always on both.
 
 **On the server:**
 
@@ -80,11 +90,11 @@ What does work is comparing **what the payment page runs** with what it's suppos
 
 | Indicator | Where we saw it |
 |---|---|
-| `/wp-json/wc-api/v2/code?token=` | All three shops. GET from checkout; returns the skimmer |
-| `/wp-json/wc-api/v2/write` | In the code on all three; seen in use on two. POST from checkout; receives the card |
-| `wcq load:`, `wcq run:` | All three. Error messages in the inline script on checkout |
-| `__GFC` | The two shops with the fake Stripe form. A name the skimmer uses |
-| `front_inc-js-after` | Two of the three. `id` of a separate inline script. We have also seen it on other shops with skimmers. Treat it as a reason to look, not as proof |
+| `/wp-json/wc-api/v2/code?token=` | All eleven shops, in the inline script. GET; returned the skimmer on the eight that answered us |
+| `/wp-json/wc-api/v2/write` | Seen in use on five. POST from checkout; receives the card |
+| `wcq load`, `wcq run` | Error messages in the inline script that loads the skimmer |
+| `__GFC` | Three of the shops with a fake card form. A name the skimmer uses |
+| `front_inc-js-after` | At least four of the eleven. `id` of a separate inline script. We have also seen it on other shops with skimmers. Treat it as a reason to look, not as proof |
 
 We searched public reports on 24 December and found none that describe these strings. If you've seen them, we'd like to hear from you.
 

@@ -16,7 +16,7 @@ TocOpen: true
 
 Most card skimmers give themselves away by talking to a server that has nothing to do with the shop. We found one that doesn't. On eleven WooCommerce shops, the page loads the skimmer **from the shop's own server**, and the skimmer is written to **send the stolen card back to that same server**.
 
-- **The skimmer uses no outside domain in the browser.** A list of allowed domains, a script inventory that looks for third parties, and a Content Security Policy that trusts the shop itself all see normal traffic.
+- **The skimmer uses no outside domain in the browser.** A list of allowed domains, a script inventory that looks for third parties, and a Content Security Policy that trusts the shop itself and allows inline scripts all see normal traffic.
 - **The two addresses look like WooCommerce, but aren't.** They sit under `/wp-json/wc-api/v2/`, and on the three shops where we checked, they were missing from the site's public list of API routes.
 - **Cleaning the page isn't enough.** Something on the server answers those addresses. Until it's gone, the attacker still has a way in.
 
@@ -64,7 +64,7 @@ Five servers answered `201 Created` when the skimmer sent our test card. We can'
 | Check | What it sees |
 |---|---|
 | Blocklist of attacker domains | Nothing. Every skimmer request goes to the shop |
-| Content Security Policy | `'self'` is normally allowed, so both requests pass |
+| Content Security Policy | Both requests go to the shop, so `connect-src 'self'` lets them pass. A strict `script-src`, with nonces or hashes and no `'unsafe-inline'`, can stop the inline script unless the server adds a valid nonce to it. Many shops allow inline scripts |
 | Inventory of third-party scripts | No third party to list |
 | The site's public API list (`/wp-json/`) | Neither address was listed on the three shops we checked. WordPress lets code register a route and leave it out |
 | Searching page source for the script's `id` | A different `id` on every visit |
@@ -78,12 +78,12 @@ What does work is comparing **what the payment page runs** with what it's suppos
 **On the server:**
 
 1. Save copies of the files, database and access logs first.
-2. Search the access logs for `/wp-json/wc-api/v2/`. The `POST` requests to `write` show when cards were taken.
+2. Search the access logs for `/wp-json/wc-api/v2/`. `POST` requests to `write` show when the skimmer tried to send card details. They don't prove that a real card was taken: access logs rarely include what was sent, and some entries may be tests like ours or failed requests. Compare them with the response codes and with orders placed at the same time.
 3. Search the theme's `functions.php`, `wp-content/mu-plugins`, the plugins and the database for `wc-api/v2`, `wcq load`, `wcq run`, `__GFC` and `front_inc`. The names may be disguised, so also look for PHP files that you don't recognise or that changed recently.
 4. If the site has a code-snippets plugin, check its list for one you didn't add.
 5. Change the admin, hosting and database passwords, and remove admin users you don't recognise.
 6. Empty the page cache. It can keep serving the old script after the clean-up.
-7. Load checkout again and confirm that both addresses now return 404.
+7. Confirm that the code answering both addresses is gone from the server. Don't rely on opening them in a browser: `write` answers `POST`, so a 404 there proves little. If you test, use the same method the skimmer used (`GET` for `code`, `POST` for `write`) with made-up data only, then load checkout again and check that neither request appears.
 8. Tell your payment processor.
 
 ## Indicators

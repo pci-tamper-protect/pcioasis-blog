@@ -12,6 +12,8 @@ buildDrafts = false
   env = "production"
   title = "PCI Oasis Blog"
   description = "Security research, lab writeups, and attack analysis from the PCI Oasis team."
+  # Fallback link-preview image (og:image / twitter:image) for pages without cover.image. 1200x627.
+  images = ["images/social/default.png"]
   author = "PCI Oasis"
   defaultTheme = "dark"
   disableThemeToggle = false
@@ -25,6 +27,11 @@ buildDrafts = false
   TocOpen = false
   comments = false
   displayFullLangName = true
+
+[params.banner]
+  image = "images/pcioasis-banner.png"
+  link = "https://www.pcioasis.com/"
+  alt = "PCI Oasis: e-skimming protection for checkout pages (PCI DSS 6.4.3 and 11.6.1)"
 
 [params.homeInfoParams]
   Title = "PCI Oasis Security Blog"

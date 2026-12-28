@@ -1,0 +1,13 @@
+/* PCI Oasis banner on the blog home page (layouts/partials/home_info.html). */
+.pcioasis-banner {
+    display: block;
+    margin: 0 0 var(--gap);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #001a33;
+}
+.pcioasis-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}

@@ -2,19 +2,27 @@
 title: "BrandStatic / TURNcoat : un seul kit de skimming WebRTC, de nombreuses portes d'entrée"
 slug: "brandstatic-webrtc-skimmer-campaign"
 date: 2026-12-07
-description: "Nous avons découvert de manière indépendante, sur la page de paiement d'un client, le kit de skimming WebRTC signalé par InfoHawk avant le Black Friday, et l'avons retrouvé sur 39 sites supplémentaires, 44 au total, et 7 autres sont soupçonnés. Comment WebRTC cache le vol de cartes aux outils de sécurité, avec indicateurs, chronologie et points à vérifier."
+description: "Nous avons découvert de manière indépendante, sur la page de paiement d'un client, le kit de skimming WebRTC signalé par InfoHawk avant le Black Friday, et l'avons désormais retrouvé sur 302 sites. Comment WebRTC cache le vol de cartes aux outils de sécurité, avec indicateurs, chronologie et points à vérifier."
 categories: ["threat-intel"]
 tags: ["e-skimming", "magecart", "webrtc", "supply-chain", "threat-intel", "indicators"]
 author: "PCI Oasis research"
 ShowToc: true
 TocOpen: true
+cover:
+  image: "images/social/brandstatic-fr.png"
+  alt: "Campagne de skimming WebRTC BrandStatic / TURNcoat : renseignement sur les menaces PCI Oasis"
+  hidden: true
 ---
 <div class="impact-counter" style="border:2px solid #c0392b;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.5rem;text-align:center">
-<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">44</div>
+<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b">302</div>
 <div style="font-size:1.1rem;font-weight:600;margin-top:.25rem">sites touchés</div>
-<div style="font-size:.9rem;margin-top:.5rem"><strong>5</strong> signalés par InfoHawk · <strong>39</strong> de plus découverts par PCI Oasis · <strong>7</strong> de plus soupçonnés d'après des noms de buckets, de serveurs ou des listes de cibles</div>
-<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">Au 8 décembre 2026. 118 sites intégraient le pixel compromis du fournisseur en novembre et décembre ; les 11 que nous avons confirmés sont comptabilisés ci-dessus. Les sites qui ont chargé un script de fournisseur compromis sans être ciblés ne sont pas comptés.</div>
+<div style="font-size:.9rem;margin-top:.5rem"><strong>171</strong> chargeaient encore le skimmer lors de notre analyse du 16 décembre · <strong>9</strong> dormants · <strong>45</strong> nettoyés · <strong>59</strong> vus uniquement dans des enregistrements de navigateur, pas encore dans notre propre analyse · <strong>18</strong> injoignables ou en cours de revérification</div>
+<div style="font-size:.8rem;opacity:.75;margin-top:.35rem">Au 16 décembre 2026 (14 décembre : 290 ; 8 décembre : 44 confirmés, 7 soupçonnés). 118 sites intégraient le pixel compromis du fournisseur en novembre et décembre ; les 11 que nous avons confirmés sont comptabilisés ci-dessus. Les sites qui ont chargé un script de fournisseur compromis sans être ciblés ne sont pas comptés.</div>
 </div>
+
+**Mise à jour du 16 décembre 2026 : 302 sites.** Nous avons désormais trouvé le kit ou son chargeur sur 302 sites, contre 290 le 14 décembre et 44 le 8 décembre. Lors de notre analyse du 16 décembre, 171 le chargeaient encore, et 9 autres contenaient toujours le code mais son serveur ne répondait plus. 45 ont été nettoyés. 59 n'ont été vus que dans des enregistrements de navigateur, pas encore dans notre propre analyse, et 18 étaient injoignables ou en cours de revérification. Nous avons désormais capturé 27 copies du code de vol de cartes sur 18 sites. Par ailleurs, nous avons trouvé un chargeur plus récent qui lit son étape suivante sur la blockchain Base dans au moins 15 autres boutiques ; sur téléphone, il a chargé un faux formulaire de carte qui envoie les données à `employeecapture.com`. Nous ne l'avons pas encore rattaché à ce kit, ces boutiques ne sont donc pas comptées ci-dessus. La suite de cet article décrit la campagne au 8 décembre.
+
+**Correction du 28 décembre 2026 : une liste d'autorisation `connect-src` n'arrête pas toutes les versions.** Cet article indiquait qu'une liste d'autorisation `connect-src` appliquée sur les pages de paiement arrête le kit avant l'ouverture de WebRTC. Ce n'est vrai que pour les versions qui récupèrent d'abord leurs paramètres de connexion en HTTPS (`/_cf/ice` et `/_cf/rel`). Beaucoup des sites trouvés depuis contiennent une seconde variante, qui génère elle-même ces paramètres et n'envoie **aucune requête web** pour établir le canal de données. Certaines versions passent par des relais TURN, dont plusieurs sur des domaines enregistrés en mai et juin 2026. D'autres se connectent directement à une adresse IP sur le port UDP 3479. Si vous avez ajouté une liste d'autorisation `connect-src` à la suite de cet article, conservez-la, mais ne comptez pas uniquement sur elle. Nous avons corrigé le texte et ajouté les [indicateurs](#indicateurs) et les [points à vérifier](#points-à-vérifier) propres à cette variante.
 
 ## Résumé
 
@@ -54,7 +62,7 @@ BrandStatic / TURNcoat utilise un canal de données au lieu d'une requête web o
 - **La Content Security Policy ne le couvre pas de façon fiable.** `connect-src` régit fetch et XHR, pas la connexion WebRTC elle-même, et la prise en charge d'une politique WebRTC distincte par les navigateurs est limitée.
 - **Le code voleur arrive par le même chemin.** Le chargeur présent sur la page ne contient aucun code de skimming. L'opérateur l'envoie par le canal de données et le chargeur l'exécute avec `eval` : il n'existe donc jamais sous forme de fichier à analyser ou à hacher.
 
-Le point faible, c'est l'établissement de la connexion. Avant d'ouvrir le canal de données, le kit envoie deux requêtes HTTPS ordinaires pour obtenir les identifiants du relais et échanger les paramètres de connexion (`/_cf/ice` et `/_cf/rel`). Ces requêtes sont visibles par la surveillance côté navigateur. Elles apparaissent aussi dans les rapports de violation CSP, mais seulement si votre politique les bloque et que les rapports sont configurés : l'absence de rapport ne les exclut donc pas. Une liste d'autorisation `connect-src` appliquée sur les pages de paiement, qui n'inclut pas l'hôte de l'attaquant, les bloque : WebRTC ne démarre jamais.
+Pour les versions décrites dans cet article, le point faible est l'établissement de la connexion. Avant d'ouvrir le canal de données, elles envoient deux requêtes HTTPS ordinaires pour obtenir les identifiants du relais et échanger les paramètres de connexion (`/_cf/ice` et `/_cf/rel`). Ces requêtes sont visibles par la surveillance côté navigateur. Elles apparaissent aussi dans les rapports de violation CSP, mais seulement si votre politique les bloque et que les rapports sont configurés : l'absence de rapport ne les exclut donc pas. Une liste d'autorisation `connect-src` appliquée sur les pages de paiement, qui n'inclut pas l'hôte de l'attaquant, les bloque : WebRTC ne démarre jamais. **La variante sans requête saute cette étape** (voir la correction du 28 décembre en haut de l'article) : `connect-src` n'a alors rien à bloquer.
 
 **Mise à jour du 8 décembre 2026 : nous avons le code voleur.** Nous avons capturé le code que l'opérateur envoie par le canal de données aux visiteurs d'un site actif. Il attend que l'acheteur clique sur le bouton pour continuer du formulaire de paiement, puis lit le nom du titulaire, le numéro de carte, la date d'expiration, le CVV, le téléphone, l'e-mail et l'adresse de facturation. Il ignore les numéros masqués ou invalides, chiffre les données collectées avec la clé publique de l'opérateur et les renvoie par le même canal de données. Aucune requête web ne transporte les données de carte.
 
@@ -81,6 +89,8 @@ Le principe : une image cassée et masquée dont le gestionnaire d'erreur inject
 | Un script marketing propriétaire sur le CDN du commerçant (déjà signalé) | Revolve / FWRD | 21 nov. | `fwrd-static/gtage.js` |
 
 **Depuis le 7 décembre**, les voies d'entrée se sont élargies : du code ajouté aux fichiers de script propres des commerçants (une agence de voyages, le site de paiement des factures d'une clinique, une plateforme de dons), des balises du chargeur dans la configuration de formulaires de don et d'une page de paiement publique, deux scripts de fournisseurs modifiés sur le stockage même du fournisseur (un pixel de parrainage et un widget de chat, qui visait trois pages de paiement de commerçants), et une balise script dans le modèle de page d'accueil d'un grand site de billetterie.
+
+**Mise à jour du 15 décembre 2026 : livraison depuis la blockchain.** L'opérateur stocke aussi le skimmer dans des contrats intelligents sur le réseau de test de BNB Smart Chain et le charge dans les pages des boutiques à l'exécution, une technique appelée EtherHiding. La page de la boutique ne mentionne alors aucun domaine de l'attaquant. Détails (en anglais) : [Skimmers on the blockchain](/blog/posts/threat-intel/etherhiding-webrtc-skimmer/).
 
 Dans deux autres buckets, un nom de fichier plus ancien, `infoca.js`, a été analysé les 20 et 21 novembre. Les deux étaient déjà bloqués, et aucune analyse n'indique quelles pages les chargeaient. Leurs noms, comme deux des sous-domaines du serveur de commande, laissent supposer d'autres cibles, mais cette hypothèse repose uniquement sur les noms.
 
@@ -120,7 +130,7 @@ Nous avons récupéré deux versions de la charge utile, d'environ 41 Ko chacune
 
 - **Par étapes et chiffrée.** Le chargeur ne contient aucun code de skimming. Sa première requête va vers `<label>.northbridgeads.com` (`/_cf/ice`, sous la base `/api/v1/connect`) et renvoie un « catalogue » chiffré en AES-GCM avec une clé dérivée par PBKDF2 et vérifié par rapport à une empreinte figée dans la version. Le catalogue contient des identifiants de relais (TURN) et un jeton de session, pas de code. Le code de skimming est la seconde étape : l'opérateur l'envoie par le canal de données une fois celui-ci ouvert, et le chargeur l'exécute avec `eval` (voir *Pourquoi WebRTC* plus haut). Une capture HTTP récupère le chargeur et le trafic chiffré d'établissement, mais jamais le code de skimming.
 - **Ciblage par victime.** Chaque version contient une liste d'hôtes et de chemins de pages. Une version destinée au commerce de détail ne s'exécute que sur `/fw/PaymentOptions.jsp` et son équivalent mobile, et uniquement sur des écrans étroits ou tactiles. La version destinée aux restaurants s'exécute sur tous les appareils. Les sites non inscrits reçoivent `{available:false}`, ce qui correspond au `gtage.js` vide observé chez une victime.
-- **Exfiltration via WebRTC.** `/_cf/ice` renvoie les identifiants du relais (TURN) et `/_cf/rel` échange l'offre. Les données sortent ensuite par un canal de données. La directive CSP `connect-src` s'applique bien aux deux requêtes d'amorçage : une liste d'autorisation stricte sur les pages de paiement arrête donc le kit avant l'ouverture de WebRTC. Rien dans la CSP ne contrôle de manière fiable le canal de données lui-même.
+- **Exfiltration via WebRTC.** `/_cf/ice` renvoie les identifiants du relais (TURN) et `/_cf/rel` échange l'offre. Les données sortent ensuite par un canal de données. La directive CSP `connect-src` s'applique bien aux deux requêtes d'amorçage : une liste d'autorisation stricte sur les pages de paiement arrête donc *ces versions* avant l'ouverture de WebRTC. La variante sans requête n'envoie aucune des deux, et rien dans la CSP ne contrôle de manière fiable le canal de données lui-même.
 
 ## Infrastructure
 
@@ -143,15 +153,32 @@ Strings   KghRtc, quickfetch, window.__m, window.__qa_*, localStorage.x
 SHA-256   ac234b0b1b6ceb6da6270b228685af4ec16a98d118a972b15402ca9e6fb99213  (modified pscript.js)
           b98c316780a5d813f89650ec469f457e7dbdb49d796e892c0f150df0eb380c1f  (payload build, restaurant)
           54611e8f821d2e8ef169ac360ae124e238b4025777eb7308e8bc48ddfa933702  (payload build, retail)
+Ajout du 28 décembre 2026 : versions qui utilisent /_cf/ ou partagent leur hébergement
+Loaders   www.yovqem.com/js/bundle.min.js, www.zjxqav.com/js/gtage.js, www.qirxul.com,
+          www.dovuwu.com/inc/gtage.js, www.jehowo.com/api/frontend/, www.qjvuxi.com, www.vzqxim.com
+TURN      hgnklghtu.top, liveghotbfg.top, libgyjka.top
+GTM       GTM-MS5MKSVL
+Strings   A256GCM-PBKDF2-SHA256, rtc-signal-v1
+Ajout du 28 décembre 2026 : variante sans requête
+Loaders   r1l.me/js/g.js
+TURN      cdn.infolservice.com:443, relay.datagoogle-cache.com:443, relay.backupper.pro:443,
+          api.securesflare.com:443, api.cloudservicecon.com:443, 208.123.119.119:443
+Direct    UDP 3479 to 31.77.57.74, 95.164.123.166, 208.123.119.119, 103.141.13.26
+GTM       GTM-PPPBF3TJ
+Strings   'RTC'+'Peer'+'Connec'+'tion'   'tu'+'rn:'   'ice-'+'ufrag'   'webrtc-'+'data'
+          iceTransportPolicy:'relay'   __EOF__
 ```
 
 ## Points à vérifier
 
 1. **Inspectez le HTML rendu, pas seulement votre code source.** Recherchez `onerror=` et `-static.s3.amazonaws.com` dans le HTML, y compris dans le texte provenant d'un CMS, de fichiers de traduction, d'un gestionnaire de balises, des paramètres du bandeau de consentement et des API de configuration de vos fournisseurs.
 2. **Vérifiez les fenêtres de modification de vos fournisseurs.** Si vous utilisez le pixel Quorum, considérez la période du 22 au 24 novembre comme une fenêtre d'exposition et examinez-la avec votre prestataire de paiement.
-3. **Appliquez une liste d'autorisation `connect-src` sur les pages de paiement.** Elle bloque l'amorçage de ce kit. Ajoutez `script-src` sans `'unsafe-inline'` pour bloquer les gestionnaires `onerror` en ligne.
-4. **Identifiez qui a écrit le champ, puis renouvelez les identifiants.** Consultez le journal d'audit ou l'historique du magasin de contenu pour trouver le compte ou le processus qui a modifié en dernier le texte concerné. Renouvelez les identifiants et activez la MFA pour tous les comptes pouvant modifier le contenu des pages, les libellés ou la configuration des balises, et pas seulement les identifiants de déploiement du code. Si aucun compte n'explique la modification, recherchez une faille applicative dans le composant qui stocke ce contenu.
-5. **Testez comme l'attaquant cible.** Utilisez un navigateur au format téléphone, avec écran tactile, sur l'étape de paiement réelle. Les analyses de la page d'accueil sur ordinateur ne détectent pas ce kit.
+3. **Appliquez une liste d'autorisation `connect-src` sur les pages de paiement, mais ne comptez pas uniquement sur elle.** Elle bloque les requêtes d'amorçage des versions qui utilisent `/_cf/`, ainsi que la lecture dont dépendent les [chargeurs livrés depuis la blockchain](/blog/posts/threat-intel/etherhiding-webrtc-skimmer/) (en anglais). Elle n'arrête pas la variante sans requête. Ajoutez `script-src` sans `'unsafe-inline'` pour bloquer les gestionnaires `onerror` et les chargeurs en ligne.
+4. **Comparez ce que vous servez à ce que vous avez déployé.** Dans de nombreuses boutiques, le chargeur est ajouté au JavaScript de la boutique elle-même, par exemple dans un fichier du thème ou une copie d'une bibliothèque jQuery. Vérifiez ce que votre serveur et votre CDN livrent réellement, pas seulement votre dépôt.
+5. **Surveillez l'usage de WebRTC sur les pages de paiement.** Une page de paiement n'a presque jamais besoin de `RTCPeerConnection`. Une surveillance qui s'exécute dans le navigateur peut voir la création d'une connexion. Les journaux HTTP ne le peuvent pas.
+6. **Auditez votre gestionnaire de balises.** Cherchez des conteneurs qui ne vous appartiennent pas dans les paramètres de votre plateforme ou de votre marque, et des balises HTML personnalisées que vous n'avez pas écrites. Pour deux des marques de restauration mentionnées plus haut, le chargeur est revenu par cette voie après le nettoyage du contenu des pages.
+7. **Identifiez qui a écrit le champ, puis renouvelez les identifiants.** Consultez le journal d'audit ou l'historique du magasin de contenu pour trouver le compte ou le processus qui a modifié en dernier le texte concerné. Renouvelez les identifiants et activez la MFA pour tous les comptes pouvant modifier le contenu des pages, les libellés ou la configuration des balises, et pas seulement les identifiants de déploiement du code. Si aucun compte n'explique la modification, recherchez une faille applicative dans le composant qui stocke ce contenu.
+8. **Testez comme l'attaquant cible.** Utilisez un navigateur au format téléphone, avec écran tactile, sur l'étape de paiement réelle. Les analyses de la page d'accueil sur ordinateur ne détectent pas ce kit.
 
 ## Crédits et divulgation
 

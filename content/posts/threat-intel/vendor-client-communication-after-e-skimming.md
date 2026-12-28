@@ -17,11 +17,12 @@ TocOpen: true
 If you run a checkout platform, a booking system, a chat widget or any script that loads on other companies' payment pages, one altered file can put a card skimmer on all of their sites at once. Your clients then have duties of their own: to their bank, to regulators and to their customers. **They can't meet those duties until you tell them what happened.**
 
 - **Tell clients early, even if you don't have every answer.** Say what you know, what you don't, and when you'll write next.
-- **Give them facts they can act on:** which of their pages, which dates, which data, and whether it has stopped.
+- **Give them facts they can act on:** work out which indicators in the logs show when each site was first infected and when it was cleaned. Clients can then search that time window for affected customers.
+- **Tell them every field the skimmer sent to its collector site**, not only the card fields. Names, emails, addresses and phone numbers are personal data, so in some regions privacy laws such as GDPR apply as well.
 - **Don't say "no evidence that cards were taken" unless you explain what you checked.** Skimmers run in the shopper's browser, so your server logs may show nothing.
 - **Send one clear notice to every affected client**, and name one person who will answer questions.
 
-This is practical guidance, not legal advice. Bring in your lawyer, your insurer and your payment processor from the first hour.
+**If you have outside counsel or a legal department, bring them in now.** Call your insurer and your payment processor in the first hour too. This is practical guidance, not legal advice.
 
 ## Why e-skimming is different
 
@@ -52,8 +53,10 @@ These times are our suggestions. Your contracts and the law may require you to m
 Your notice should answer these eight questions. They cover the same ground as the US Federal Trade Commission's [breach response guide](https://www.ftc.gov/business-guidance/resources/data-breach-response-guide-business), adapted for business clients. If you can't answer one yet, say so.
 
 1. **Was my site affected?** Name the exact web addresses. "Some clients" makes everyone guess.
-2. **When?** Give the first and last known dates, with the time zone, and say how you know. If the start is uncertain, say "since at least".
-3. **What data?** List the fields: card number, expiry date, security code, name, billing address, email, phone, password.
+2. **When?** Give the first and last known dates, with the time zone, and say how you know. If the start is uncertain, say "since at least". To find the window, look for:
+   - **First infected:** the earliest time the file changed in your version history, deployment or CDN logs; the first time it was served with a different size or hash; or the first request for a file the skimmer added.
+   - **Cleaned:** when the clean file went live and cached copies were cleared, not just when you fixed the original.
+3. **What data?** List every field the skimmer sent to its collector: card number, expiry date, security code, name, billing address, email, phone, password. Take the list from the skimmer's code or a captured request, not from what your form asks for.
 4. **Has it stopped?** Say when you removed it, how you checked, and whether you have closed the way in. These are three different things.
 5. **How many of my customers?** Give the number of orders on their site in the affected period. That is the largest likely number for completed orders. Shoppers who typed a card but never finished an order may also be affected.
 6. **What do I have to do?** See the next section.
@@ -97,7 +100,7 @@ Send it from an address your clients already know. Fill in the brackets, and hav
 >
 > **What we know**
 > - It was on your site from at least [date] to [date].
-> - It could copy: [fields].
+> - It was built to send these fields to the attacker: [every field, including personal details such as name, email and address].
 > - During that period, [number] card orders were placed through your site. We are treating all of them as possibly affected.
 >
 > **What we don't know yet**

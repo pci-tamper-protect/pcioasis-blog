@@ -73,7 +73,16 @@ Install the hooks once per clone. They cover every worktree:
 python3 scripts/public_check.py install
 ```
 
-They check staged changes, file names, the branch name and the commit message against private term lists. Those lists are never stored in this repo; the top of `scripts/public_check.py` explains how to point git at yours. Without them, the hook only warns.
+They check staged changes, file names, the branch name and the commit message against private term lists. Those lists are never stored in this repo. They're in a private bucket (ask the repo owner for its name and for access):
+
+```bash
+git config publiccheck.bucket BUCKET
+git config publiccheck.config ~/.config/public-check/config.json
+python3 scripts/public_check_config.py pull        # refresh your local copy
+python3 scripts/public_check_config.py add block "some name"
+```
+
+Without the lists, the hook only warns.
 
 Git hooks don't see PR text, so check it before posting:
 

@@ -9,8 +9,10 @@ Commits, branch names, draft PRs, and PR text and its edit history are all reada
   scripts/public_check.py message FILE  check a commit message (commit-msg)
   scripts/public_check.py text FILE     check any text, such as a PR body ("-" for stdin)
 
-The terms to block are private, so they must never be committed here. Point git at private files
-instead (settings are local to your clone and shared by its worktrees):
+The terms to block are private, so they must never be committed here. They live in a private bucket;
+scripts/public_check_config.py reads and writes them and keeps the local copy this script uses.
+You can also point git at more private files (settings are local to your clone and shared by its
+worktrees):
 
   git config --add publiccheck.list  /path/to/terms.txt    one term per line, "#" for comments
   git config --add publiccheck.list  /path/to/sites.json   object whose keys are domains
@@ -26,12 +28,15 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 DOMAIN = re.compile(r"(?<![\w.@-])(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}(?![\w-])", re.I)
 NOT_TLD = {"md", "js", "py", "html", "css", "json", "svg", "png", "jpg", "jpeg", "gif", "webp", "toml",
            "yml", "yaml", "txt", "xml", "sh", "csv", "php", "jsp", "gz", "zip", "pdf", "ts", "lock"}
 
+LISTS = ("block", "allow", "never")
+STALE_DAYS = 7
 CODE = (".py", ".js", ".ts", ".sh")  # "os.path" looks like a domain; terms are still checked in these
 
 
@@ -61,15 +66,42 @@ def read_terms(path):
     return terms
 
 
+def parse_config(text, where):
+    """All three lists must be present, so a damaged config can't quietly allow everything."""
+    try:
+        config = json.loads(text)
+        lists = {k: config[k] for k in LISTS}
+        if not all(isinstance(v, list) and all(isinstance(t, str) and t.strip() for t in v) for v in lists.values()):
+            raise ValueError("each list must hold non-empty strings")
+    except (ValueError, KeyError, TypeError) as e:
+        sys.exit("public check: %s isn't a valid config (%r)." % (where, e))
+    return lists
+
+
+def shared_config():
+    merged = {k: set() for k in LISTS}
+    for path in configured("config"):
+        try:
+            text, age = path.read_text(encoding="utf-8"), time.time() - path.stat().st_mtime
+        except (OSError, ValueError) as e:
+            sys.exit("public check: can't read %s (%s). Run scripts/public_check_config.py pull." % (path, e))
+        for k, terms in parse_config(text, path).items():
+            merged[k] |= {t.strip().lower() for t in terms}
+        if age > STALE_DAYS * 86400:
+            print("public check: the term lists are %d days old. Run scripts/public_check_config.py pull."
+                  % (age // 86400), file=sys.stderr)
+    return merged
+
+
 def matchers():
-    listed, never = configured("list"), configured("never")
-    if not listed and not never:
+    listed, never, config = configured("list"), configured("never"), shared_config()
+    if not listed and not never and not config["block"] and not config["never"]:
         print("public check: no private term lists configured, so names were NOT checked.\n"
               "  This repo is public. See scripts/public_check.py for setup.", file=sys.stderr)
-    allow = {t.lower() for p in configured("allow") for t in read_terms(p)}
-    terms = {t.lower() for p in listed for t in read_terms(p)} - allow
+    allow = {t.lower() for p in configured("allow") for t in read_terms(p)} | config["allow"]
+    terms = ({t.lower() for p in listed for t in read_terms(p)} | config["block"]) - allow
     out = []
-    nv = {t.lower() for p in never for t in read_terms(p)}
+    nv = {t.lower() for p in never for t in read_terms(p)} | config["never"]
     if nv:
         out.append(("never allowed", re.compile("|".join(map(re.escape, sorted(nv, key=len, reverse=True))), re.I)))
     if terms:

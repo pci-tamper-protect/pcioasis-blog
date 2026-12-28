@@ -23,6 +23,8 @@ cover:
 
 **Update, 16 December 2026: 302 sites.** We have now found the kit or its loader on 302 sites, up from 290 on 14 December and 44 on 8 December. On our 16 December scan, 171 were still loading it, and 9 more still carried the code but its server no longer answered. 45 have cleaned up. 59 have been seen only in browser recordings and not yet in our own scan, and 18 were unreachable or are being rechecked. We have now captured 27 copies of the card-stealing code from 18 sites. Separately, we found a newer loader that reads its next stage from the Base blockchain on at least 15 more shops; on phones it loaded a fake card form that sends card data to `employeecapture.com`. We haven't tied that loader to this kit yet, so those shops aren't counted above. The rest of this post describes the campaign as of 8 December.
 
+**Correction, 28 December 2026: a `connect-src` allowlist doesn't stop every build.** This post originally said that an enforced `connect-src` allowlist on payment pages stops the kit before WebRTC opens. That's true only for the builds that first fetch their connection details over HTTPS (`/_cf/ice` and `/_cf/rel`). Many of the sites we've found since carry a second variant that builds those details itself and makes **no web request at all** to set up the data channel. Some versions go through TURN relays, several of them on domains registered in May and June 2026. Others connect straight to an IP address on UDP port 3479. If you added a `connect-src` allowlist because of this post, keep it, but don't rely on it alone. We've corrected the text below and added this variant's [indicators](#indicators) and [checks](#what-to-check).
+
 ## Summary
 
 We call this campaign **BrandStatic**, after its most consistent fingerprint: the loader is served from Amazon S3 buckets named after a target brand, `<brand>-static`. The mapping isn't one bucket per site. Sites reached through a shared vendor load that route's bucket: all 11 sites behind the compromised pixel loaded `lascanas-static`. We call the kit itself **TURNcoat**, after the TURN relay servers it hides its traffic behind; it has since moved off S3, so we refer to the whole as **BrandStatic / TURNcoat**.
@@ -61,7 +63,7 @@ BrandStatic / TURNcoat uses a data channel instead of an ordinary web request, a
 - **Content Security Policy doesn't reliably cover it.** `connect-src` governs fetch and XHR, not the WebRTC connection itself, and browser support for a separate WebRTC policy is limited.
 - **The stealing code arrives the same way.** The loader on the page contains no skimming code. The operator pushes it down the data channel and the loader runs it with `eval`, so it never exists as a file to scan or hash.
 
-The weak point is setup. Before the data channel opens, the kit makes two ordinary HTTPS requests to fetch relay credentials and exchange connection details (`/_cf/ice` and `/_cf/rel`). Those requests are visible to browser monitoring. They also show up in CSP violation reports, but only if your policy blocks them and has reporting configured, so an absence of reports doesn't rule them out. An enforced `connect-src` allowlist on payment pages that doesn't include the attacker's host blocks them, so WebRTC never starts.
+For the builds described in this post, the weak point is setup. Before the data channel opens, they make two ordinary HTTPS requests to fetch relay credentials and exchange connection details (`/_cf/ice` and `/_cf/rel`). Those requests are visible to browser monitoring. They also show up in CSP violation reports, but only if your policy blocks them and has reporting configured, so an absence of reports doesn't rule them out. An enforced `connect-src` allowlist on payment pages that doesn't include the attacker's host blocks them, so WebRTC never starts. **The no-request variant skips this step** (see the 28 December correction at the top), so `connect-src` has nothing to block.
 
 **Update, 8 December 2026: we have the stealing code.** We captured the code the operator pushes down the data channel to a live site's visitors. It waits for the shopper to press the payment form's continue button, then reads the cardholder name, card number, expiry date, CVV, phone, email and billing address. It skips masked or invalid card numbers, encrypts what it collected with the operator's public key, and sends it back over the same data channel. No web request ever carries the card data.
 
@@ -129,7 +131,7 @@ We recovered two builds of the payload, about 41 KB each. They are per-victim bu
 
 - **Staged and encrypted.** The loader contains no skimming code. Its first request goes to `<label>.northbridgeads.com` (`/_cf/ice`, under the `/api/v1/connect` base) and returns a "catalog" encrypted with AES-GCM under a PBKDF2-derived key and checked against a digest pinned in the build. The catalog holds relay (TURN) credentials and a session token, not code. The skimming code itself is the second stage: the operator sends it over the data channel once it opens, and the loader runs it with `eval` (see *Why WebRTC* above). An HTTP capture recovers the loader and the encrypted setup traffic, but never the skimming code.
 - **Per-victim targeting.** Each build carries a host list and page paths. One retail build runs only on `/fw/PaymentOptions.jsp` and its mobile twin, and only on narrow or touch screens. The restaurant build runs on every device. Sites that aren't enrolled get `{available:false}`, which is what one victim's empty `gtage.js` looked like.
-- **Exfiltration over WebRTC.** `/_cf/ice` returns relay (TURN) credentials and `/_cf/rel` exchanges the offer. Data then leaves over a data channel. CSP `connect-src` does govern the two bootstrap requests, so a strict allowlist on payment pages stops the kit before WebRTC opens. Nothing in CSP reliably governs the data channel itself.
+- **Exfiltration over WebRTC.** `/_cf/ice` returns relay (TURN) credentials and `/_cf/rel` exchanges the offer. Data then leaves over a data channel. CSP `connect-src` does govern the two bootstrap requests, so a strict allowlist on payment pages stops *these builds* before WebRTC opens. The no-request variant makes neither request, and nothing in CSP reliably governs the data channel itself.
 
 ## Infrastructure
 
@@ -152,15 +154,32 @@ Strings   KghRtc, quickfetch, window.__m, window.__qa_*, localStorage.x
 SHA-256   ac234b0b1b6ceb6da6270b228685af4ec16a98d118a972b15402ca9e6fb99213  (modified pscript.js)
           b98c316780a5d813f89650ec469f457e7dbdb49d796e892c0f150df0eb380c1f  (payload build, restaurant)
           54611e8f821d2e8ef169ac360ae124e238b4025777eb7308e8bc48ddfa933702  (payload build, retail)
+Added 28 December 2026: builds that use /_cf/, or share their hosting
+Loaders   www.yovqem.com/js/bundle.min.js, www.zjxqav.com/js/gtage.js, www.qirxul.com,
+          www.dovuwu.com/inc/gtage.js, www.jehowo.com/api/frontend/, www.qjvuxi.com, www.vzqxim.com
+TURN      hgnklghtu.top, liveghotbfg.top, libgyjka.top
+GTM       GTM-MS5MKSVL
+Strings   A256GCM-PBKDF2-SHA256, rtc-signal-v1
+Added 28 December 2026: no-request variant
+Loaders   r1l.me/js/g.js
+TURN      cdn.infolservice.com:443, relay.datagoogle-cache.com:443, relay.backupper.pro:443,
+          api.securesflare.com:443, api.cloudservicecon.com:443, 208.123.119.119:443
+Direct    UDP 3479 to 31.77.57.74, 95.164.123.166, 208.123.119.119, 103.141.13.26
+GTM       GTM-PPPBF3TJ
+Strings   'RTC'+'Peer'+'Connec'+'tion'   'tu'+'rn:'   'ice-'+'ufrag'   'webrtc-'+'data'
+          iceTransportPolicy:'relay'   __EOF__
 ```
 
 ## What to check
 
 1. **Search your rendered HTML, not only your source code.** Search the HTML for `onerror=` and `-static.s3.amazonaws.com`, including text that comes from a CMS, translation files, a tag manager, consent-banner settings, and your vendors' configuration APIs.
 2. **Check your vendors' change windows.** If you run the Quorum pixel, treat 22–24 November as an exposure window and review it with your payment provider.
-3. **Allowlist `connect-src` on payment pages.** It blocks this kit's bootstrap. Add `script-src` without `'unsafe-inline'` to stop inline `onerror` handlers.
-4. **Find out who wrote the field, then rotate.** Check the audit log or history of the content store for the account or process that last changed the affected text. Rotate credentials and turn on MFA for every account that can edit page content, labels or tag configuration, not only code-deploy credentials. If no account explains the change, look for an application flaw in the component that stores that content.
-5. **Test the way the attacker targets.** Use a phone-sized, touch-enabled browser on the actual payment step. Desktop scans of the home page miss this kit.
+3. **Allowlist `connect-src` on payment pages, but don't rely on it alone.** It blocks the setup requests of the `/_cf/` builds and the read that [blockchain-delivered loaders](/blog/posts/threat-intel/etherhiding-webrtc-skimmer/) depend on. It doesn't stop the no-request variant. Add `script-src` without `'unsafe-inline'` to stop inline `onerror` handlers and inline loaders.
+4. **Compare what you serve with what you deployed.** On many shops the loader is appended to the shop's own JavaScript, such as a theme bundle or a copy of a jQuery library. Check what your server and CDN actually deliver, not just your repository.
+5. **Watch for WebRTC on payment pages.** A checkout almost never needs `RTCPeerConnection`. Monitoring that runs in the browser can see one being created. HTTP logs can't.
+6. **Audit your tag manager.** Look for containers you don't own in your platform or brand settings, and for custom HTML tags you didn't write. On two of the restaurant brands above, the loader came back this way after the page content had been cleaned.
+7. **Find out who wrote the field, then rotate.** Check the audit log or history of the content store for the account or process that last changed the affected text. Rotate credentials and turn on MFA for every account that can edit page content, labels or tag configuration, not only code-deploy credentials. If no account explains the change, look for an application flaw in the component that stores that content.
+8. **Test the way the attacker targets.** Use a phone-sized, touch-enabled browser on the actual payment step. Desktop scans of the home page miss this kit.
 
 ## Credit and disclosure
 

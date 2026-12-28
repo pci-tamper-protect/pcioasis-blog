@@ -22,6 +22,8 @@ cover:
 
 **Actualización, 16 de diciembre de 2026: 302 sitios.** Ya hemos encontrado el kit o su cargador en 302 sitios, frente a 290 el 14 de diciembre y 44 el 8 de diciembre. En nuestro análisis del 16 de diciembre, 171 seguían cargándolo y otros 9 aún contenían el código, aunque su servidor ya no respondía. 45 ya están limpios. 59 se han visto solo en grabaciones de navegador y aún no en nuestro propio análisis, y 18 estaban inaccesibles o en revisión. Ya hemos capturado 27 copias del código que roba las tarjetas en 18 sitios. Por otra parte, encontramos un cargador más reciente que lee su siguiente etapa de la blockchain Base en al menos 15 tiendas más; en teléfonos cargó un formulario de tarjeta falso que envía los datos a `employeecapture.com`. Aún no lo hemos vinculado a este kit, así que esas tiendas no se cuentan arriba. El resto de este artículo describe la campaña a 8 de diciembre.
 
+**Corrección, 28 de diciembre de 2026: una lista de permitidos en `connect-src` no detiene todas las versiones.** Este artículo decía que una lista de permitidos en `connect-src` aplicada en las páginas de pago detiene el kit antes de que se abra WebRTC. Eso solo es cierto para las versiones que primero obtienen los datos de conexión por HTTPS (`/_cf/ice` y `/_cf/rel`). Muchos de los sitios que hemos encontrado desde entonces contienen una segunda variante que genera esos datos por sí misma y no hace **ninguna petición web** para establecer el canal de datos. Algunas versiones pasan por retransmisores TURN, varios de ellos en dominios registrados en mayo y junio de 2026. Otras se conectan directamente a una dirección IP por el puerto UDP 3479. Si agregó una lista de permitidos en `connect-src` a raíz de este artículo, consérvela, pero no dependa solo de ella. Hemos corregido el texto y agregado los [indicadores](#indicadores) y las [comprobaciones](#qué-revisar) de esta variante.
+
 ## Resumen
 
 Llamamos a esta campaña **BrandStatic** por su huella más constante: el cargador se sirve desde buckets de Amazon S3 con el nombre de una marca objetivo, `<brand>-static`. La correspondencia no es de un bucket por sitio. Los sitios alcanzados a través de un proveedor compartido cargan el bucket de esa vía: los 11 sitios afectados por el píxel comprometido cargaban `lascanas-static`. Al kit en sí lo llamamos **TURNcoat**, por los servidores de retransmisión TURN tras los que oculta su tráfico; desde entonces ha dejado S3, así que nos referimos al conjunto como **BrandStatic / TURNcoat**.
@@ -60,7 +62,7 @@ BrandStatic / TURNcoat usa un canal de datos en lugar de una petición web norma
 - **La Content Security Policy no lo cubre de forma fiable.** `connect-src` regula fetch y XHR, no la conexión WebRTC en sí, y el soporte de los navegadores para una política WebRTC separada es limitado.
 - **El código que roba llega por la misma vía.** El cargador de la página no contiene código de skimming. El operador lo envía por el canal de datos y el cargador lo ejecuta con `eval`, así que nunca existe como un archivo que se pueda analizar o del que se pueda calcular un hash.
 
-El punto débil es la preparación. Antes de abrir el canal de datos, el kit hace dos peticiones HTTPS normales para obtener las credenciales del retransmisor e intercambiar los datos de conexión (`/_cf/ice` y `/_cf/rel`). Esas peticiones son visibles para la monitorización del navegador. También aparecen en los informes de infracciones de CSP, pero solo si su política las bloquea y tiene los informes configurados, así que la ausencia de informes no las descarta. Una lista de permitidos en `connect-src` aplicada en las páginas de pago que no incluya el host del atacante las bloquea, de modo que WebRTC nunca arranca.
+En las versiones que describe este artículo, el punto débil es la preparación. Antes de abrir el canal de datos, hacen dos peticiones HTTPS normales para obtener las credenciales del retransmisor e intercambiar los datos de conexión (`/_cf/ice` y `/_cf/rel`). Esas peticiones son visibles para la monitorización del navegador. También aparecen en los informes de infracciones de CSP, pero solo si su política las bloquea y tiene los informes configurados, así que la ausencia de informes no las descarta. Una lista de permitidos en `connect-src` aplicada en las páginas de pago que no incluya el host del atacante las bloquea, de modo que WebRTC nunca arranca. **La variante sin peticiones se salta este paso** (vea la corrección del 28 de diciembre al inicio), así que `connect-src` no tiene nada que bloquear.
 
 **Actualización, 8 de diciembre de 2026: tenemos el código que roba.** Capturamos el código que el operador envía por el canal de datos a los visitantes de un sitio activo. Espera a que el comprador pulse el botón para continuar del formulario de pago y entonces lee el nombre del titular, el número de tarjeta, la fecha de vencimiento, el CVV, el teléfono, el correo y la dirección de facturación. Descarta los números de tarjeta enmascarados o no válidos, cifra lo recopilado con la clave pública del operador y lo envía por el mismo canal de datos. Ninguna petición web transporta los datos de la tarjeta.
 
@@ -128,7 +130,7 @@ Recuperamos dos compilaciones de la carga útil (payload), de unos 41 KB cada un
 
 - **Por etapas y cifrada.** El cargador no contiene código de skimming. Su primera petición va a `<label>.northbridgeads.com` (`/_cf/ice`, bajo la base `/api/v1/connect`) y devuelve un "catálogo" cifrado con AES-GCM con una clave derivada mediante PBKDF2 y cotejado con un digest fijado en la compilación. El catálogo contiene credenciales del retransmisor (TURN) y un token de sesión, no código. El código de skimming es la segunda etapa: el operador lo envía por el canal de datos cuando se abre y el cargador lo ejecuta con `eval` (véase *Por qué WebRTC* más arriba). Una captura HTTP recupera el cargador y el tráfico cifrado de preparación, pero nunca el código de skimming.
 - **Objetivos por víctima.** Cada compilación incluye una lista de hosts y rutas de página. Una compilación para comercio minorista solo se ejecuta en `/fw/PaymentOptions.jsp` y su equivalente móvil, y solo en pantallas estrechas o táctiles. La compilación para restaurantes se ejecuta en todos los dispositivos. Los sitios no inscritos reciben `{available:false}`, que es lo que contenía el `gtage.js` vacío de una de las víctimas.
-- **Exfiltración por WebRTC.** `/_cf/ice` devuelve credenciales de relay (TURN) y `/_cf/rel` intercambia la oferta. Después, los datos salen por un canal de datos. La directiva CSP `connect-src` sí controla las dos solicitudes de arranque, por lo que una lista de permitidos estricta en las páginas de pago detiene el kit antes de que se abra WebRTC. Nada en la CSP controla de forma fiable el propio canal de datos.
+- **Exfiltración por WebRTC.** `/_cf/ice` devuelve credenciales de relay (TURN) y `/_cf/rel` intercambia la oferta. Después, los datos salen por un canal de datos. La directiva CSP `connect-src` sí controla las dos solicitudes de arranque, por lo que una lista de permitidos estricta en las páginas de pago detiene *estas versiones* antes de que se abra WebRTC. La variante sin peticiones no hace ninguna de las dos, y nada en la CSP controla de forma fiable el propio canal de datos.
 
 ## Infraestructura
 
@@ -151,15 +153,32 @@ Strings   KghRtc, quickfetch, window.__m, window.__qa_*, localStorage.x
 SHA-256   ac234b0b1b6ceb6da6270b228685af4ec16a98d118a972b15402ca9e6fb99213  (modified pscript.js)
           b98c316780a5d813f89650ec469f457e7dbdb49d796e892c0f150df0eb380c1f  (payload build, restaurant)
           54611e8f821d2e8ef169ac360ae124e238b4025777eb7308e8bc48ddfa933702  (payload build, retail)
+Agregado el 28 de diciembre de 2026: versiones que usan /_cf/ o comparten su alojamiento
+Loaders   www.yovqem.com/js/bundle.min.js, www.zjxqav.com/js/gtage.js, www.qirxul.com,
+          www.dovuwu.com/inc/gtage.js, www.jehowo.com/api/frontend/, www.qjvuxi.com, www.vzqxim.com
+TURN      hgnklghtu.top, liveghotbfg.top, libgyjka.top
+GTM       GTM-MS5MKSVL
+Strings   A256GCM-PBKDF2-SHA256, rtc-signal-v1
+Agregado el 28 de diciembre de 2026: variante sin peticiones
+Loaders   r1l.me/js/g.js
+TURN      cdn.infolservice.com:443, relay.datagoogle-cache.com:443, relay.backupper.pro:443,
+          api.securesflare.com:443, api.cloudservicecon.com:443, 208.123.119.119:443
+Direct    UDP 3479 to 31.77.57.74, 95.164.123.166, 208.123.119.119, 103.141.13.26
+GTM       GTM-PPPBF3TJ
+Strings   'RTC'+'Peer'+'Connec'+'tion'   'tu'+'rn:'   'ice-'+'ufrag'   'webrtc-'+'data'
+          iceTransportPolicy:'relay'   __EOF__
 ```
 
 ## Qué revisar
 
 1. **Busque en el HTML renderizado, no solo en el código fuente.** Busque en el HTML `onerror=` y `-static.s3.amazonaws.com`, incluido el texto que procede de un CMS, de archivos de traducción, de un gestor de etiquetas, de la configuración del banner de consentimiento y de las API de configuración de sus proveedores.
 2. **Revise los intervalos de cambios de sus proveedores.** Si usa el píxel de Quorum, considere el periodo del 22 al 24 de noviembre como un intervalo de exposición y revíselo con su proveedor de pagos.
-3. **Defina una lista de permitidos en `connect-src` en las páginas de pago.** Bloquea el arranque de este kit. Agregue `script-src` sin `'unsafe-inline'` para impedir los manejadores `onerror` en línea.
-4. **Averigüe quién escribió el campo y, después, rote las credenciales.** Consulte el registro de auditoría o el historial del almacén de contenido para identificar la cuenta o el proceso que modificó por última vez el texto afectado. Rote las credenciales y active la MFA en todas las cuentas que puedan editar contenido de página, etiquetas o la configuración de etiquetas, no solo en las credenciales de despliegue de código. Si ninguna cuenta explica el cambio, busque un fallo de la aplicación en el componente que almacena ese contenido.
-5. **Pruebe del mismo modo en que apunta el atacante.** Use un navegador con tamaño de teléfono y pantalla táctil en el paso de pago real. Los escaneos de escritorio de la página de inicio no detectan este kit.
+3. **Defina una lista de permitidos en `connect-src` en las páginas de pago, pero no dependa solo de ella.** Bloquea las peticiones de preparación de las versiones que usan `/_cf/` y la lectura que necesitan los [cargadores entregados desde la blockchain](/blog/posts/threat-intel/etherhiding-webrtc-skimmer/) (en inglés). No detiene la variante sin peticiones. Agregue `script-src` sin `'unsafe-inline'` para impedir los manejadores `onerror` y los cargadores en línea.
+4. **Compare lo que sirve con lo que desplegó.** En muchas tiendas, el cargador está añadido al JavaScript de la propia tienda, por ejemplo en un archivo del tema o en una copia de una biblioteca de jQuery. Revise lo que realmente entregan su servidor y su CDN, no solo su repositorio.
+5. **Vigile el uso de WebRTC en las páginas de pago.** Una página de pago casi nunca necesita `RTCPeerConnection`. Una monitorización que se ejecute en el navegador puede ver cuándo se crea una conexión. Los registros HTTP no pueden.
+6. **Audite su gestor de etiquetas.** Busque contenedores que no sean suyos en la configuración de su plataforma o marca, y etiquetas HTML personalizadas que usted no haya escrito. En dos de las marcas de restaurantes mencionadas, el cargador volvió por esta vía después de que se limpiara el contenido de la página.
+7. **Averigüe quién escribió el campo y, después, rote las credenciales.** Consulte el registro de auditoría o el historial del almacén de contenido para identificar la cuenta o el proceso que modificó por última vez el texto afectado. Rote las credenciales y active la MFA en todas las cuentas que puedan editar contenido de página, etiquetas o la configuración de etiquetas, no solo en las credenciales de despliegue de código. Si ninguna cuenta explica el cambio, busque un fallo de la aplicación en el componente que almacena ese contenido.
+8. **Pruebe del mismo modo en que apunta el atacante.** Use un navegador con tamaño de teléfono y pantalla táctil en el paso de pago real. Los escaneos de escritorio de la página de inicio no detectan este kit.
 
 ## Créditos y divulgación
 

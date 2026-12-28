@@ -156,7 +156,7 @@ One shop asking may not change much. If a vendor hears it from many clients, hou
 ## Start this week
 
 1. Open your checkout, press F12, choose the Network tab, filter by JS and reload. Write down every outside domain.
-2. Remove everything in the first table.
+2. Remove everything listed under [What to take off your checkout page](#what-to-take-off-your-checkout-page).
 3. Send the email above to the vendors that are left.
 4. Look for code you don't recognise in your own pages, theme and plugins. That's where most of the infections we find are.
 

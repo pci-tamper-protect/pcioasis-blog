@@ -28,10 +28,9 @@ buildDrafts = false
   comments = false
   displayFullLangName = true
 
-[params.banner]
-  image = "images/pcioasis-banner.png"
-  link = "https://www.pcioasis.com/"
-  alt = "PCI Oasis: e-skimming protection for checkout pages (PCI DSS 6.4.3 and 11.6.1)"
+[params.label]
+  icon = "images/logo.png"
+  iconHeight = 34
 
 [params.homeInfoParams]
   Title = "PCI Oasis Security Blog"
@@ -82,6 +81,12 @@ buildDrafts = false
       name = "Categories"
       url = "categories/"
       weight = 30
+    # Styled as a button in assets/css/extended/brand.css.
+    [[languages.en.menus.main]]
+      identifier = "contact"
+      name = "Contact us"
+      url = "https://www.pcioasis.com/contact-us"
+      weight = 40
 
   [languages.fr]
     languageCode = "fr-fr"
@@ -109,6 +114,12 @@ buildDrafts = false
       name = "Catégories"
       url = "categories/"
       weight = 30
+    # Styled as a button in assets/css/extended/brand.css.
+    [[languages.fr.menus.main]]
+      identifier = "contact"
+      name = "Nous contacter"
+      url = "https://www.pcioasis.com/contact-us?lang=fr"
+      weight = 40
 
   [languages.es]
     languageCode = "es-419"
@@ -136,3 +147,9 @@ buildDrafts = false
       name = "Categorías"
       url = "categories/"
       weight = 30
+    # Styled as a button in assets/css/extended/brand.css.
+    [[languages.es.menus.main]]
+      identifier = "contact"
+      name = "Contáctenos"
+      url = "https://www.pcioasis.com/contact-us?lang=es"
+      weight = 40

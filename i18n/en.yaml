@@ -6,3 +6,5 @@
   translation: "PCI Oasis watches your payment pages for skimmers like the ones we write about here, from desktop and mobile, and helps you meet PCI DSS 6.4.3 and 11.6.1."
 - id: contact_us
   translation: "Contact Us"
+- id: hero_tagline
+  translation: "E-skimming protection for checkout pages · PCI DSS 6.4.3 and 11.6.1"

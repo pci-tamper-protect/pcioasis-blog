@@ -128,6 +128,114 @@ class PublicCheck(unittest.TestCase):
         r = self.run_cmd("python3", str(SCRIPT), "text", "-", input="PR about zed\n")
         self.blocked(r)
 
+    def text(self, text):
+        return self.run_cmd("python3", str(SCRIPT), "text", "-", input=text)
+
+    def test_separators_match_each_other(self):
+        for text in ("acme-widgets", "acme_widgets", "Acme  Widgets", "by Acme\nWidgets today", "fix/zed_report"):
+            self.blocked(self.text(text + "\n"))
+        self.assertIn("line:2:", self.text("fine\nby Acme\nWidgets\n").stdout)
+        self.assertEqual(self.text("acmewidgets amazed zed1\n").returncode, 0)
+        self.blocked(self.commit("a.md", "by Acme\nWidgets\n"))
+        self.git("rm", "-qf", "--cached", "a.md")
+        self.blocked(self.commit("acme-widgets.md", "fine\n"))
+
+    def test_allow_matches_whatever_the_separator(self):
+        (self.tmp / "allow.txt").write_text("acme-widgets\n")
+        self.assertEqual(self.text("Acme Widgets\n").returncode, 0)
+
+    def test_lists_with_a_bom_or_names_as_keys(self):
+        (self.tmp / "terms.txt").write_bytes(b"\xef\xbb\xbffirstterm\n")
+        (self.tmp / "sites.json").write_text('{"victim.example": {}, "shop.xn--p1ai": {}, "plainname": {}}')
+        for term in ("firstterm", "shop.xn--p1ai", "plainname"):
+            self.blocked(self.text(term + "\n"))
+
+    def test_empty_or_malformed_list_blocks_but_empty_allow_is_fine(self):
+        (self.tmp / "allow.txt").write_text("")
+        self.assertEqual(self.text("fine\n").returncode, 0)
+        for name, bad in (("terms.txt", "# none\n"), ("never.txt", ""), ("sites.json", "{}"), ("sites.json", '["a"]')):
+            good = (self.tmp / name).read_text()
+            (self.tmp / name).write_text(bad)
+            self.assertNotEqual(self.text("fine\n").returncode, 0, (name, bad))
+            (self.tmp / name).write_text(good)
+
+    def test_text_is_scanned_below_scissors_and_in_headings(self):
+        self.blocked(self.text("ok\n# ------------------------ >8 ------------------------\nzed\n"))
+        self.blocked(self.text("# zed\n"))
+
+    def edited(self, first_line, *args, **config):
+        """Commit through an editor that puts first_line above git's template."""
+        editor = self.tmp / "editor.py"
+        editor.write_text("import sys\np = sys.argv[1]\nt = open(p).read()\nopen(p, 'w').write(%r + '\\n' + t)\n" % first_line)
+        self.env["GIT_EDITOR"] = "python3 '%s'" % editor
+        for k, v in config.items():
+            self.git("config", k.replace("_", "."), v)
+        n = len(list(self.repo.iterdir()))
+        (self.repo / ("f%d.md" % n)).write_text("fine\n")
+        self.git("add", "f%d.md" % n)
+        return self.run_cmd("git", "commit", *args)
+
+    def test_only_discarded_comments_are_skipped(self):
+        (self.repo / "zed.txt").write_text("untracked, so git lists it in the template\n")
+        self.assertEqual(self.edited("fine").returncode, 0)
+        self.assertEqual(self.edited("fine", "-v").returncode, 0)
+        self.assertEqual(self.edited("fine", "--cleanup=scissors").returncode, 0)
+        self.blocked(self.edited("about zed"))
+        self.blocked(self.edited("# zed", "--cleanup=scissors"))
+        self.blocked(self.edited("fine", "--cleanup=whitespace"))
+        self.assertEqual(self.edited("fine", core_commentChar=";").returncode, 0)
+        self.blocked(self.edited("# zed"))
+
+    def test_message_without_an_editor_is_scanned_whole(self):
+        self.blocked(self.commit("a.md", "a\n", "ok\n\n# ------------------------ >8 ------------------------\nzed"))
+        self.blocked(self.commit("a.md", "a\n", "ok\n\n# zed"))
+
+    def test_automatic_merge(self):
+        self.git("checkout", "-q", "-b", "side")
+        (self.repo / "old.md").write_text("zed\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "--no-verify", "-m", "old")
+        self.git("checkout", "-q", "main")
+        self.commit("b.md", "b\n")
+        self.git("checkout", "-q", "-b", "fix/zed")
+        self.blocked(self.run_cmd("git", "merge", "--no-edit", "-m", "merge", "side"))
+        self.git("merge", "--abort")
+        self.git("checkout", "-q", "main")
+        self.git("merge", "--no-edit", "-m", "merge", "side")  # the other side already had the name
+        self.assertTrue((self.repo / "old.md").exists())
+
+    def test_git_am(self):
+        def patch(text, msg):
+            self.git("checkout", "-q", "-B", "side", "main")
+            (self.repo / "p.md").write_text(text)
+            self.git("add", "p.md")
+            self.git("commit", "-q", "--no-verify", "-m", msg)
+            (self.tmp / "p.patch").write_text(self.git("format-patch", "-1", "--stdout"))
+            self.git("checkout", "-q", "main")
+            return self.run_cmd("git", "am", str(self.tmp / "p.patch"))
+        self.blocked(patch("zed\n", "fine"))
+        self.git("am", "--abort")
+        self.blocked(patch("fine\n", "about zed"))
+        self.git("am", "--abort")
+        self.assertEqual(patch("fine\n", "fine").returncode, 0)
+
+    def test_reports_url_and_email_hosts_and_binaries(self):
+        r = self.commit("a.md", "contact@mail-shop.com https://customer.sh/x //cdn-new.zip/y build.sh a.md\n")
+        for host in ("mail-shop.com", "customer.sh", "cdn-new.zip"):
+            self.assertIn(host, r.stdout)
+        self.assertNotIn("build.sh", r.stdout)
+        self.assertIn("in-code.com", self.commit("a.py", "u = 'https://in-code.com'\n").stdout)
+        (self.repo / "caf\u00e9.png").write_bytes(b"\0\1\2")
+        self.git("add", "-A")
+        self.assertIn("caf\u00e9.png", self.run_cmd("git", "commit", "-m", "image").stdout)
+
+    def test_relative_hooks_path_is_refused(self):
+        self.git("config", "core.hooksPath", ".githooks")
+        r = self.run_cmd("python3", str(SCRIPT), "install")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("relative", r.stdout)
+        self.assertFalse((self.repo / ".githooks").exists())
+
     def test_keeps_an_existing_hook(self):
         hook = self.repo / ".git/hooks/pre-commit"
         hook.write_text("#!/bin/sh\necho mine\n")

@@ -84,6 +84,8 @@ python3 scripts/public_check_config.py add block "some name"
 
 Without the lists, the hook only warns.
 
+The hooks run for `git commit`, `git merge` and `git am`. Git runs none for cherry-picks and most rebases, so those commits aren't checked again.
+
 Git hooks don't see PR text, so check it before posting:
 
 ```bash

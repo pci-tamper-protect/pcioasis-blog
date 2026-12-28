@@ -93,9 +93,9 @@ class Config(unittest.TestCase):
 
     def test_add_from_file(self):
         self.cfg("init")
-        (self.tmp / "sites.json").write_text('{"shop.example": {}, "not a domain": {}}')
+        (self.tmp / "sites.json").write_text('{"shop.example": {}, "plain name": {}}')
         self.cfg("add", "block", "--from", str(self.tmp / "sites.json"))
-        self.assertEqual(self.cfg("show", "block").stdout.split(), ["shop.example"])
+        self.assertEqual(self.cfg("show", "block").stdout.splitlines(), ["plain name", "shop.example"])
 
 
 if __name__ == "__main__":

@@ -99,7 +99,7 @@ The products below are well-known examples of each type. Being listed here doesn
 
 ## Ask your vendors for proof of hourly testing
 
-PCI DSS requirement **11.6.1** asks shops to check their payment pages for unauthorised changes at least once every seven days, or as often as their own risk analysis says. **That's a minimum for one shop. It's far too slow for a vendor whose script runs on hundreds of them.**
+PCI DSS requirement **11.6.1** asks shops to check their payment pages for unauthorised changes at least once every seven days, or as often as their own risk analysis says. **Weekly may be enough for one shop. It's far too slow for a vendor whose script runs on hundreds of them.**
 
 Here is why. UserWay's widget file was altered at 03:37 UTC and [restored at 14:34 UTC the same day](https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/), about 11 hours later.
 

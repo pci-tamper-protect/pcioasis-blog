@@ -181,6 +181,7 @@ def post_mastodon(parsed: dict, dry_run: bool) -> bool:
 async def browser_login(platform: str) -> None:
     """Open a detached Chrome window for login; connect via CDP to save session."""
     import asyncio
+    import signal
     import subprocess
     import sys
     import tempfile
@@ -216,6 +217,16 @@ async def browser_login(platform: str) -> None:
         stderr=subprocess.DEVNULL,
         start_new_session=True,  # detach from terminal — macOS gives it proper keyboard focus
     )
+
+    def _cleanup_on_signal(signum, frame):
+        proc.terminate()
+        # Restore any terminal mouse-reporting modes that Playwright or subprocesses may have set
+        sys.stdout.write("\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?1006l\x1b[?1015l")
+        sys.stdout.flush()
+        sys.exit(1)
+
+    signal.signal(signal.SIGINT, _cleanup_on_signal)
+    signal.signal(signal.SIGTERM, _cleanup_on_signal)
 
     # Wait for Chrome to start accepting CDP connections
     cdp_url = f"http://localhost:{CDP_PORT}"
@@ -261,6 +272,9 @@ async def browser_login(platform: str) -> None:
                 print("Browser closed before session could be saved — try again.")
         finally:
             proc.terminate()
+            # Reset terminal mouse-reporting modes in case anything set them
+            sys.stdout.write("\x1b[?1000l\x1b[?1002l\x1b[?1003l\x1b[?1006l\x1b[?1015l")
+            sys.stdout.flush()
 
 
 # ---------------------------------------------------------------------------
@@ -468,7 +482,6 @@ def main() -> None:
         if args.login not in LOGIN_URLS:
             sys.exit(f"--login supports: {', '.join(LOGIN_URLS)}")
         asyncio.run(browser_login(args.login))
-        return
         return
 
     if not args.post_dir:

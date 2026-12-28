@@ -63,6 +63,26 @@ gh workflow run sync-to-planetkesten.yml \
   --ref main
 ```
 
+## This repo is public: check before you commit
+
+Commits, branch names, draft PRs, and PR text with its edit history can be read by anyone. Only company names already cleared for publication, IoCs and TTPs belong here.
+
+Install the hooks once per clone. They cover every worktree:
+
+```bash
+python3 scripts/public_check.py install
+```
+
+They check staged changes, file names, the branch name and the commit message against private term lists. Those lists are never stored in this repo; the top of `scripts/public_check.py` explains how to point git at yours. Without them, the hook only warns.
+
+Git hooks don't see PR text, so check it before posting:
+
+```bash
+python3 scripts/public_check.py text pr-body.md
+```
+
+A list only catches the names that are on it, so read the diff yourself as well.
+
 ## Post Format
 
 Each post is a Markdown file with YAML frontmatter. Compatible with Medium import and static site generators (Hugo, Jekyll, Ghost).

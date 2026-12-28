@@ -1,0 +1,137 @@
+"""Run with: python3 scripts/test_public_check.py   (all names here are made up)"""
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().with_name("public_check.py")
+
+
+class PublicCheck(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+        self.repo = self.tmp / "repo"
+        self.repo.mkdir()
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        self.env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull)
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.name", "t")
+        self.git("config", "user.email", "t@example.com")
+        self.commit("base.md", "start\n")
+        files = {"terms.txt": "# comment\nacme widgets\nzed\nclearedco\n", "sites.json": '{"victim.example": {}}',
+                 "allow.txt": "clearedco\nhushname\n", "never.txt": "hushname\n"}
+        for name, text in files.items():
+            (self.tmp / name).write_text(text)
+        for key, name in (("list", "terms.txt"), ("list", "sites.json"), ("allow", "allow.txt"), ("never", "never.txt")):
+            self.git("config", "--add", "publiccheck." + key, str(self.tmp / name))
+        self.run_ok("python3", str(SCRIPT), "install")
+
+    def run_cmd(self, *cmd, **kw):
+        return subprocess.run(cmd, cwd=kw.pop("cwd", self.repo), env=self.env, stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, universal_newlines=True, **kw)
+
+    def run_ok(self, *cmd):
+        r = self.run_cmd(*cmd)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        return r.stdout
+
+    def git(self, *args):
+        return self.run_ok("git", *args)
+
+    def commit(self, name, text, msg="update", cwd=None):
+        cwd = cwd or self.repo
+        (cwd / name).write_text(text)
+        self.run_cmd("git", "add", "-A", cwd=cwd)
+        return self.run_cmd("git", "commit", "-m", msg, cwd=cwd)
+
+    def blocked(self, r):
+        self.assertNotEqual(r.returncode, 0, r.stdout)
+        self.assertIn("BLOCKED", r.stdout)
+
+    def test_blocks_listed_terms_and_domains(self):
+        self.blocked(self.commit("a.md", "We saw Acme Widgets\n"))
+        self.blocked(self.commit("a.md", "https://shop.victim.example/x\n"))
+
+    def test_short_term_inside_a_word_passes(self):
+        self.assertEqual(self.commit("a.md", "amazed\n").returncode, 0)
+
+    def test_allowed_term_passes(self):
+        self.assertEqual(self.commit("a.md", "Clearedco\n").returncode, 0)
+
+    def test_never_matches_inside_words_and_beats_allow(self):
+        self.blocked(self.commit("a.md", "xHushNameEurope\n"))
+
+    def test_blocks_message_file_name_and_branch(self):
+        self.blocked(self.commit("a.md", "fine\n", "fix for hushname"))
+        self.blocked(self.commit("hushname.md", "fine\n"))
+        self.git("rm", "-qf", "--cached", "hushname.md")
+        (self.repo / "hushname.md").unlink()
+        self.git("checkout", "-q", "-b", "fix/hushname")
+        self.blocked(self.commit("a.md", "fine\n"))
+
+    def test_line_that_looks_like_a_diff_header_is_scanned(self):
+        self.blocked(self.commit("a.md", "++ hushname\n"))
+
+    def test_removing_a_term_passes(self):
+        (self.repo / "a.md").write_text("hushname\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "--no-verify", "-m", "old")
+        self.assertEqual(self.commit("a.md", "gone\n").returncode, 0)
+
+    def test_merge_ignores_what_the_other_side_already_had(self):
+        self.git("checkout", "-q", "-b", "side")
+        (self.repo / "old.md").write_text("zed\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "--no-verify", "-m", "old")
+        self.git("checkout", "-q", "main")
+        self.commit("b.md", "b\n")
+        self.git("merge", "-q", "--no-commit", "side")
+        self.assertEqual(self.run_cmd("git", "commit", "-m", "merge").returncode, 0)
+
+    def test_merge_still_blocks_a_new_term(self):
+        self.git("checkout", "-q", "-b", "side")
+        self.commit("c.md", "c\n")
+        self.git("checkout", "-q", "main")
+        self.commit("b.md", "b\n")
+        self.git("merge", "-q", "--no-commit", "side")
+        self.blocked(self.commit("d.md", "zed\n"))
+
+    def test_covers_worktrees(self):
+        self.git("worktree", "add", "-q", "-b", "wt", str(self.tmp / "wt"))
+        self.blocked(self.commit("a.md", "zed\n", cwd=self.tmp / "wt"))
+
+    def test_missing_list_blocks(self):
+        (self.tmp / "terms.txt").unlink()
+        r = self.commit("a.md", "fine\n")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("can't read", r.stdout)
+
+    def test_unconfigured_warns_but_passes(self):
+        for key in ("list", "allow", "never"):
+            self.git("config", "--unset-all", "publiccheck." + key)
+        r = self.commit("a.md", "fine\n")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("NOT checked", r.stdout)
+
+    def test_reports_new_domains(self):
+        r = self.commit("a.md", "see unknown-shop.com and notes.md\n")
+        self.assertEqual(r.returncode, 0)
+        self.assertIn("unknown-shop.com", r.stdout)
+        self.assertNotIn("  notes.md", r.stdout)
+
+    def test_text_from_stdin(self):
+        r = self.run_cmd("python3", str(SCRIPT), "text", "-", input="PR about zed\n")
+        self.blocked(r)
+
+    def test_keeps_an_existing_hook(self):
+        hook = self.repo / ".git/hooks/pre-commit"
+        hook.write_text("#!/bin/sh\necho mine\n")
+        self.assertNotEqual(self.run_cmd("python3", str(SCRIPT), "install").returncode, 0)
+        self.assertIn("mine", hook.read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()

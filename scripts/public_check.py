@@ -32,6 +32,8 @@ DOMAIN = re.compile(r"(?<![\w.@-])(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,
 NOT_TLD = {"md", "js", "py", "html", "css", "json", "svg", "png", "jpg", "jpeg", "gif", "webp", "toml",
            "yml", "yaml", "txt", "xml", "sh", "csv", "php", "jsp", "gz", "zip", "pdf", "ts", "lock"}
 
+CODE = (".py", ".js", ".ts", ".sh")  # "os.path" looks like a domain; terms are still checked in these
+
 
 def git(*args, check=True):
     r = subprocess.run(["git", *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -124,7 +126,7 @@ def staged():
         entries.append(("branch name", branch))
     hits = scan(entries)
 
-    domains = {d.lower() for _, _, t in lines for d in DOMAIN.findall(t) if d.rsplit(".", 1)[1].lower() not in NOT_TLD}
+    domains = {d.lower() for f, _, t in lines if not f.endswith(CODE) for d in DOMAIN.findall(t) if d.rsplit(".", 1)[1].lower() not in NOT_TLD}
     new = [d for d in sorted(domains) if subprocess.run(
         ["git", "grep", "-qiF", "-e", d, refs[0]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode]
     binary = [x.split("\t", 2)[2] for x in git("diff", "--cached", "--numstat", "--no-renames", "--diff-filter=d", refs[0])

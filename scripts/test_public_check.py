@@ -121,6 +121,8 @@ class PublicCheck(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         self.assertIn("unknown-shop.com", r.stdout)
         self.assertNotIn("  notes.md", r.stdout)
+        self.assertNotIn("new to this repo", self.commit("a.py", "os.path\n").stdout)
+        self.blocked(self.commit("a.py", "x = 'zed'\n"))
 
     def test_text_from_stdin(self):
         r = self.run_cmd("python3", str(SCRIPT), "text", "-", input="PR about zed\n")

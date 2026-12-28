@@ -19,6 +19,7 @@ If you run a checkout platform, a booking system, a chat widget or any script th
 - **Tell clients early, even if you don't have every answer.** Say what you know, what you don't, and when you'll write next.
 - **Give them facts they can act on:** work out which indicators in the logs show when each site was first infected and when it was cleaned. Clients can then search that time window for affected customers.
 - **Tell them every field the skimmer sent to its collector site**, not only the card fields. Names, emails, addresses and phone numbers are personal data, so in some regions privacy laws such as GDPR apply as well.
+- **Determine the root cause: how the attacker got access.** You don't have to share all the details, but the main points are important in re-establishing trust with the client. Be prepared to give more details if they ask. In particular, determine whether you have all the logging you need, and enable it where it was missing.
 - **Don't say "no evidence that cards were taken" unless you explain what you checked.** Skimmers run in the shopper's browser, so your server logs may show nothing.
 - **Send one clear notice to every affected client**, and name one person who will answer questions.
 

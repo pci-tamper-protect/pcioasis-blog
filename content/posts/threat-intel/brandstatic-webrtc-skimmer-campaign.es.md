@@ -14,7 +14,7 @@ cover:
   hidden: true
 ---
 <div class="impact-counter" style="border:2px solid #c0392b;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.5rem;text-align:center">
-<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b" data-total="seen">421</div>
+<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b" data-total="seen">423</div>
 <div style="font-size:1.1rem;font-weight:600;margin-top:.25rem">sitios donde hemos visto código de robo de tarjetas, en todas las campañas que seguimos</div>
 <div style="font-size:.9rem;margin-top:.5rem"><a href="/blog/es/dashboard/">Cifras en directo y qué significan</a></div>
 <div style="font-size:.8rem;opacity:.75;margin-top:.35rem">En nuestro último recuento de esta campaña por sí sola, el 16 de diciembre de 2026: 302 sitios.</div>

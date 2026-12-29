@@ -14,7 +14,7 @@ cover:
   hidden: true
 ---
 <div class="impact-counter" style="border:2px solid #c0392b;border-radius:8px;padding:1rem 1.25rem;margin:0 0 1.5rem;text-align:center">
-<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b" data-total="seen">421</div>
+<div style="font-size:3rem;font-weight:700;line-height:1;color:#c0392b" data-total="seen">423</div>
 <div style="font-size:1.1rem;font-weight:600;margin-top:.25rem">sites où nous avons vu du code de vol de cartes, toutes campagnes confondues</div>
 <div style="font-size:.9rem;margin-top:.5rem"><a href="/blog/fr/dashboard/">Chiffres en direct et leur signification</a></div>
 <div style="font-size:.8rem;opacity:.75;margin-top:.35rem">Lors de notre dernier décompte pour cette seule campagne, le 16 décembre 2026 : 302 sites.</div>

@@ -17,31 +17,44 @@ TocOpen: true
 Every script on your checkout page is someone you trust with your customers' cards. A chat widget or an ad pixel can usually read whatever a shopper types there, including card numbers, unless the card fields sit inside your payment provider's own frame.
 
 - **Take off everything a customer can pay without.** Chat, ad pixels, session recording, pop-ups and reviews don't belong on a payment page.
-- **Most live infections we find are in the shop's own code.** But one infected vendor can reach hundreds of shops at once.
+- **About two thirds of the infected sites we've found were reached through a vendor.** Five vendors account for nearly all of them. Among sites infected now, it's close to an even split with the shop's own code.
 - **Ask your script vendors for proof that they test hourly.** UserWay's accessibility widget was altered for about 11 hours on 17 December. A weekly check would probably have missed it.
 
 ## What our data shows
 
-We track skimmers that hide their traffic in [WebRTC](/blog/posts/threat-intel/brandstatic-webrtc-skimmer-campaign/) and [blockchain lookups](/blog/posts/threat-intel/etherhiding-webrtc-skimmer/). As of 28 December 2026, this is where the malicious code sat on the sites where we could tell:
+We track card skimmers, most of which hide their traffic in [WebRTC](/blog/posts/threat-intel/brandstatic-webrtc-skimmer-campaign/) or [blockchain lookups](/blog/posts/threat-intel/etherhiding-webrtc-skimmer/). This is where the malicious code sat on the sites where we could tell, as of 28 December 2026:
 
-| Where the code sat | Infected now (194 sites) | All cases so far (297 sites) |
+| Where the code sat | Infected now (363 sites) | All cases so far (610 sites) |
 |---|---|---|
-| **First party:** the shop's own pages or files | 180 (93%) | 198 (67%) |
-| **Third party:** a vendor's script, widget or platform | 2 (1%) | 82 (28%) |
-| **Tag manager:** a container the attacker controlled | 11 (6%) | 16 (5%) |
+| **First party:** the shop's own pages or files | 180 (50%) | 198 (32%) |
+| **Third party:** a vendor's script, widget or platform | 171 (47%) | 395 (65%) |
+| **Tag manager:** a container the attacker controlled | 11 (3%) | 16 (3%) |
 | **Other outside storage** | 1 (under 1%) | 1 (under 1%) |
 
-**Third-party cases fall from 28% of all cases to 1% of those live today.** That fits how these attacks end: when a vendor fixes its file, every client is clean at once. A first-party infection has to be fixed one shop at a time, so those stay longer.
+**A few vendors account for almost all the third-party cases.** Five of them make up 388 of the 395:
 
-**They also spread faster.** Two suppliers account for 75 of the 82 third-party cases: the UserWay accessibility widget (48) and a hosted checkout platform (27).
+| Vendor | Sites we found | State when we last checked |
+|---|---|---|
+| RenCommerce, a furniture shop platform | 142 | **Still infected** |
+| A ticketing platform | 127 | Code gone from all 112 sites that answered. The rest didn't answer |
+| UserWay, an accessibility widget | 48 | Fixed the same day |
+| A second ticketing platform | 43 | Shared file is clean |
+| A restaurant ordering platform | 28 | **Still infected** (27 sites) |
+
+**When a vendor is infected, all its clients depend on how fast it acts.** UserWay restored its file in about 11 hours, and every client was protected by that one fix. RenCommerce's file was altered on 25 November and was still infected when we downloaded it on 29 December (UTC), more than a month later. A shop can't fix a vendor's file. It can only stop loading it.
 
 **How to read these numbers**
 
-- They describe what we have found in the campaigns we track, not all e-skimming.
-- "Infected now" means the code was still on the page, including sites where the attacker's server no longer answers. Our [live dashboard](/blog/dashboard/) counts those separately, and its totals change every hour.
+- They describe what we have found, not all e-skimming. Finding one infected vendor adds all its clients at once, so the split can change quickly.
+- They count website addresses, not companies. Some companies have several.
+- "Infected now" means the code was still being loaded at our last check. That includes sites where the attacker's server no longer answers. We rechecked the vendors in the second table on 29 December (UTC).
+- We confirmed with test cards that both ticketing platforms' code was stealing card details. We haven't confirmed that at the restaurant platform. For RenCommerce we rely on [Sansec's analysis](https://sansec.io/research/rencommerce-webrtc-skimmer).
 - We couldn't tell where the code sat on another 32 sites infected now, and 143 across all cases. They aren't in the table.
-- **Third-party cases are undercounted.** The table leaves out the [285 furniture stores](https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/) that Report URI found loading one altered file from their shared platform, RenCommerce. Adding them would make third party the larger group, at about 63% of all cases. Some other sites reached through a vendor aren't labelled that way in our data yet either.
+- **Third party is probably still undercounted.** Report URI found [285 RenCommerce stores](https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/), about twice as many as we did. We also left out 36 cinema sites whose platform was altered and has since been cleaned.
 - "First party" is where the code sat, not how the attacker got in. A stolen password and a hacked web agency look the same from outside.
+- Our [live dashboard](/blog/dashboard/) shows lower totals, because it doesn't count most of these vendors' sites yet.
+
+*Corrected on 28 December 2026: the first version of this post left out most sites reached through an infected vendor. It wrongly said that third-party cases were 28% of the total and 1% of current infections.*
 
 ## It has already happened to these vendors
 
@@ -50,22 +63,23 @@ These incidents are all public. The vendors were victims too, and UserWay restor
 | Type of script | Vendor | What was reported |
 |---|---|---|
 | **Accessibility widget** | UserWay | [Code added to its main widget file](https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/) on 17 December, which loaded a skimmer for a list of target shops |
+| **Accessibility widget** | accessiBe | [One client's settings file changed](https://sourcedefense.com/resources/sd-research/one-attacker-toolkit-four-third-party-providers-inside-a-webrtc-magecart-campaign/) |
 | **Ad pixel** | Quorum | [Altered pixel](https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer) in the week before Black Friday. [We confirmed 11 sites](/blog/posts/threat-intel/brandstatic-webrtc-skimmer-campaign/) |
 | **Cookie banner** | Seers | [Edited banner setting](https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer) on two shops |
 | **Referral marketing** | NextBee | [A script it hosted for a client](https://sansec.io/research/quickfetch-supply-chain-attacks) |
-| **A/B testing** | ABlyft | [Used as the way in](https://sansec.io/research/quickfetch-supply-chain-attacks) to a shop |
+| **A/B testing** | ABlyft | [Used as the way in](https://sansec.io/research/quickfetch-supply-chain-attacks) to two fashion shops |
 | **Analytics** | SkyGlue | [An altered script](https://sansec.io/research/quickfetch-supply-chain-attacks) |
 | **Privacy software** | Clarip | [Two hosted scripts changed](https://sansec.io/research/quickfetch-supply-chain-attacks) |
 | **Ordering platform** | Opentender | [Code placed in a client's page content](https://sourcedefense.com/resources/sd-research/one-attacker-toolkit-four-third-party-providers-inside-a-webrtc-magecart-campaign/) |
 | **Shop platform** | RenCommerce | [One altered jQuery file, 285 stores](https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/) |
 
-Look at the first seven. **A shopper doesn't need any of them to pay.**
+Look at the first eight. **A shopper doesn't need any of them to pay.**
 
 ## What to take off your checkout page
 
 The test is simple: **if a customer can still pay safely and legally with it switched off, remove it.**
 
-The products below are well-known examples of each type. Being listed here doesn't mean a product was compromised.
+The products below are well-known examples of each type. Being listed here doesn't mean a product was compromised. The ones we know were are in the table above.
 
 | Type | Examples | Do this instead |
 |---|---|---|
@@ -110,7 +124,7 @@ Here is why. UserWay's widget file was altered at 03:37 UTC and [restored at 14:
 | Daily | A little under half (11 of 24 hours) |
 | Hourly | Certain, and within an hour of the change |
 
-The slower cases make the point too. The altered RenCommerce file is dated 25 November and [was still being served on 18 December](https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/). An hourly check would have flagged it on the first day.
+The slower cases make the point too. The altered RenCommerce file is dated 25 November and was still being served when we checked on 29 December (UTC). An hourly check would have flagged it on the first day.
 
 This assumes the check would recognise the change, which is why *what* they test matters as much as how often. Ask vendors to show you that they do both of these:
 
@@ -159,6 +173,6 @@ One shop asking may not change much. If a vendor hears it from many clients, hou
 1. Open your checkout, press F12, choose the Network tab, filter by JS and reload. Write down every outside domain.
 2. Remove everything listed under [What to take off your checkout page](#what-to-take-off-your-checkout-page).
 3. Send the email above to the vendors that are left.
-4. Look for code you don't recognise in your own pages, theme and plugins. That's where most of the infections we find are.
+4. Look for code you don't recognise in your own pages, theme and plugins. That's where the code sat on half of the sites infected now.
 
 PCI Oasis monitors payment pages for added and changed scripts, so we have an interest in this advice. The first three steps need no product at all. If you find a script you can't explain, [get in touch](https://www.pcioasis.com/).

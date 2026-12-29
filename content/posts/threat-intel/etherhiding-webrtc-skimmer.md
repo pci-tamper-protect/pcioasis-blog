@@ -54,6 +54,15 @@ Every contract we found has the same code: 1,167 bytes with SHA-256 `54c596cc…
 
 So the contract is a remote file that only the attacker can write and anyone can read.
 
+#### Isn't a blockchain immutable?
+
+Its history is, but a contract's current value doesn't have to be. Think of a noticeboard with a permanent logbook: old entries stay in the logbook, but the board's owner can still pin up a new notice.
+
+- **What's fixed:** the contract's address, its code and the record of past transactions.
+- **What can change:** the string the contract stores. The code includes a function to replace it, so the owner sends one transaction and the string is different from then on.
+
+The stub asks for the `"latest"` value on each page load. The address in the shop's page stays the same, but the code it returns can change at any time.
+
 ### 3. Two hops, then the skimmer
 
 The first contract usually returns another small loader, which reads a second contract that holds the real payload. Payloads may be compressed (`GZIP:` + base64) or encrypted (`ENC:`). The encrypted ones use AES-CBC, keyed with the SHA-256 of a per-site string passed into the stub, such as `}("A4rs…")`. The code then runs through `new Function()`.
@@ -92,6 +101,11 @@ In public scans from 17 and 20 November, one of these shops also loaded a file f
 - **The skimming code still never exists as a file.** As in the rest of BrandStatic, it arrives over the WebRTC data channel and runs in memory.
 
 There is one weak point: the read itself is an ordinary HTTPS request from the shopper's browser to a blockchain node. A shop has no reason to talk to a BNB Smart Chain testnet node, least of all from a payment page.
+
+The permanent record also helps defenders:
+
+- **Updates can be watched.** Anyone can read these contracts, so checking them regularly shows when the operator publishes a new version. If that version names a new relay server, it can be blocked early.
+- **Updates leave evidence.** Reading a contract leaves no trace, but changing one does: the transaction records the new string and the wallet that sent it. Looking through past transactions usually takes a block explorer or an archive node, because ordinary public nodes keep only recent state.
 
 ## Indicators
 

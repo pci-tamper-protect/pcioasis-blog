@@ -1,0 +1,57 @@
+{{- define "main" }}
+{{- $t := site.Data.totals }}
+{{- /* The Worker serves fresher totals at this same address (worker/totals.js). */ -}}
+{{- $built := resources.FromString "dashboard/totals.json" ($t | jsonify) }}{{ $built.Publish }}
+{{- $max := 1 }}{{ range $t.platforms }}{{ $max = math.Max $max . }}{{ end }}
+{{- $states := slice (dict "id" "live" "mark" "!") (dict "id" "dormant" "mark" "–") (dict "id" "recheck" "mark" "?") (dict "id" "cleaned" "mark" "✓") }}
+{{- $names := dict "prestashop" "PrestaShop" "woocommerce" "WooCommerce" "magento" "Magento" "opencart" "OpenCart" "shopify" "Shopify" "other" (i18n "totals_other") "unknown" (i18n "totals_unknown") }}
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <div class="post-description">{{ .Description }}</div>
+    <div class="post-meta">{{ i18n "totals_upd" }} <time data-total-time datetime="{{ $t.updated }}">{{ (time.AsTime $t.updated).UTC | time.Format "2 January 2006, 15:04" }} UTC</time>{{ partial "translation_list.html" . }}</div>
+  </header>
+
+  <section class="pco-dash">
+    <p class="pco-hero-number"><strong data-total="seen">{{ lang.FormatNumber 0 $t.seen }}</strong> {{ i18n "totals_seen" }}</p>
+
+    <h2>{{ i18n "totals_state" }}</h2>
+    <div class="pco-bar" aria-hidden="true">
+      {{- range $states }}{{ $n := index $t .id }}
+      <span class="pco-{{ .id }}" data-total-grow="{{ .id }}" style="flex-grow:{{ $n }}" title="{{ i18n (printf "totals_%s" .id) }}: {{ $n }}"></span>
+      {{- end }}
+    </div>
+    <table class="pco-states">
+      <thead class="pco-sr"><tr><th>{{ i18n "totals_status" }}</th><th>{{ i18n "totals_sites" }}</th></tr></thead>
+      <tbody>
+      {{- range $states }}
+      <tr>
+        <th scope="row"><div><span class="pco-mark pco-{{ .id }}" aria-hidden="true">{{ .mark }}</span><span><b>{{ i18n (printf "totals_%s" .id) }}</b><small>{{ i18n (printf "totals_%s_d" .id) }}</small></span></div></th>
+        <td data-total="{{ .id }}">{{ lang.FormatNumber 0 (index $t .id) }}</td>
+      </tr>
+      {{- end }}
+      </tbody>
+    </table>
+
+    <div class="pco-tiles">
+      <p><strong data-total="captured">{{ lang.FormatNumber 0 $t.captured }}</strong> {{ i18n "totals_captured" }}</p>
+      <p><strong data-total="told">{{ lang.FormatNumber 0 $t.told }}</strong> {{ i18n "totals_told" }}</p>
+    </div>
+
+    <h2>{{ i18n "totals_plat" }}</h2>
+    <table class="pco-platforms">
+      <thead class="pco-sr"><tr><th>{{ i18n "totals_plat" }}</th><th>{{ i18n "totals_sites" }}</th></tr></thead>
+      <tbody>
+      {{- range slice "prestashop" "woocommerce" "magento" "opencart" "shopify" "other" "unknown" }}{{ $n := index $t.platforms . }}
+      <tr{{ if not $n }} hidden{{ end }}>
+        <th scope="row">{{ index $names . }}</th>
+        <td><div><span class="pco-hbar" data-total-width="platforms.{{ . }}" style="width:{{ div (mul 80.0 $n) $max }}%"></span><span data-total="platforms.{{ . }}">{{ lang.FormatNumber 0 $n }}</span></div></td>
+      </tr>
+      {{- end }}
+      </tbody>
+    </table>
+  </section>
+
+  <div class="post-content md-content">{{ .Content }}</div>
+</article>
+{{- end }}

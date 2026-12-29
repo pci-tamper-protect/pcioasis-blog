@@ -4,6 +4,8 @@
 //                            baseURL) plus a Link header name the www URL, so search
 //                            engines credit www.
 // The old GitHub Pages host blog.pcioasis.com 301s to www.
+import { serveTotals, TOTALS_PATH } from "./totals.js";
+
 const CANONICAL_ORIGIN = "https://www.pcioasis.com";
 const BLOG_PREFIX = "/blog";
 const MIRROR_HOSTS = new Set(["labs.pcioasis.com"]);
@@ -41,6 +43,10 @@ export default {
     const legacy = LEGACY_PATHS[url.pathname.replace(/\/$/, "")];
     if (legacy) {
       return Response.redirect(new URL(legacy + url.search, url).toString(), 301);
+    }
+
+    if (url.pathname === TOTALS_PATH) {
+      return serveTotals(request, env);
     }
 
     const response = await env.ASSETS.fetch(request);

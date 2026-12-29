@@ -23,3 +23,8 @@ html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
 # Run the Worker on every request so the blog.pcioasis.com redirect can't be bypassed by an asset match.
 run_worker_first = true
+
+# Dashboard totals (worker/totals.js), written hourly by a private job. It holds public numbers only.
+[[kv_namespaces]]
+binding = "TOTALS"
+id = "d106579331fe4526b3bf7c6271886695"

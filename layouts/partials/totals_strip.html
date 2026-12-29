@@ -1,0 +1,5 @@
+{{- /* One line on every post, linking to the live dashboard. assets/js/totals.js refreshes the number. */ -}}
+<a class="pco-strip" href="{{ "dashboard/" | relLangURL }}">
+  <span><strong data-total="seen">{{ lang.FormatNumber 0 site.Data.totals.seen }}</strong> {{ i18n "totals_strip" }}</span>
+  <span class="pco-strip-link">{{ i18n "totals_link" }}&nbsp;→</span>
+</a>

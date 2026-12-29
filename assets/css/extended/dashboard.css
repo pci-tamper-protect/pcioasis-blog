@@ -1,0 +1,56 @@
+/* Live totals: the dashboard page and the strip on every post. Status colours always come with a mark and a label. */
+.pco-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 16px;
+    margin: 0 0 var(--content-gap);
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--entry);
+    color: var(--content);
+    font-size: 15px;
+}
+.pco-strip:hover { border-color: var(--accent); }
+.pco-strip strong { color: var(--primary); }
+.pco-strip-link { color: var(--accent); font-weight: 600; }
+
+.pco-dash { color: var(--content); margin-bottom: calc(var(--gap) * 1.5); }
+.pco-dash h2 { font-size: 20px; margin: 32px 0 12px; color: var(--primary); }
+.pco-dash table { display: table; width: 100%; border-collapse: collapse; }
+.pco-dash th { text-align: start; font-weight: 400; }
+.pco-hero-number { font-size: 18px; }
+.pco-hero-number strong { display: block; font-size: 72px; line-height: 1.1; color: var(--primary); }
+
+.pco-bar { display: flex; gap: 2px; height: 22px; border-radius: 4px; overflow: hidden; }
+.pco-bar span { flex-basis: 0; }
+.pco-live { background: #dc3c3d; }
+.pco-dormant { background: #fbb315; }
+.pco-recheck { background: #8494a7; }
+.pco-cleaned { background: #0aac23; }
+
+.pco-states { margin-top: 10px; }
+.pco-states tr + tr { border-top: 1px solid var(--border); }
+.pco-states th { padding: 10px 12px 10px 0; }
+.pco-states th div { display: flex; align-items: flex-start; gap: 12px; }
+.pco-states small { display: block; color: var(--secondary); font-size: 14px; line-height: 1.4; }
+.pco-states td { text-align: end; font-size: 22px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+.pco-mark { flex: none; width: 22px; height: 22px; border-radius: 4px; color: #081a2c; font-weight: 800; font-size: 14px; line-height: 22px; text-align: center; }
+
+.pco-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.pco-tiles p { padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--entry); font-size: 15px; line-height: 1.4; }
+.pco-tiles strong { display: block; font-size: 32px; line-height: 1.2; color: var(--primary); }
+
+.pco-platforms th { width: 130px; padding: 5px 12px 5px 0; font-size: 15px; }
+.pco-platforms td { padding: 5px 0; font-size: 15px; color: var(--primary); }
+.pco-platforms td div { display: flex; align-items: center; gap: 8px; }
+.pco-platforms tr[hidden] { display: none; }
+.pco-hbar { height: 16px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--accent); }
+.pco-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media screen and (max-width: 600px) {
+    .pco-tiles { grid-template-columns: 1fr; }
+    .pco-hero-number strong { font-size: 56px; }
+}

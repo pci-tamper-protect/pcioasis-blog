@@ -18,3 +18,5 @@
     if (link) { footer.insertBefore(link, footer.firstChild); link.hidden = false; }
   })();
 </script>
+{{- $totals := resources.Get "js/totals.js" | minify | fingerprint }}
+<script defer src="{{ $totals.RelPermalink }}" integrity="{{ $totals.Data.Integrity }}"></script>

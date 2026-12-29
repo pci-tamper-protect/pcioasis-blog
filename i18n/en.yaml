@@ -6,3 +6,46 @@
   translation: "PCI Oasis watches your payment pages for skimmers like the ones we write about here, from desktop and mobile, and helps you meet PCI DSS 6.4.3 and 11.6.1."
 - id: contact_us
   translation: "Contact Us"
+- id: hero_tagline
+  translation: "E-skimming protection for checkout pages · PCI DSS 6.4.3 and 11.6.1"
+# Live totals: layouts/_default/dashboard.html and layouts/partials/totals_strip.html
+- id: totals_strip
+  translation: "sites where we’ve seen card-skimming code"
+- id: totals_link
+  translation: "Live dashboard"
+- id: totals_upd
+  translation: "Updated"
+- id: totals_seen
+  translation: "sites where we’ve seen card-skimming code"
+- id: totals_live
+  translation: "Still there"
+- id: totals_live_d
+  translation: "Our latest check still found the code."
+- id: totals_dormant
+  translation: "There, but its server is off"
+- id: totals_dormant_d
+  translation: "The code is still on the site, but the attacker’s server no longer answers."
+- id: totals_recheck
+  translation: "Needs another look"
+- id: totals_recheck_d
+  translation: "We’ve seen the code, but our latest check couldn’t settle whether it’s still there."
+- id: totals_cleaned
+  translation: "Cleaned up"
+- id: totals_cleaned_d
+  translation: "The code was gone at our latest check."
+- id: totals_state
+  translation: "Where they stand now"
+- id: totals_captured
+  translation: "sites where we captured the card-stealing code itself"
+- id: totals_told
+  translation: "of these businesses told by us so far"
+- id: totals_plat
+  translation: "Shop platform"
+- id: totals_other
+  translation: "Other"
+- id: totals_unknown
+  translation: "Not identified"
+- id: totals_sites
+  translation: "Sites"
+- id: totals_status
+  translation: "Status"

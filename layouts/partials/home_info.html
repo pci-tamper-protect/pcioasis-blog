@@ -1,20 +1,13 @@
-{{- /* Override of PaperMod's home_info: adds the PCI Oasis banner (params.banner) above the intro. */ -}}
-{{- with site.Params.banner }}
-<a class="pcioasis-banner" href="{{ .link }}" aria-label="{{ .alt }}">
-    <img src="{{ .image | relURL }}" alt="{{ .alt }}" width="1280" height="320" loading="eager" decoding="async">
-</a>
-{{- end }}
+{{- /* Override of PaperMod's home_info: one compact branded header (assets/css/extended/brand.css).
+       The tagline is in i18n/<lang>.yaml; the title and intro are params.homeInfoParams. */ -}}
 {{- with site.Params.homeInfoParams }}
-<article class="first-entry home-info">
-    <header class="entry-header">
+<header class="pco-hero">
+    <img class="pco-hero-logo" src="{{ "images/logo.png" | relURL }}" alt="" width="240" height="213" decoding="async">
+    <div>
+        <a class="pco-hero-tagline" href="https://www.pcioasis.com/">{{ i18n "hero_tagline" }}</a>
         <h1>{{ .Title | markdownify }}</h1>
-    </header>
-    <div class="entry-content md-content">
-        {{ $opts := dict "display" "block" }}
-        {{ .Content | $.Page.RenderString $opts }}
-    </div>
-    <footer class="entry-footer">
+        <p>{{ .Content | markdownify }}</p>
         {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
-    </footer>
-</article>
+    </div>
+</header>
 {{- end -}}

@@ -6,7 +6,7 @@ layout: "dashboard"
 
 ## What we count
 
-- **A site is counted once we’ve seen skimming code on it ourselves:** we captured the code, confirmed it by hand, or our automatic check found it. Leads we haven’t confirmed aren’t included.
+- **A site is counted once we’ve seen skimming code on it ourselves:** we captured the code, confirmed it by hand, or our automatic check found it. That includes sites that load an infected vendor’s shared file. Leads we haven’t confirmed aren’t included.
 - **It covers every campaign we track,** not only [BrandStatic](/blog/posts/threat-intel/brandstatic-webrtc-skimmer-campaign/). Older posts keep the numbers from the day they were written, and those may have been counted differently.
 - **Code on a page doesn’t prove that cards were stolen.** It means someone else could run code there.
 - **These are the sites we’ve found,** not all the sites affected.

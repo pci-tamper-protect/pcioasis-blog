@@ -17,26 +17,26 @@ TocOpen: true
 Every script on your checkout page is someone you trust with your customers' cards. A chat widget or an ad pixel can usually read whatever a shopper types there, including card numbers, unless the card fields sit inside your payment provider's own frame.
 
 - **Take off everything a customer can pay without.** Chat, ad pixels, session recording, pop-ups and reviews don't belong on a payment page.
-- **About two thirds of the infected sites we've found were reached through a vendor.** Five vendors account for nearly all of them. Among sites infected now, it's close to an even split with the shop's own code.
+- **About two thirds of the infected sites we've found were reached through a vendor.** Five vendors account for nearly all of them. Among sites infected now, it's a little over half.
 - **Ask your script vendors for proof that they test hourly.** UserWay's accessibility widget was altered for about 11 hours on 17 December. A weekly check would probably have missed it.
 
 ## What our data shows
 
 We track card skimmers, most of which hide their traffic in [WebRTC](/blog/posts/threat-intel/brandstatic-webrtc-skimmer-campaign/) or [blockchain lookups](/blog/posts/threat-intel/etherhiding-webrtc-skimmer/). This is where the malicious code sat on the sites where we could tell, as of 28 December 2026:
 
-| Where the code sat | Infected now (363 sites) | All cases so far (610 sites) |
+| Where the code sat | Infected now (421 sites) | All cases so far (668 sites) |
 |---|---|---|
-| **First party:** the shop's own pages or files | 180 (50%) | 198 (32%) |
-| **Third party:** a vendor's script, widget or platform | 171 (47%) | 395 (65%) |
-| **Tag manager:** a container the attacker controlled | 11 (3%) | 16 (3%) |
+| **First party:** the shop's own pages or files | 180 (43%) | 198 (30%) |
+| **Third party:** a vendor's script, widget or platform | 229 (54%) | 453 (68%) |
+| **Tag manager:** a container the attacker controlled | 11 (3%) | 16 (2%) |
 | **Other outside storage** | 1 (under 1%) | 1 (under 1%) |
 
-**A few vendors account for almost all the third-party cases.** Five of them make up 388 of the 395:
+**A few vendors account for almost all the third-party cases.** Five of them make up 446 of the 453:
 
 | Vendor | Sites we found | State when we last checked |
 |---|---|---|
-| RenCommerce, a furniture shop platform | 142 | **Still infected** |
-| A ticketing platform | 127 | Code gone from all 112 sites that answered. The rest didn't answer |
+| RenCommerce, a furniture shop platform | 200 | **Still infected** |
+| A ticketing platform | 127 | Code gone from all 103 sites that answered; 24 didn't answer |
 | UserWay, an accessibility widget | 48 | Fixed the same day |
 | A second ticketing platform | 43 | Shared file is clean |
 | A restaurant ordering platform | 28 | **Still infected** (27 sites) |
@@ -50,9 +50,9 @@ We track card skimmers, most of which hide their traffic in [WebRTC](/blog/posts
 - "Infected now" means the code was still being loaded at our last check. That includes sites where the attacker's server no longer answers. We rechecked the vendors in the second table on 29 December (UTC).
 - We confirmed with test cards that both ticketing platforms' code was stealing card details. We haven't confirmed that at the restaurant platform. For RenCommerce we rely on [Sansec's analysis](https://sansec.io/research/rencommerce-webrtc-skimmer).
 - We couldn't tell where the code sat on another 32 sites infected now, and 143 across all cases. They aren't in the table.
-- **Third party is probably still undercounted.** Report URI found [285 RenCommerce stores](https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/), about twice as many as we did. We also left out 36 cinema sites whose platform was altered and has since been cleaned.
+- **Third party is probably still undercounted.** Report URI found [285 RenCommerce stores](https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/), and we found 200. We also left out 36 cinema sites whose platform was altered and has since been cleaned.
 - "First party" is where the code sat, not how the attacker got in. A stolen password and a hacked web agency look the same from outside.
-- Our [live dashboard](/blog/dashboard/) shows lower totals, because it doesn't count most of these vendors' sites yet.
+- Our [live dashboard](/blog/dashboard/) refreshes every hour and includes sites where we couldn't tell where the code sat, so its totals differ from these.
 
 *Corrected on 28 December 2026: the first version of this post left out most sites reached through an infected vendor. It wrongly said that third-party cases were 28% of the total and 1% of current infections.*
 
@@ -173,6 +173,6 @@ One shop asking may not change much. If a vendor hears it from many clients, hou
 1. Open your checkout, press F12, choose the Network tab, filter by JS and reload. Write down every outside domain.
 2. Remove everything listed under [What to take off your checkout page](#what-to-take-off-your-checkout-page).
 3. Send the email above to the vendors that are left.
-4. Look for code you don't recognise in your own pages, theme and plugins. That's where the code sat on half of the sites infected now.
+4. Look for code you don't recognise in your own pages, theme and plugins. That's where the code sat on about 4 in 10 of the sites infected now.
 
 PCI Oasis monitors payment pages for added and changed scripts, so we have an interest in this advice. The first three steps need no product at all. If you find a script you can't explain, [get in touch](https://www.pcioasis.com/).

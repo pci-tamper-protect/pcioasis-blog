@@ -6,7 +6,7 @@ layout: "dashboard"
 
 ## Ce que nous comptons
 
-- **Un site est compté dès que nous avons vu nous-mêmes le code :** nous l’avons capturé, confirmé à la main, ou notre vérification automatique l’a trouvé. Les pistes non confirmées ne sont pas incluses.
+- **Un site est compté dès que nous avons vu nous-mêmes le code :** nous l’avons capturé, confirmé à la main, ou notre vérification automatique l’a trouvé. Cela comprend les sites qui chargent le fichier partagé d’un fournisseur infecté. Les pistes non confirmées ne sont pas incluses.
 - **Toutes les campagnes que nous suivons sont prises en compte,** pas seulement [BrandStatic](/blog/fr/posts/threat-intel/brandstatic-webrtc-skimmer-campaign/). Les anciens articles gardent les chiffres du jour de leur rédaction, qui ont pu être comptés autrement.
 - **La présence de code sur une page ne prouve pas que des cartes ont été volées.** Elle signifie que quelqu’un d’autre pouvait y exécuter du code.
 - **Ce sont les sites que nous avons trouvés,** pas tous les sites touchés.

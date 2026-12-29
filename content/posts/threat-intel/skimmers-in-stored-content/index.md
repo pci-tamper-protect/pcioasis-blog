@@ -1,8 +1,8 @@
 ---
 title: "Skimmers in your content, not your code"
 slug: "skimmers-in-stored-content"
-date: 2026-12-18
-draft: true
+date: 2026-12-28
+draft: false
 description: "Card skimmers are increasingly written into the content a shop stores and renders (form labels and their translations, CMS blocks, ordering-platform settings), not into its code. Code reviews and file-integrity checks miss them. How it works, why it works, and how to find and prevent it."
 categories: ["threat-intel"]
 tags: ["e-skimming", "magecart", "cms", "pci-dss", "6.4.3", "11.6.1", "threat-intel"]

@@ -38,6 +38,7 @@ We track skimmers that hide their traffic in [WebRTC](/blog/posts/threat-intel/b
 **How to read these numbers**
 
 - They describe what we have found in the campaigns we track, not all e-skimming.
+- "Infected now" means the code was still on the page, including sites where the attacker's server no longer answers. Our [live dashboard](/blog/dashboard/) counts those separately, and its totals change every hour.
 - We couldn't tell where the code sat on another 32 sites infected now, and 143 across all cases. They aren't in the table.
 - **Third-party cases are undercounted.** The table leaves out the [285 furniture stores](https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/) that Report URI found loading one altered file from their shared platform, RenCommerce. Adding them would make third party the larger group, at about 63% of all cases. Some other sites reached through a vendor aren't labelled that way in our data yet either.
 - "First party" is where the code sat, not how the attacker got in. A stolen password and a hacked web agency look the same from outside.

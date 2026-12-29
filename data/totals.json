@@ -1,0 +1,19 @@
+{
+ "updated": "2026-12-28T14:36:22Z",
+ "seen": 421,
+ "live": 98,
+ "dormant": 123,
+ "recheck": 144,
+ "cleaned": 56,
+ "captured": 191,
+ "told": 261,
+ "platforms": {
+  "prestashop": 106,
+  "woocommerce": 71,
+  "magento": 9,
+  "opencart": 4,
+  "shopify": 0,
+  "other": 76,
+  "unknown": 155
+ }
+}

@@ -72,6 +72,11 @@ buildDrafts = false
       url = "https://labs.pcioasis.com"
       weight = 10
     [[languages.en.menus.main]]
+      identifier = "dashboard"
+      name = "Dashboard"
+      url = "dashboard/"
+      weight = 5
+    [[languages.en.menus.main]]
       identifier = "tags"
       name = "Tags"
       url = "tags/"
@@ -105,6 +110,11 @@ buildDrafts = false
       url = "https://labs.pcioasis.com"
       weight = 10
     [[languages.fr.menus.main]]
+      identifier = "dashboard"
+      name = "Tableau de bord"
+      url = "dashboard/"
+      weight = 5
+    [[languages.fr.menus.main]]
       identifier = "tags"
       name = "Étiquettes"
       url = "tags/"
@@ -137,6 +147,11 @@ buildDrafts = false
       name = "Labs"
       url = "https://labs.pcioasis.com"
       weight = 10
+    [[languages.es.menus.main]]
+      identifier = "dashboard"
+      name = "Panel"
+      url = "dashboard/"
+      weight = 5
     [[languages.es.menus.main]]
       identifier = "tags"
       name = "Etiquetas"

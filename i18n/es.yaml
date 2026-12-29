@@ -6,3 +6,44 @@
   translation: "Contáctenos"
 - id: hero_tagline
   translation: "Protección contra el e-skimming para páginas de pago · PCI DSS 6.4.3 y 11.6.1"
+# Live totals: layouts/_default/dashboard.html and layouts/partials/totals_strip.html
+- id: totals_strip
+  translation: "sitios donde hemos visto código de robo de tarjetas"
+- id: totals_link
+  translation: "Panel en directo"
+- id: totals_upd
+  translation: "Actualizado"
+- id: totals_seen
+  translation: "sitios donde hemos visto código de robo de tarjetas"
+- id: totals_live
+  translation: "Sigue ahí"
+- id: totals_live_d
+  translation: "Nuestra última revisión aún encontró el código."
+- id: totals_dormant
+  translation: "Presente, pero con el servidor apagado"
+- id: totals_dormant_d
+  translation: "El código sigue en el sitio, pero el servidor del atacante ya no responde."
+- id: totals_recheck
+  translation: "Pendiente de otra revisión"
+- id: totals_recheck_d
+  translation: "Hemos visto el código, pero la última revisión no pudo determinar si sigue ahí."
+- id: totals_cleaned
+  translation: "Limpio"
+- id: totals_cleaned_d
+  translation: "El código ya no estaba en nuestra última revisión."
+- id: totals_state
+  translation: "Situación actual"
+- id: totals_captured
+  translation: "sitios donde capturamos el propio código que roba las tarjetas"
+- id: totals_told
+  translation: "de estas empresas ya avisadas por nosotros"
+- id: totals_plat
+  translation: "Plataforma de la tienda"
+- id: totals_other
+  translation: "Otra"
+- id: totals_unknown
+  translation: "Sin identificar"
+- id: totals_sites
+  translation: "Sitios"
+- id: totals_status
+  translation: "Estado"

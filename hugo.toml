@@ -7,6 +7,13 @@ theme = "PaperMod"
 paginate = 10
 enableRobotsTXT = true
 buildDrafts = false
+# Gives each page its last commit date, so the sitemap shows when a post was edited.
+# Needs full git history: the deploy workflow checks out with fetch-depth 0.
+enableGitInfo = true
+
+# A post's own `lastmod` wins over the commit date. Set it when an edit is too small to count.
+[frontmatter]
+  lastmod = ["lastmod", ":git", "date", "publishDate"]
 
 [params]
   env = "production"
